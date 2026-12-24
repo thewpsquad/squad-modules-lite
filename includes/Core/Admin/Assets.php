@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use DiviSquad\Core\Assets as Assets_Manager;
 use DiviSquad\Core\Contracts\Hookable;
+use DiviSquad\Core\Supports\Links;
 use DiviSquad\Utils\Divi as DiviUtil;
 use DiviSquad\Utils\Helper as HelperUtil;
 use DiviSquad\Utils\WP as WPUtil;
@@ -80,6 +81,31 @@ class Assets implements Hookable {
 				'admin-app',
 				array(
 					'file' => 'app',
+					'path' => 'admin',
+				)
+			);
+
+			/*
+			 * A settings form any extension can mount on its own admin screen.
+			 *
+			 * Registered here but never enqueued here: the screens that use it belong to
+			 * extensions, including extensions in the premium plugin, and this plugin has
+			 * no way to know which admin pages those are. An extension enqueues it on the
+			 * one screen it owns, through `divi_squad_after_enqueue_admin_assets`.
+			 *
+			 * Kept out of `admin-app` on purpose. Those screens are not the Squad
+			 * dashboard, and loading the whole SPA bundle to draw one form would be
+			 * absurd.
+			 *
+			 * No stylesheet of its own: it draws with the same Tailwind build as the
+			 * dashboard, and giving it a second copy made webpack merge the two entries'
+			 * CSS into one chunk and rename `app.css` out from under `admin-app`. The
+			 * screen enqueues `admin-app`'s style with this script.
+			 */
+			$assets->register_script(
+				'admin-extension-settings',
+				array(
+					'file' => 'extension-settings',
 					'path' => 'admin',
 				)
 			);
@@ -350,13 +376,24 @@ class Assets implements Hookable {
 	 */
 	private function get_admin_links(): array {
 		try {
-			// Marketing/brand links carry a UTM so admin referrals are attributable.
-			$utm = '?utm_source=lite&utm_medium=plugin_admin&utm_campaign=admin_links';
+			$is_pro = divi_squad()->is_pro_activated();
 
-			// Brand links consumed by the React shell (what's-new, footer/account).
+			// Marketing/brand links carry a UTM so admin referrals are attributable.
+			// The source follows which build the visitor is actually running, so a
+			// licensed site's clicks are not filed under the free plugin.
+			$utm = sprintf(
+				'?utm_source=%1$s&utm_medium=plugin_admin&utm_campaign=admin_links',
+				$is_pro ? 'pro' : 'lite'
+			);
+
+			// Brand links consumed by the React shell (what's-new, footer/account)
+			// and the dashboard's Quick actions.
 			$links = array(
 				'documentation' => 'https://squadmodules.com/docs/' . $utm,
 				'changelog'     => 'https://squadmodules.com/changelog' . $utm,
+				'review'        => Links::RATING_URL,
+				'support'       => $is_pro ? Links::PREMIUM_SUPPORT_URL . $utm : Links::SUPPORT_URL,
+				'community'     => Links::COMMUNITY_URL,
 			);
 
 			// Add Freemius-driven links in their own guard so an SDK change to any
@@ -384,10 +421,14 @@ class Assets implements Hookable {
 			divi_squad()->log_error( $e, 'Failed to get admin links', false );
 
 			// Same key shape as the success path so the React shell's links.account /
-			// links.upgrade / links.pricing lookups don't become undefined on error.
+			// links.upgrade / links.pricing lookups — and the dashboard's Quick
+			// actions — don't become undefined on error.
 			return array(
 				'documentation' => 'https://squadmodules.com/docs/',
 				'changelog'     => 'https://squadmodules.com/changelog',
+				'review'        => Links::RATING_URL,
+				'support'       => Links::SUPPORT_URL,
+				'community'     => Links::COMMUNITY_URL,
 				'account'       => '',
 				'upgrade'       => '',
 				'pricing'       => '',

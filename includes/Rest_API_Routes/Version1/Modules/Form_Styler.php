@@ -64,6 +64,7 @@ class Form_Styler extends Base_Route {
 		'everest_forms' => \DiviSquad\Builder\Version5\Modules\Forms\Everest_Forms::class,
 		'happyforms'    => \DiviSquad\Builder\Version5\Modules\Forms\Happyforms::class,
 		'weforms'       => \DiviSquad\Builder\Version5\Modules\Forms\We_Forms::class,
+		'ws_form'       => \DiviSquad\Builder\Version5\Modules\Forms\WS_Form::class,
 	);
 
 	/**

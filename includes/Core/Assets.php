@@ -115,13 +115,31 @@ class Assets implements Hookable {
 	 */
 	public function clean_admin_content_section(): void {
 		try {
-			// Check if the current screen is available.
-			if ( ! Helper::is_squad_page() ) {
+			$screen = get_current_screen();
+			if ( ! $screen instanceof WP_Screen ) {
 				return;
 			}
 
-			$screen = get_current_screen();
-			if ( ! $screen instanceof WP_Screen ) {
+			/**
+			 * Filters whether this screen gets the Squad treatment for admin notices.
+			 *
+			 * Separate from `Helper::is_squad_page()`, deliberately. That answers "is this
+			 * the Squad dashboard", and it also decides whether the dashboard's own SPA
+			 * bundle is loaded — so widening it to cover an extension's settings screen
+			 * would load the whole dashboard to draw one form.
+			 *
+			 * This filter says only "clear other people's notices off this screen", which
+			 * is what an extension rendering a Squad-branded settings page wants, and
+			 * nothing more.
+			 *
+			 * @since 3.6.0
+			 *
+			 * @param bool      $is_squad_screen Whether the screen is Squad-owned.
+			 * @param WP_Screen $screen          Current admin screen.
+			 */
+			$is_squad_screen = (bool) apply_filters( 'divi_squad_clean_notices_on_screen', Helper::is_squad_page(), $screen );
+
+			if ( ! $is_squad_screen ) {
 				return;
 			}
 

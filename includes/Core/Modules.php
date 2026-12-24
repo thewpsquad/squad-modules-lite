@@ -303,7 +303,10 @@ class Modules {
 			 */
 			$modules = apply_filters( 'divi_squad_modules_registered_list', array(), $this );
 
-			return $this->gate_premium_features( $modules );
+			// Same collision as the extensions registry: Lite's premium stubs and Pro's real
+			// entries share a `name`. No module duplicates today, but the mechanism is
+			// identical, so guard it here rather than rely on that staying true.
+			return $this->gate_premium_features( $this->dedupe_by_name( $modules ) );
 		} catch ( Throwable $e ) {
 			divi_squad()->log_error( $e, 'Failed to get registered modules list' );
 

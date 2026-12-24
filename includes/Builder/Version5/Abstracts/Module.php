@@ -87,6 +87,25 @@ abstract class Module implements DependencyInterface {
 	abstract public static function render_callback( array $attrs, string $content, \WP_Block $block, $elements ): string;
 
 	/**
+	 * Absolute path to the folder holding this module's generated `module.json`.
+	 *
+	 * Split out of {@see static::register_module()} so a module shipped by a *different*
+	 * plugin can point at its own build directory without reimplementing registration.
+	 * That matters more than it looks: the premium plugin overrode the whole of
+	 * `register_module()` for exactly this one line, and in doing so handed Divi its
+	 * `render_callback` directly — bypassing the wrapper below, so dynamic-content tokens
+	 * were never resolved and no block name was ever recorded, across every module it
+	 * ships.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return string
+	 */
+	protected static function resolve_metadata_folder(): string {
+		return divi_squad()->get_path( static::get_metadata_folder_path() );
+	}
+
+	/**
 	 * Register the module with Divi 5's module library.
 	 *
 	 * Resolves the absolute metadata folder from the plugin root and passes the
@@ -97,7 +116,7 @@ abstract class Module implements DependencyInterface {
 	 * @return void
 	 */
 	public static function register_module(): void {
-		$metadata_folder = divi_squad()->get_path( static::get_metadata_folder_path() );
+		$metadata_folder = static::resolve_metadata_folder();
 
 		$module = static::class;
 

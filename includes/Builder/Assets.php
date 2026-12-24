@@ -120,6 +120,9 @@ class Assets implements Hookable {
 				case 'weforms':
 					$this->register_weforms_styles();
 					break;
+				case 'ws_form':
+					$this->register_ws_form_styles();
+					break;
 			}
 		} catch ( Throwable $e ) {
 			divi_squad()->log_error( $e, sprintf( 'Failed to enqueue %s styles on the frontend', $form_type ) );
@@ -620,6 +623,7 @@ class Assets implements Hookable {
 		$this->register_everest_forms_styles();
 		$this->register_happyforms_styles();
 		$this->register_weforms_styles();
+		$this->register_ws_form_styles();
 	}
 
 	// Form plugin style registration methods.
@@ -981,6 +985,38 @@ class Assets implements Hookable {
 			}
 		} catch ( Throwable $e ) {
 			divi_squad()->log_error( $e, 'Failed to enqueue weForms styles' );
+		}
+	}
+
+	/**
+	 * Enqueue WS Form's own frontend styles.
+	 *
+	 * WS Form is asked rather than guessed at. Unlike every sibling here it does not register a
+	 * stable handle to re-enqueue: it enqueues directly, and the handles it uses
+	 * (`ws-form-layout`, `ws-form-skin`) point at per-form CSS generated from the site's style
+	 * settings — either compiled into the uploads directory or served from a REST route. Naming
+	 * them here would break the first time a site switched between those two modes.
+	 *
+	 * `wsf_enqueue_visual_builder` is WS Form's own sanctioned entry point for exactly this; its
+	 * Divi, Elementor and Breakdance integrations use it. It also turns on the full style set
+	 * rather than the pruned subset a single form would normally load, which matters for a
+	 * styler: the pruned build contains only what the embedded form happens to use, and the
+	 * design groups have to hold for any form.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @return void
+	 */
+	private function register_ws_form_styles(): void {
+		if ( ! defined( 'WS_FORM_VERSION' ) ) {
+			return;
+		}
+
+		try {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WS Form's own hook, fired not defined; prefixing it would call nothing.
+			do_action( 'wsf_enqueue_visual_builder' );
+		} catch ( Throwable $e ) {
+			divi_squad()->log_error( $e, 'Failed to enqueue WS Form styles' );
 		}
 	}
 

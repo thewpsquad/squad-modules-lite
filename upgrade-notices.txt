@@ -1,4 +1,7 @@
 == Upgrade Notice ==
+= 5.1.0 =
+Adds a WS Form styler, taking the free library to 68 modules and twelve form stylers. Fixes three extension-screen faults — enabling an extension did nothing on any site, premium extensions were listed twice when Pro was active — and three dead links in the dashboard's Quick actions. An extension's settings now have their own screen instead of a modal. Tested up to WordPress 7.1.
+
 = 5.0.0 =
 A major release. The MetForm styler has been removed — it could not style an Elementor-rendered form, and had stopped registering against current MetForm. Three new form stylers (Everest Forms, Happyforms, weForms), Divi 5 caught up with the classic builder across seventeen modules, and the Visual Builder now shows what a saved page shows: every form styler's Design tab did nothing on the canvas before this, and two modules could not be edited there at all.
 

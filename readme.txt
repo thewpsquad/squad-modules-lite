@@ -3,42 +3,42 @@ Contributors: wpsquad, mralaminahamed
 Donate link: https://squadmodules.com/
 Tags: divi, divi 5, divi builder, divi modules, divi addons
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.0.0
+Stable tag: 5.1.0
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
-67 free Divi modules + 8 extensions — the largest free Divi library, all native in the Divi 5 Visual Builder and Divi 4. Nothing to migrate.
+68 free Divi modules + 8 extensions — the largest free Divi library, all native in the Divi 5 Visual Builder and Divi 4. Nothing to migrate.
 
 == Description ==
 
-**Squad Modules Lite** is the most complete free Divi module pack built for **Divi 5**. It adds **67 free modules and 8 extensions** — all 67 run *natively* inside the Divi 5 Visual Builder (Block API), and all 67 also run in the classic Divi 4 builder. Install once, build in either version — your existing pages keep working and new ones get the full Divi 5 experience.
+**Squad Modules Lite** is the most complete free Divi module pack built for **Divi 5**. It adds **68 free modules and 8 extensions** — all 68 run *natively* inside the Divi 5 Visual Builder (Block API), and all 68 also run in the classic Divi 4 builder. Install once, build in either version — your existing pages keep working and new ones get the full Divi 5 experience.
 
 [View all modules →](https://squadmodules.com/modules?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink) | [Upgrade to Pro](https://squadmodules.com/pricing?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink)
 
-Trusted by Divi builders worldwide and actively maintained — with frequent security patches, new modules, and fast compatibility updates for new Divi releases. The free library now spans 67 modules — more than any other free Divi pack — and every one of them runs in both the Divi 5 Visual Builder and the classic Divi 4 builder.
+Trusted by Divi builders worldwide and actively maintained — with frequent security patches, new modules, and fast compatibility updates for new Divi releases. The free library now spans 68 modules — more than any other free Divi pack — and every one of them runs in both the Divi 5 Visual Builder and the classic Divi 4 builder.
 
 **Why Squad Modules?**
 
-- **Truly Divi 5 native — all 67 modules** — every single module is a first-class Block API citizen with full Visual Builder support, live preview, and design controls. Not a handful of modules, not "static modules only" — the entire library runs natively in Divi 5.
-- **The largest free module library** — 67 free modules across 6 categories, more than any other free Divi module pack, with no feature paywalls on the free set.
+- **Truly Divi 5 native — all 68 modules** — every single module is a first-class Block API citizen with full Visual Builder support, live preview, and design controls. Not a handful of modules, not "static modules only" — the entire library runs natively in Divi 5.
+- **The largest free module library** — 68 free modules across 6 categories, more than any other free Divi module pack, with no feature paywalls on the free set.
 - **Free where other packs charge** — Countdown Timer, Timeline, Data / Comparison Table, Charts, Floating Chat Button, Reading Progress Bar, Image Hotspots, Image Accordion, Step Flow, Text Effects, and Comparison List are Pro-only in most Divi add-ons. Squad ships all eleven free, with no paywall.
-- **Divi 4 supported, zero migration** — all 67 modules also run in the classic Divi 4 builder. Pages built in Divi 4 stay in Divi 4; new Divi 5 pages use the native modules. No migration, no broken layouts, no conversion step.
+- **Divi 4 supported, zero migration** — all 68 modules also run in the classic Divi 4 builder. Pages built in Divi 4 stay in Divi 4; new Divi 5 pages use the native modules. No migration, no broken layouts, no conversion step.
 - **8 free extensions** — site-wide helpers that aren't modules: post duplication, Divi Library shortcodes, login-page branding, font/SVG/JSON uploads, and more.
 - **Per-module asset loading — zero bloat** — CSS and JavaScript load per module, only on the pages where a module is actually used. Disable a module and it adds **zero CSS and zero JavaScript** to your site. No single global bundle loaded on every page — Squad loads only what a page uses, so Core Web Vitals stay clean.
 - **Accessibility-minded** — interactive modules ship keyboard navigation, ARIA roles, and focus management (Advanced Tabs, Image Accordion, Image Hotspots, Before/After Slider, and more), so your layouts stay usable for keyboard and screen-reader visitors.
-- **Form stylers for 11 plugins** — natively style Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Forminator, Formidable, SureForms, Everest Forms, Happyforms and weForms — no custom CSS.
+- **Form stylers for 12 plugins** — natively style Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Forminator, Formidable, SureForms, Everest Forms, Happyforms, weForms and WS Form — no custom CSS.
 - **Maintained and secure** — frequent security patches, Divi compatibility updates, and new modules. WPML-ready and translation-ready out of the box.
 
 **How Squad Modules compares to other free Divi module packs:**
 
-- **More modules, no paywall** — most free Divi packs ship around 20 modules and gate the popular ones (countdown, charts, timeline, chat button) behind Pro. Squad ships **67 free**, with none of them paywalled.
-- **Every module native in Divi 5** — most packs advertise "Divi 5 support" for a subset of static modules. Squad runs **all 67 natively** in the Divi 5 Visual Builder via the Block API, with full live preview and design controls.
+- **More modules, no paywall** — most free Divi packs ship around 20 modules and gate the popular ones (countdown, charts, timeline, chat button) behind Pro. Squad ships **68 free**, with none of them paywalled.
+- **Every module native in Divi 5** — most packs advertise "Divi 5 support" for a subset of static modules. Squad runs **all 68 natively** in the Divi 5 Visual Builder via the Block API, with full live preview and design controls.
 - **Loads only what a page uses** — most packs load one global bundle on every page. Squad loads assets **per module, on demand**, so pages stay light.
-- **Divi 4 too, nothing to migrate** — all 67 modules also run in the classic Divi 4 builder; existing pages keep working.
+- **Divi 4 too, nothing to migrate** — all 68 modules also run in the classic Divi 4 builder; existing pages keep working.
 
-**Switching from another pack?** Squad covers the most-used modules from popular free add-ons — team member, testimonial, pricing table, icon box, advanced tabs, flip box, before/after slider, dividers, typing text, gradient text, business hours, image carousel, Lottie, post grid, and the 11 form stylers — plus the modules those packs charge for: countdown timer, timeline, data/comparison table, charts, floating chat button, reading progress bar, image hotspots, image accordion, step flow, text effects, and comparison list.
+**Switching from another pack?** Squad covers the most-used modules from popular free add-ons — team member, testimonial, pricing table, icon box, advanced tabs, flip box, before/after slider, dividers, typing text, gradient text, business hours, image carousel, Lottie, post grid, and the 12 form stylers — plus the modules those packs charge for: countdown timer, timeline, data/comparison table, charts, floating chat button, reading progress bar, image hotspots, image accordion, step flow, text effects, and comparison list.
 
 ---
 
@@ -106,7 +106,7 @@ Trusted by Divi builders worldwide and actively maintained — with frequent sec
 - **Step Flow** — numbered process/how-it-works steps with icon, image, or number markers, vertical or horizontal orientation, connector styling, and scroll-triggered reveal; repeatable child steps.
 - **Comparison List** — feature checklist with three per-row states (included, excluded, neutral), each state's icon set from a Divi icon picker plus color, responsive columns, row dividers and zebra rows, and free-form nested content per row; repeatable child rows. Completes the comparison trio with Pricing Table and Data Table.
 
-**Form Styler Modules (11)**
+**Form Styler Modules (12)**
 
 Style every popular form plugin natively from the Divi builder — colors, fonts, spacing, borders, and focus states — with no custom CSS required.
 
@@ -121,6 +121,7 @@ Style every popular form plugin natively from the Divi builder — colors, fonts
 - Everest Forms
 - Happyforms
 - weForms
+- WS Form
 
 **Auth Modules (4)**
 
@@ -148,7 +149,7 @@ Replace the default WordPress login screens with fully branded, Divi-styled page
 
 **Upgrade to Squad Modules Pro**
 
-Already shipping with 67 free modules — Pro adds **30+ premium modules and extensions** for advanced layouts and dynamic content, all with the same native Divi 5 + Divi 4 support. Flagship Pro modules include:
+Already shipping with 68 free modules — Pro adds **21 premium modules and 3 premium extensions** for advanced layouts and dynamic content, all with the same native Divi 5 + Divi 4 support. Flagship Pro modules include:
 
 - **Advanced List** — build rich, fully-styled structured lists from any content, with repeatable items.
 - **Advanced Blurb** — feature blocks with advanced icon, image, and badge styling (regular + fullwidth).
@@ -219,7 +220,7 @@ Other free plugins by the same author, all on WordPress.org.
 Version 4.5.0 is a quality release. It fixes a long list of controls that appeared to work but had no effect: Logo Grid and Logo Carousel settings (columns, gap, logo sizing, hover effects) never reached the front end in Divi 5, the Inline Content module produced no output at all in Divi 4, and heading-level controls in several modules changed the text size without changing the heading tag. Divi 4 parent modules also render nested child modules correctly again under the latest Divi. Some pages will look slightly different where a previously-dead control now applies — that is the fix. No migration is needed; existing pages keep working.
 
 **Is Squad Modules Lite free?**
-Yes, completely free with no feature limits on the 67 included modules. [Squad Modules Pro](https://squadmodules.com/pricing?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink) adds 30+ premium modules.
+Yes, completely free with no feature limits on the 68 included modules. [Squad Modules Pro](https://squadmodules.com/pricing?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink) adds 21 premium modules and 3 premium extensions.
 
 **Do I need the Divi theme or Divi Builder to use this plugin?**
 Yes. Squad Modules extends Divi, so you need the Divi theme, the Extra theme, or the Divi Builder plugin (4.14 or higher, including Divi 5) installed and active. It does not work as a standalone page builder.
@@ -228,7 +229,7 @@ Yes. Squad Modules extends Divi, so you need the Divi theme, the Extra theme, or
 No. Only the modules and extensions you enable load assets on the front end — everything you disable adds zero CSS or JavaScript. Assets are scoped per module, so a page only loads what it actually uses. You can toggle anything off from the dashboard to keep your site lean.
 
 **How is Squad Modules different from other free Divi module packs?**
-Two things: scale and Divi 5 readiness. Squad Modules ships 67 free modules — the largest free Divi module library — and *every* one of them runs natively in the Divi 5 Visual Builder via the Block API, not just a subset of "static" modules. You also keep full Divi 4 support in the same plugin, with nothing to migrate.
+Two things: scale and Divi 5 readiness. Squad Modules ships 68 free modules — the largest free Divi module library — and *every* one of them runs natively in the Divi 5 Visual Builder via the Block API, not just a subset of "static" modules. You also keep full Divi 4 support in the same plugin, with nothing to migrate.
 
 **Can I switch from another Divi modules plugin without rebuilding my pages?**
 Squad Modules installs alongside your current setup, so you can adopt its modules gradually. Pages built with another plugin's modules are unaffected. We recommend backing up before any major change, then rebuilding sections with Squad modules at your own pace.
@@ -236,8 +237,8 @@ Squad Modules installs alongside your current setup, so you can adopt its module
 **Does it work with Divi 5 and the new Visual Builder?**
 Yes. Every module runs as a native Divi 5 Block API module with full Visual Builder support — live preview, design controls, and frontend output. Divi 4 builder support is also fully maintained.
 
-**Are all 67 modules available in both Divi 4 and Divi 5?**
-Yes. All 67 modules run natively in the Divi 5 Visual Builder and all 67 also run in the classic Divi 4 builder. Post Carousel was the last Divi 5-exclusive module; it gained Divi 4 support in 4.6.0.
+**Are all 68 modules available in both Divi 4 and Divi 5?**
+Yes. All 68 modules run natively in the Divi 5 Visual Builder and all 68 also run in the classic Divi 4 builder. Post Carousel was the last Divi 5-exclusive module; it gained Divi 4 support in 4.6.0.
 
 **Do I need to migrate anything when switching from Divi 4 to Divi 5?**
 No. The same plugin handles both builders. Pages built in Divi 4 keep working in Divi 4; new pages built in Divi 5 use the native Divi 5 modules. Nothing to migrate or convert.
@@ -274,6 +275,9 @@ Free: [WordPress.org support forum](https://wordpress.org/support/plugin/squad-m
 8. Login Experience — fully branded wp-login.php replacement built with Divi modules (Login Form, Register Form, Lost Password, Reset Password).
 
 == Upgrade Notice ==
+= 5.1.0 =
+Adds a WS Form styler, taking the free library to 68 modules and twelve form stylers. Fixes three extension-screen faults — enabling an extension did nothing on any site, premium extensions were listed twice when Pro was active — and three dead links in the dashboard's Quick actions. An extension's settings now have their own screen instead of a modal. Tested up to WordPress 7.1.
+
 = 5.0.0 =
 A major release. The MetForm styler has been removed — it could not style an Elementor-rendered form, and had stopped registering against current MetForm. Three new form stylers (Everest Forms, Happyforms, weForms), Divi 5 caught up with the classic builder across seventeen modules, and the Visual Builder now shows what a saved page shows: every form styler's Design tab did nothing on the canvas before this, and two modules could not be edited there at all.
 
@@ -306,6 +310,26 @@ to WhatsApp, not your server.
 Terms: https://freemius.com/terms — Privacy: https://freemius.com/privacy
 
 == Changelog ==
+= 5.1.0 (03-09-2026) =
+
+**New:**
+- A form styler for **WS Form**, in both builders — the twelfth, bringing the free library to 68 modules. All twelve design groups apply, including the per-field validation message and the required-field marker. WS Form builds its form in the browser rather than in PHP, which makes no difference on a published page; in the builder the preview is reconstructed from WS Form's own PHP so there is something to style.
+- An extension's settings now have a screen of their own rather than a dialog, so the screen can be bookmarked, opened in a new tab, or sent to somebody by support.
+- Those settings are drawn from a description the server sends rather than a panel written for one extension, so an extension belonging to Squad Modules Pro gets a settings screen without a new release of the free plugin.
+
+**Fixed:**
+- Enabling an extension from the extensions screen, reading an extension's details, and listing every extension with its active state all quietly did nothing. The registry is a list and six places looked entries up as though it were keyed by name, so every lookup missed. Listing extensions was the worst of them and returned nothing at all on every site.
+- Premium extensions appeared twice on the extensions screen when Squad Modules Pro was active. The entry with an implementation now wins and keeps the position the list already had, so turning Pro on no longer reorders the screen.
+- Three of the four Quick actions on the dashboard led nowhere — Leave a review, Get support and Join the community were links with nothing behind them. Support now goes to the WordPress.org forum, or to priority support when Squad Modules Pro is active.
+- A script or stylesheet whose file is missing is no longer requested. It used to be fetched anyway, with nothing in the log and no symptom beyond whatever depended on that bundle silently not working.
+
+**Compatibility:**
+- Tested up to WordPress 7.1. Every change in the 7.1 field guide was checked against the code: the iframed post editor (this plugin has no post- or block-editor integration), the `@wordpress/components` changes (the package is not used), jQuery UI 1.14.2 (no dependency) and the persistent toolbar (nothing is added to it).
+
+**Developer:**
+- A Divi 5 module belonging to another plugin can point at its own build directory without replacing the registration method, which used to cost it dynamic-content resolution and the recorded block name.
+- A module that extends Post Grid gets CSS for the design groups it declares, on the page and on the canvas alike, instead of the fixed list of seven both sides used to write out.
+
 = 5.0.0 (22-08-2026) =
 
 **Breaking:**

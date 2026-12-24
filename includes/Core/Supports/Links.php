@@ -93,4 +93,16 @@ class Links {
 	 * @var string
 	 */
 	public const PREMIUM_SUPPORT_URL = 'https://squadmodules.com/support/';
+
+	/**
+	 * The plugin community URL.
+	 *
+	 * The Facebook group readme.txt points people at; kept here so the admin and
+	 * the readme cannot drift apart.
+	 *
+	 * @since 5.1.0
+	 *
+	 * @var string
+	 */
+	public const COMMUNITY_URL = 'https://www.facebook.com/groups/squadmodules/';
 }

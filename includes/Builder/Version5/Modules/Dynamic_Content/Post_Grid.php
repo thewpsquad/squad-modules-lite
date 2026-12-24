@@ -263,6 +263,34 @@ class Post_Grid extends Module {
 							'attr'     => $attrs['css'] ?? array(),
 						)
 					),
+
+					/*
+					 * Any design group a subclass declares on top of these.
+					 *
+					 * This module's own metadata declares exactly the groups listed above, so for
+					 * Post Grid itself this adds nothing. It is here for what extends it: the
+					 * premium CPT Grid, Related Posts and Search Results inherit this method and
+					 * add groups of their own — a search result's heading and its marked term,
+					 * among others — and those had no CSS on the published page at all, because
+					 * a list written out here cannot know about them.
+					 *
+					 * `squad_get_group_styles()` reads the registered block, and `static::`
+					 * resolves to whichever module is rendering, so each one gets its own.
+					 */
+					...static::squad_get_group_styles(
+						$elements,
+						array(
+							'module',
+							'postItem',
+							'postElements',
+							'postElement',
+							'paginationWrapper',
+							'paginationItem',
+							'paginationActiveItem',
+							'paginationIcon',
+							'loadMoreButton',
+						)
+					),
 				),
 			)
 		);
@@ -403,20 +431,7 @@ class Post_Grid extends Module {
 			$items = self::render_post_items( $child_modules_content, $query );
 			wp_reset_postdata();
 
-			$columns = absint( $inner['listNumberOfColumns'] ?? 3 );
-			$columns = $columns > 0 ? $columns : 3;
-			$gap     = self::sanitize_css_length( (string) ( $inner['listItemGap'] ?? '30px' ) );
-			$gap     = '' !== $gap ? $gap : '30px';
-
-			$grid_html = sprintf(
-				'<ul class="squad-post-container" style="list-style-type: none; --squad-post-grid-columns: %1$d; --squad-post-grid-gap: %2$s;">%3$s</ul>',
-				$columns,
-				esc_attr( $gap ),
-				$items
-			);
-
-			$grid_html .= self::render_load_more( $inner, $query, $child_modules_content );
-			$grid_html .= self::render_pagination( $inner, $query );
+			$grid_html = static::render_grid( $inner, $query, $items, $child_modules_content );
 
 			$style_components = $elements instanceof ModuleElements
 				? $elements->style_components( array( 'attrName' => 'module' ) )
@@ -749,7 +764,7 @@ class Post_Grid extends Module {
 			return '';
 		}
 
-		$client_args = self::build_client_query_args( $query_inner );
+		$client_args = static::build_client_query_args( $query_inner );
 
 		// build_client_query_args() offsets past the first rendered page, because its usual
 		// caller is load-more asking for what comes next. A preview is the first page.
@@ -784,6 +799,42 @@ class Post_Grid extends Module {
 			'ignoreSticky'   => 'on' === ( $inner['listPostIgnoreSticky'] ?? 'off' ) ? 'on' : 'off',
 			'builder'        => 'divi-5',
 		);
+	}
+
+	/**
+	 * Assemble the grid: the list of items, then Load More and pagination beneath it.
+	 *
+	 * Kept apart from {@see self::render_callback()} so a module that has to build its own query
+	 * — the premium CPT Grid names a post type, which this class does not — can still render the
+	 * same furniture rather than restating the column variables, the Load More button and the
+	 * pagination for itself. Late static binding throughout, so those overrides apply.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param array<string, mixed> $inner    Query inner-content values.
+	 * @param WP_Query             $query    The query the items came from.
+	 * @param string               $items    The already-rendered items.
+	 * @param string               $template The child marker template, replayed by Load More.
+	 *
+	 * @return string
+	 */
+	protected static function render_grid( array $inner, WP_Query $query, string $items, string $template ): string {
+		$columns = absint( $inner['listNumberOfColumns'] ?? 3 );
+		$columns = $columns > 0 ? $columns : 3;
+		$gap     = static::sanitize_css_length( (string) ( $inner['listItemGap'] ?? '30px' ) );
+		$gap     = '' !== $gap ? $gap : '30px';
+
+		$grid_html = sprintf(
+			'<ul class="squad-post-container" style="list-style-type: none; --squad-post-grid-columns: %1$d; --squad-post-grid-gap: %2$s;">%3$s</ul>',
+			$columns,
+			esc_attr( $gap ),
+			$items
+		);
+
+		$grid_html .= static::render_load_more( $inner, $query, $template );
+		$grid_html .= static::render_pagination( $inner, $query );
+
+		return $grid_html;
 	}
 
 	/**
@@ -828,7 +879,7 @@ class Post_Grid extends Module {
 		);
 
 		$query_options = array(
-			'query_args' => self::build_client_query_args( $inner ),
+			'query_args' => static::build_client_query_args( $inner ),
 			'content'    => base64_encode( $template ),
 		);
 

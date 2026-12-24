@@ -138,6 +138,7 @@ class Builder implements Hookable {
 			'everest_forms' => defined( 'EVF_VERSION' ),
 			'happyforms'    => defined( 'HAPPYFORMS_VERSION' ),
 			'weforms'       => defined( 'WEFORMS_VERSION' ),
+			'ws_form'       => defined( 'WS_FORM_VERSION' ),
 		);
 	}
 
@@ -1350,6 +1351,25 @@ class Builder implements Hookable {
 				'type'               => array( 'D4', 'D5' ),
 				'required'           => array(
 					'plugin' => 'weforms/weforms.php',
+				),
+				'category'           => 'form-styler-modules',
+				'category_title'     => esc_html__( 'Form Styler Modules', 'squad-modules-for-divi' ),
+			),
+			array(
+				'classes'            => array(
+					'root_class'       => \DiviSquad\Builder\Version4\Modules\Forms\WS_Form::class,
+					'root_block_class' => \DiviSquad\Builder\Version5\Modules\Forms\WS_Form::class,
+				),
+				'name'               => 'FormStylerWSForm',
+				'icon'               => 'ws-form',
+				'label'              => esc_html__( 'WS Form', 'squad-modules-for-divi' ),
+				'description'        => esc_html__( 'Style WS Form with Divi — colors, fonts, and spacing.', 'squad-modules-for-divi' ),
+				'release_version'    => '5.0.1',
+				'is_default_active'  => false,
+				'is_premium_feature' => false,
+				'type'               => array( 'D4', 'D5' ),
+				'required'           => array(
+					'plugin' => 'ws-form/ws-form.php',
 				),
 				'category'           => 'form-styler-modules',
 				'category_title'     => esc_html__( 'Form Styler Modules', 'squad-modules-for-divi' ),

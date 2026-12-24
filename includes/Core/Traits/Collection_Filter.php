@@ -64,4 +64,90 @@ trait Collection_Filter {
 
 		return $filtered;
 	}
+
+	/**
+	 * Collapse a registry to one entry per `name`, keeping the implemented one.
+	 *
+	 * Both registries are built by `array_merge()` inside a filter, so every plugin that
+	 * hooks it appends its own entries and nothing reconciles the result. Lite declares an
+	 * upsell stub for each premium feature and Pro appends the real entry under the same
+	 * `name`, so with Pro active the list carried `Popup_Maker`, `Display_Conditions` and
+	 * `Scheduled_Content` twice — visible to users on the extensions screen.
+	 *
+	 * The stub exists only to advertise the feature while Pro is absent, so a real
+	 * implementation always wins. "Real" means the entry carries at least one non-empty
+	 * class under `classes` — that covers a Divi 5 only module, which has
+	 * `root_block_class` and no `root_class`.
+	 *
+	 * Order is the first occurrence's: the winning payload takes the loser's position when
+	 * it registered later, so activating Pro does not reshuffle the list. Between two
+	 * entries that are equally implemented the first registration wins, which keeps this
+	 * deterministic rather than dependent on plugin load order.
+	 *
+	 * Entries without a usable string `name` cannot be deduped and are kept as they are.
+	 * Anything that is not an array at all is dropped — a registry entry that cannot be
+	 * read is unusable to every consumer downstream.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param array<array-key, mixed> $collection Raw registry, as collected from the filter.
+	 *
+	 * @return array<int, array<string, mixed>> Deduped registry, re-indexed.
+	 */
+	protected function dedupe_by_name( array $collection ): array {
+		$deduped   = array();
+		$positions = array();
+
+		foreach ( $collection as $item ) {
+			if ( ! is_array( $item ) ) {
+				continue;
+			}
+
+			$name = $item['name'] ?? null;
+
+			if ( ! is_string( $name ) || '' === $name ) {
+				$deduped[] = $item;
+				continue;
+			}
+
+			if ( ! isset( $positions[ $name ] ) ) {
+				$positions[ $name ] = count( $deduped );
+				$deduped[]          = $item;
+				continue;
+			}
+
+			$position = $positions[ $name ];
+			$incumbent = $deduped[ $position ];
+
+			// Only an implemented entry may displace one already held.
+			if ( ! $this->is_implemented_entry( $incumbent ) && $this->is_implemented_entry( $item ) ) {
+				$deduped[ $position ] = $item;
+			}
+		}
+
+		return $deduped;
+	}
+
+	/**
+	 * Whether a registry entry points at a class that can actually be loaded.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param mixed $item Registry entry.
+	 *
+	 * @return bool True when at least one non-empty class is declared.
+	 */
+	protected function is_implemented_entry( $item ): bool {
+		if ( ! is_array( $item ) || ! isset( $item['classes'] ) || ! is_array( $item['classes'] ) ) {
+			return false;
+		}
+
+		foreach ( $item['classes'] as $class_name ) {
+			if ( is_string( $class_name ) && '' !== $class_name ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
 }

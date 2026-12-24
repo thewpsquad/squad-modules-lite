@@ -39,7 +39,13 @@ class Extensions implements Hookable {
 	/**
 	 * Store all registered extensions.
 	 *
-	 * @var array<string, array<string, mixed>>
+	 * A list, not a name-keyed map. `Integrations\Extensions` builds it with `array_merge()`
+	 * inside the `divi_squad_registered_extensions` filter and `gate_premium_features()` then
+	 * runs `array_filter()`, so the keys are integers and not necessarily contiguous. Use
+	 * `find_extension_entry()` to look one up; annotating this `array<string, …>` is what let
+	 * six name-keyed accesses past static analysis, every one of them dead at runtime.
+	 *
+	 * @var array<int, array<string, mixed>>
 	 */
 	private array $registered_extensions = array();
 
@@ -414,7 +420,7 @@ class Extensions implements Hookable {
 	 *
 	 * @since 3.3.0
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_registered_list(): array {
 		try {
@@ -423,12 +429,14 @@ class Extensions implements Hookable {
 			 *
 			 * @since 3.3.0
 			 *
-			 * @param array<string, array<string, mixed>> $extensions         List of extension data
+			 * @param array<int, array<string, mixed>> $extensions         List of extension data
 			 * @param self                                $extensions_manager Current extensions manager instance
 			 */
 			$extensions = apply_filters( 'divi_squad_registered_extensions', array(), $this );
 
-			return $this->gate_premium_features( $extensions );
+			// Dedupe before gating: Lite's premium stub and Pro's real entry share a `name`,
+			// and both survive `array_merge()` inside the filter. See `dedupe_by_name()`.
+			return $this->gate_premium_features( $this->dedupe_by_name( $extensions ) );
 		} catch ( Throwable $e ) {
 			divi_squad()->log_error( $e, 'Failed to get registered extensions list' );
 
@@ -446,9 +454,9 @@ class Extensions implements Hookable {
 	 *
 	 * @since 3.5.0
 	 *
-	 * @param array<string, array<string, mixed>> $registry Raw registry.
+	 * @param array<int, array<string, mixed>> $registry Raw registry.
 	 *
-	 * @return array<string, array<string, mixed>> Gated registry.
+	 * @return array<int, array<string, mixed>> Gated registry.
 	 */
 	protected function gate_premium_features( array $registry ): array {
 		try {
@@ -475,7 +483,7 @@ class Extensions implements Hookable {
 	 *
 	 * @since 3.3.0
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_default_registries(): array {
 		try {
@@ -490,7 +498,7 @@ class Extensions implements Hookable {
 			 *
 			 * @since 3.4.1
 			 *
-			 * @param array<string, array<string, mixed>> $default_registries List of default extension data.
+			 * @param array<int, array<string, mixed>> $default_registries List of default extension data.
 			 * @param self                                $extensions         Current extensions manager instance.
 			 */
 			return apply_filters( 'divi_squad_default_extension_registries', $default_registries, $this );
@@ -506,7 +514,7 @@ class Extensions implements Hookable {
 	 *
 	 * @since 3.3.0
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_active_registries(): array {
 		try {
@@ -521,7 +529,7 @@ class Extensions implements Hookable {
 			 *
 			 * @since 3.4.1
 			 *
-			 * @param array<string, array<string, mixed>> $active_registries List of active extension data.
+			 * @param array<int, array<string, mixed>> $active_registries List of active extension data.
 			 * @param self                                $extensions        Current extensions manager instance.
 			 */
 			return apply_filters( 'divi_squad_active_extension_registries', $active_registries, $this );
@@ -537,7 +545,7 @@ class Extensions implements Hookable {
 	 *
 	 * @since 3.3.0
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_inactive_registries(): array {
 		try {
@@ -552,7 +560,7 @@ class Extensions implements Hookable {
 			 *
 			 * @since 3.4.1
 			 *
-			 * @param array<string, array<string, mixed>> $inactive_registries List of inactive extension data.
+			 * @param array<int, array<string, mixed>> $inactive_registries List of inactive extension data.
 			 * @param self                                $extensions          Current extensions manager instance.
 			 */
 			return apply_filters( 'divi_squad_inactive_extension_registries', $inactive_registries, $this );
@@ -574,7 +582,7 @@ class Extensions implements Hookable {
 	 *
 	 * @param callable $callback Function to filter extensions.
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	private function filter_extensions( callable $callback ): array {
 		return $this->filter_collection( $this->registered_extensions, $callback );
@@ -683,7 +691,7 @@ class Extensions implements Hookable {
 			 *
 			 * @since 3.4.0
 			 *
-			 * @param array<string, array<string, mixed>> $active_extensions List of active extension data
+			 * @param array<int, array<string, mixed>> $active_extensions List of active extension data
 			 * @param array<string>                       $active_plugins    List of active plugin slugs
 			 * @param self                                $extensions        Extensions manager instance
 			 */
@@ -702,7 +710,7 @@ class Extensions implements Hookable {
 			 *
 			 * @since 3.3.0
 			 *
-			 * @param array<string, array<string, mixed>> $active_extensions List of active extension data
+			 * @param array<int, array<string, mixed>> $active_extensions List of active extension data
 			 * @param self                                $extensions        Extensions manager instance
 			 */
 			do_action( 'divi_squad_extensions_loaded', $active_extensions, $this );
@@ -826,7 +834,7 @@ class Extensions implements Hookable {
 				return true;
 			}
 
-			if ( ! isset( $this->registered_extensions[ $extension_name ] ) ) {
+			if ( null === $this->find_extension_entry( $extension_name ) ) {
 				return false;
 			}
 
@@ -853,7 +861,7 @@ class Extensions implements Hookable {
 			$this->inactive_extensions = array_values( array_diff( $this->inactive_extensions, array( $extension_name ) ) );
 			$this->memory->set( self::INACTIVE_EXTENSIONS_KEY, $this->inactive_extensions );
 
-			$extension_data = $this->registered_extensions[ $extension_name ] ?? array();
+			$extension_data = $this->find_extension_entry( $extension_name ) ?? array();
 
 			/**
 			 * Fires when an extension is enabled
@@ -910,7 +918,7 @@ class Extensions implements Hookable {
 				return false;
 			}
 
-			$extension_data = $this->registered_extensions[ $extension_name ] ?? array();
+			$extension_data = $this->find_extension_entry( $extension_name ) ?? array();
 
 			array_splice( $this->active_extensions, (int) $index, 1 );
 
@@ -941,6 +949,45 @@ class Extensions implements Hookable {
 	}
 
 	/**
+	 * Look up a registry entry by its `name`.
+	 *
+	 * The registry is a **list**, not a name-keyed map: `Integrations\Extensions` builds it with
+	 * `array_merge()` inside the `divi_squad_registered_extensions` filter, and
+	 * `gate_premium_features()` then runs `array_filter()`, which preserves whatever integer
+	 * keys survived. A live probe on 24 Aug 2026 returned keys `3, 4, 5, 6, 7, 8` — the three
+	 * premium entries had been stripped and the remaining keys were not even contiguous.
+	 *
+	 * Five call sites used to read `$this->registered_extensions[ $name ]` instead, which never
+	 * matches. `get_extension_info()` always returned null, `enable_extension()` always returned
+	 * false, `set_active_extensions()` discarded every name as invalid, and both the enabled and
+	 * disabled actions fired with an empty `$extension_data`. This is the same fault the module
+	 * registry documents on its own property.
+	 *
+	 * @since 5.0.1
+	 *
+	 * @param string $extension_name Extension name.
+	 *
+	 * @return array<string, mixed>|null Entry, or null when no entry carries that name.
+	 */
+	protected function find_extension_entry( string $extension_name ): ?array {
+		if ( '' === $extension_name ) {
+			return null;
+		}
+
+		foreach ( $this->registered_extensions as $extension ) {
+			if ( ! is_array( $extension ) ) {
+				continue;
+			}
+
+			if ( ( $extension['name'] ?? null ) === $extension_name ) {
+				return $extension;
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * Get extension info by name
 	 *
 	 * @since 3.3.0
@@ -950,7 +997,7 @@ class Extensions implements Hookable {
 	 * @return array<string, mixed>|null Extension data or null if not found
 	 */
 	public function get_extension_info( string $extension_name ): ?array {
-		$extension_info = $this->registered_extensions[ $extension_name ] ?? null;
+		$extension_info = $this->find_extension_entry( $extension_name );
 
 		/**
 		 * Filter extension info data.
@@ -1083,15 +1130,29 @@ class Extensions implements Hookable {
 	 *
 	 * @since 3.4.1
 	 *
-	 * @return array<string, array<string, mixed>> All extensions with their active state
+	 * @return array<int, array<string, mixed>> All extensions with their active state
 	 */
 	public function get_all_extensions_data(): array {
 		try {
 			$extensions_data = array();
 
-			foreach ( $this->registered_extensions as $name => $extension ) {
-				$extensions_data[ $name ]              = $extension;
-				$extensions_data[ $name ]['is_active'] = $this->is_extension_active( $name );
+			// The registry is a list, so the array key is an integer. This used to read the key
+			// as the extension name and hand it to `is_extension_active( string )`, which under
+			// `strict_types` threw a TypeError on the first iteration — swallowed by the catch
+			// below, so the method returned an empty array on every site rather than erroring.
+			foreach ( $this->registered_extensions as $extension ) {
+				if ( ! is_array( $extension ) ) {
+					continue;
+				}
+
+				$name = $extension['name'] ?? null;
+
+				if ( ! is_string( $name ) || '' === $name ) {
+					continue;
+				}
+
+				$extension['is_active'] = $this->is_extension_active( $name );
+				$extensions_data[]      = $extension;
 			}
 
 			/**
@@ -1099,7 +1160,7 @@ class Extensions implements Hookable {
 			 *
 			 * @since 3.4.1
 			 *
-			 * @param array<string, array<string, mixed>> $extensions_data All extensions data.
+			 * @param array<int, array<string, mixed>> $extensions_data All extensions data.
 			 * @param self                                $extensions      Current extensions manager instance.
 			 */
 			return apply_filters( 'divi_squad_all_extensions_data', $extensions_data, $this );
@@ -1145,7 +1206,11 @@ class Extensions implements Hookable {
 			// Validate extensions exist.
 			$valid_extensions = array();
 			foreach ( $extensions as $extension_name ) {
-				if ( isset( $this->registered_extensions[ $extension_name ] ) ) {
+				if ( ! is_string( $extension_name ) || '' === $extension_name ) {
+					continue;
+				}
+
+				if ( null !== $this->find_extension_entry( $extension_name ) ) {
 					$valid_extensions[] = $extension_name;
 				}
 			}

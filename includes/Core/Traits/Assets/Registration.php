@@ -68,6 +68,21 @@ trait Registration {
 			$external    = (bool) ( $config['external'] ?? false );
 			$no_prefix   = (bool) ( $config['no_prefix'] ?? false );
 			$deps        = $config['deps'] ?? array();
+
+			// A missing bundle used to be registered anyway, producing a request that 404s with
+			// nothing logged: `build/` is gitignored and regenerable, so a fresh checkout that
+			// has not run `yarn build:admin` yet gets a dead admin screen rather than a message
+			// saying why. Skip the registration and say so. External assets are not on disk and
+			// cannot be checked. See thewpsquad/squad-modules-pro-for-divi#154.
+			if ( ! $external && ! $this->is_asset_path_exist( $config ) ) {
+				divi_squad()->log_warning(
+					sprintf( 'Skipped registering %1$s "%2$s": the file does not exist.', 'script', $handle ),
+					'Assets',
+					array( 'handle' => $handle, 'config' => $config )
+				);
+
+				return false;
+			}
 			$asset_data  = $this->process_asset_config( $config, $deps );
 			$full_handle = ( $no_prefix || $external ) ? $handle : $this->get_prefixed_handle( $handle );
 
@@ -259,6 +274,21 @@ trait Registration {
 			$external    = (bool) ( $config['external'] ?? false );
 			$no_prefix   = (bool) ( $config['no_prefix'] ?? false );
 			$deps        = $config['deps'] ?? array();
+
+			// A missing bundle used to be registered anyway, producing a request that 404s with
+			// nothing logged: `build/` is gitignored and regenerable, so a fresh checkout that
+			// has not run `yarn build:admin` yet gets a dead admin screen rather than a message
+			// saying why. Skip the registration and say so. External assets are not on disk and
+			// cannot be checked. See thewpsquad/squad-modules-pro-for-divi#154.
+			if ( ! $external && ! $this->is_asset_path_exist( $config ) ) {
+				divi_squad()->log_warning(
+					sprintf( 'Skipped registering %1$s "%2$s": the file does not exist.', 'style', $handle ),
+					'Assets',
+					array( 'handle' => $handle, 'config' => $config )
+				);
+
+				return false;
+			}
 			$asset_data  = $this->process_asset_config( $config, $deps );
 			$full_handle = ( $no_prefix || $external ) ? $handle : $this->get_prefixed_handle( $handle );
 

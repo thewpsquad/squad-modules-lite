@@ -56,6 +56,7 @@ class Forms {
 		'everest_forms' => Forms\Collections\Everest_Forms::class,
 		'happyforms'    => Forms\Collections\Happyforms::class,
 		'weforms'       => Forms\Collections\We_Forms::class,
+		'ws_form'       => Forms\Collections\WS_Form::class,
 	);
 
 	/**
