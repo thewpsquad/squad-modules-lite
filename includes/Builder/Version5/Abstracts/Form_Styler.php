@@ -284,6 +284,14 @@ abstract class Form_Styler extends Module {
 					: '';
 			}
 
+			/*
+			 * The AJAX toggle lives in `forms.advanced` (matching Divi core's
+			 * `gravityForm.advanced.useAjax`), but modules read it from `$inner`. Merge
+			 * the advanced values in so `get_form_html()` keeps working unchanged.
+			 */
+			$advanced = $attrs['forms']['advanced']['desktop']['value'] ?? array();
+			$inner    = array_merge( $inner, is_array( $advanced ) ? $advanced : array() );
+
 			$form_html = static::get_form_html( $form_id, $inner );
 
 			if ( '' === $form_html ) {
@@ -292,14 +300,39 @@ abstract class Form_Styler extends Module {
 					: '';
 			}
 
-			// Optional dummy success/error messages so those groups can be styled in the VB.
-			if ( $is_vb && 'on' === ( $inner['formMessages'] ?? 'off' ) ) {
-				$form_html .= static::render_dummy_messages();
+			/*
+			 * Visual Builder only: the two preview toggles render the form plugin's real
+			 * validation and confirmation markup so those style groups can be styled
+			 * against authentic markup — mirroring Divi core's
+			 * `showValidationMessagesPreview` / `showConfirmationMessagePreview` controls
+			 * on `divi/gravity-forms`. They live in `forms.advanced` (same placement Divi
+			 * uses for its `gravityForm.advanced` toggles).
+			 */
+			if ( $is_vb ) {
+				if ( 'on' === ( $advanced['showValidationMessagesPreview'] ?? 'off' ) ) {
+					$form_html .= static::render_preview_validation_messages();
+				}
+
+				if ( 'on' === ( $advanced['showConfirmationMessagePreview'] ?? 'off' ) ) {
+					$form_html .= static::render_preview_confirmation_message();
+				}
 			}
 
 			$style_components = $elements instanceof ModuleElements
 				? (string) $elements->style_components( array( 'attrName' => 'module' ) )
 				: '';
+
+			/*
+			 * Wrap the embedded form in `et_pb_module_inner`, matching Divi core's
+			 * `divi/gravity-forms` module (GravityFormsModule.php render_callback). The
+			 * framework supplies `position: relative` on this wrapper, which keeps the form
+			 * above the absolutely-positioned background layers (parallax / pattern / mask)
+			 * that `style_components` renders before it.
+			 */
+			$form_html = sprintf(
+				'<div class="et_pb_module_inner">%s</div>',
+				$form_html
+			);
 
 			return DiviModule::render(
 				array(
@@ -343,20 +376,32 @@ abstract class Form_Styler extends Module {
 	}
 
 	/**
-	 * Render dummy error + success message blocks for the VB preview.
+	 * Render the plugin's validation (error) preview markup for the VB.
 	 *
-	 * Concrete modules can override to emit their plugin's exact message markup so the
-	 * Error/Success style groups apply. The default emits generic blocks.
+	 * Emits the plugin's actual validation/error message markup so the validation style
+	 * group applies to real markup in the builder preview. Concrete modules override this
+	 * with their plugin's markup; the default returns nothing.
 	 *
-	 * @since 3.4.0
+	 * @since 4.6.2
 	 *
-	 * @return string
+	 * @return string Validation preview markup, or empty string.
 	 */
-	protected static function render_dummy_messages(): string {
-		return sprintf(
-			'<div class="squad-form-dummy-message squad-form-error">%1$s</div><div class="squad-form-dummy-message squad-form-success">%2$s</div>',
-			esc_html__( 'Sample error message.', 'squad-modules-for-divi' ),
-			esc_html__( 'Sample success message.', 'squad-modules-for-divi' )
-		);
+	protected static function render_preview_validation_messages(): string {
+		return '';
+	}
+
+	/**
+	 * Render the plugin's confirmation (success) preview markup for the VB.
+	 *
+	 * Emits the plugin's actual confirmation/success message markup so the success style
+	 * group applies to real markup in the builder preview. Concrete modules override this
+	 * with their plugin's markup; the default returns nothing.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Confirmation preview markup, or empty string.
+	 */
+	protected static function render_preview_confirmation_message(): string {
+		return '';
 	}
 }

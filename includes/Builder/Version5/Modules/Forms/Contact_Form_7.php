@@ -25,6 +25,7 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 
 use DiviSquad\Builder\Version5\Abstracts\Form_Styler;
 use function do_shortcode;
+use function esc_html__;
 
 /**
  * Contact Form 7 Styler module class.
@@ -103,5 +104,34 @@ class Contact_Form_7 extends Form_Styler {
 		);
 
 		return do_shortcode( $shortcode );
+	}
+
+	/**
+	 * Render CF7 validation (error) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Validation preview markup.
+	 */
+	protected static function render_preview_validation_messages(): string {
+		return sprintf(
+			'<form class="wpcf7-form failed"><div class="wpcf7-response-output" role="alert">%1$s</div><span class="wpcf7-not-valid-tip" aria-hidden="true">%2$s</span></form>',
+			esc_html__( 'There was a problem with your submission. Please review the fields below.', 'squad-modules-for-divi' ),
+			esc_html__( 'Please fill out this field.', 'squad-modules-for-divi' )
+		);
+	}
+
+	/**
+	 * Render CF7 confirmation (success) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Confirmation preview markup.
+	 */
+	protected static function render_preview_confirmation_message(): string {
+		return sprintf(
+			'<form class="wpcf7-form sent"><div class="wpcf7-response-output" role="alert">%s</div></form>',
+			esc_html__( 'Thank you for your message. It has been sent.', 'squad-modules-for-divi' )
+		);
 	}
 }

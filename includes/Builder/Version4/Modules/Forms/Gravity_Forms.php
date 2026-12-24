@@ -118,7 +118,7 @@ class Gravity_Forms extends Form_Styler {
 		// Remove unnecessary toggles.
 		$toggles_to_remove = array(
 			'general'  => array( 'field_icons' ),
-			'advanced' => array( 'field', 'field_text', 'field_label_text', 'field_description_text', 'field_placeholder_text', 'form_button', 'form_button_text', 'message_error', 'message_error_text', 'message_success', 'message_success_text' ),
+			'advanced' => array( 'field', 'field_elements', 'field_text', 'field_label_text', 'field_description_text', 'field_placeholder_text', 'form_button', 'form_button_text', 'message_error', 'message_error_text', 'message_success', 'message_success_text' ),
 		);
 
 		foreach ( $toggles_to_remove as $tab => $toggle_keys ) {
@@ -174,6 +174,17 @@ class Gravity_Forms extends Form_Styler {
 			'page_steps_text'    => esc_html__( 'Page Steps Text', 'squad-modules-for-divi' ),
 			'form_button'        => esc_html__( 'Submit Button', 'squad-modules-for-divi' ),
 			'form_button_text'   => esc_html__( 'Submit Button Text', 'squad-modules-for-divi' ),
+			'form_buttons'       => array(
+				'title'             => esc_html__( 'Form Buttons', 'squad-modules-for-divi' ),
+				'tabbed_subtoggles' => true,
+				'sub_toggles'       => array(
+					'next'        => array( 'name' => esc_html__( 'Next', 'squad-modules-for-divi' ) ),
+					'previous'    => array( 'name' => esc_html__( 'Previous', 'squad-modules-for-divi' ) ),
+					'save'        => array( 'name' => esc_html__( 'Save', 'squad-modules-for-divi' ) ),
+					'file_upload' => array( 'name' => esc_html__( 'File Upload', 'squad-modules-for-divi' ) ),
+				),
+			),
+			'image_choice'       => esc_html__( 'Image Choice', 'squad-modules-for-divi' ),
 			'message_validation' => esc_html__( 'Validation Message', 'squad-modules-for-divi' ),
 			'message_success'    => esc_html__( 'Success Message', 'squad-modules-for-divi' ),
 			'message_error'      => esc_html__( 'Error Message', 'squad-modules-for-divi' ),
@@ -182,6 +193,7 @@ class Gravity_Forms extends Form_Styler {
 				'tabbed_subtoggles' => true,
 				'sub_toggles'       => array(
 					'validation' => array( 'name' => esc_html__( 'Validation', 'squad-modules-for-divi' ) ),
+					'field'      => array( 'name' => esc_html__( 'Field Validation', 'squad-modules-for-divi' ) ),
 					'success'    => array( 'name' => esc_html__( 'Success', 'squad-modules-for-divi' ) ),
 					'error'      => array( 'name' => esc_html__( 'Error', 'squad-modules-for-divi' ) ),
 				),
@@ -375,7 +387,28 @@ class Gravity_Forms extends Form_Styler {
 	 * for styling various elements of Gravity Forms. The selectors are organized into
 	 * categories such as form, typography, fields, messages, etc.
 	 *
+	 * Every selector is anchored on `.gform_wrapper` alone, deliberately, and must stay
+	 * that way. Gravity Forms puts a different set of theme classes on that wrapper for
+	 * each of its three form themes — see GFFormDisplay::get_form_theme_slug() and
+	 * includes/form-display/block-styles/views/class-form-view.php:
+	 *
+	 *   orbital        gform_wrapper gform-theme gform-theme--foundation
+	 *                  gform-theme--framework gform-theme--orbital
+	 *   gravity-theme  gform_wrapper gravity-theme gform-theme--no-framework
+	 *   legacy         gform_wrapper gform_legacy_markup_wrapper gform-theme--no-framework
+	 *
+	 * These selectors used to require `.gform-theme.gform-theme--framework`, which only
+	 * the orbital theme carries. On the other two every design control in this module
+	 * silently did nothing — not the button colour, not typography, not spacing — and
+	 * `gravity-theme` is the `default` branch in that switch, so it covers any form
+	 * whose theme was never chosen explicitly. Users were left writing `!important`
+	 * overrides by hand to style a form the module was supposed to style for them.
+	 *
+	 * Specificity is still ample without those classes: the module prefix contributes
+	 * the wrapper, order and module classes, which outweighs Gravity Forms' own rules.
+	 *
 	 * @since  3.2.0
+	 * @since  4.6.2 Anchored on `.gform_wrapper` so all three form themes are styled.
 	 * @access protected
 	 *
 	 * @return array<string, array<string, string>> An associative array of CSS selectors.
@@ -383,110 +416,166 @@ class Gravity_Forms extends Form_Styler {
 	protected function squad_get_css_selectors(): array {
 		$css_selectors = array(
 			'form'            => array(
-				'wrapper' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper",
-				'form'    => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper form",
+				'wrapper' => "$this->main_css_element div .gform_wrapper",
+				'form'    => "$this->main_css_element div .gform_wrapper form",
+
+				/*
+				 * The field grid owns the space between fields. Gravity Forms sets it with
+				 * `row-gap`/`column-gap` driven by --gf-form-gap-y (40px by default), so a
+				 * margin on the individual fields cannot move it — which is why users had
+				 * to write `.gform_fields { row-gap: … !important }` by hand.
+				 */
+				'fields'  => "$this->main_css_element div .gform_wrapper .gform_fields",
+
+				/*
+				 * Both class names are emitted: `gform_footer` on every theme and the
+				 * hyphenated `gform-footer` from the 2.7+ theme framework. Matching both
+				 * keeps the control working across all three form themes.
+				 */
+				'footer'  => "$this->main_css_element div .gform_wrapper .gform_footer, "
+					. "$this->main_css_element div .gform_wrapper .gform-footer",
 			),
 			'typography'      => array(
-				'title'        => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gform_title",
-				'description'  => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gform_description",
+				'title'        => "$this->main_css_element div .gform_wrapper .gform_title",
+				'description'  => "$this->main_css_element div .gform_wrapper .gform_description",
 				'labels'       => array(
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_label",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper legend.gfield_label",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gform-field-label",
+					"$this->main_css_element div .gform_wrapper label.gfield_label",
+					"$this->main_css_element div .gform_wrapper legend.gfield_label",
+					"$this->main_css_element div .gform_wrapper .gform-field-label",
 				),
-				'sub_labels'   => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gform-field-label--type-sub",
+				'sub_labels'   => "$this->main_css_element div .gform_wrapper .gform-field-label--type-sub, "
+					. "$this->main_css_element div .gform_wrapper .gform-field-label--type-sub-large",
 				'placeholders' => array(
 					'normal' => array(
-						"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input::placeholder",
-						"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper select::placeholder",
-						"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper textarea::placeholder",
+						"$this->main_css_element div .gform_wrapper input::placeholder",
+						"$this->main_css_element div .gform_wrapper select::placeholder",
+						"$this->main_css_element div .gform_wrapper textarea::placeholder",
 					),
 					'hover'  => array(
-						"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input:hover::placeholder",
-						"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper select:hover::placeholder",
-						"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper textarea:hover::placeholder",
+						"$this->main_css_element div .gform_wrapper input:hover::placeholder",
+						"$this->main_css_element div .gform_wrapper select:hover::placeholder",
+						"$this->main_css_element div .gform_wrapper textarea:hover::placeholder",
 					),
 				),
 			),
 			'fields'          => array(
+
+				/*
+				 * Match the way Gravity Forms classifies its controls rather than an
+				 * allowlist of input types: everything that is not a choice, not a
+				 * button/hidden state and not the phone-country search box. New field
+				 * types (date, time, color, …) are covered automatically, and the phone
+				 * country selector button is included so a compound phone field styles
+				 * as one control.
+				 */
 				'all'      => array(
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input[type=\"text\"]",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input[type=\"email\"]",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input[type=\"number\"]",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input[type=\"password\"]",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input[type=\"tel\"]",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input[type=\"url\"]",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper select",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper textarea",
+					"$this->main_css_element div .gform_wrapper input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):not([type=\"button\"]):not([type=\"hidden\"]):not(.gform-phone__search)",
+					"$this->main_css_element div .gform_wrapper textarea",
+					"$this->main_css_element div .gform_wrapper select",
+					"$this->main_css_element div .gform_wrapper button.gform-phone__country-selector",
 				),
-				'input'    => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper input",
-				'select'   => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper select",
-				'textarea' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper textarea",
+				'input'    => "$this->main_css_element div .gform_wrapper input",
+				'select'   => "$this->main_css_element div .gform_wrapper select",
+				'textarea' => "$this->main_css_element div .gform_wrapper textarea",
 			),
 			'complex_fields'  => array(
-				'name'       => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .ginput_complex",
-				'name_first' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .name_first",
-				'name_last'  => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .name_last",
-				'address'    => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .ginput_complex.ginput_container_address",
+				'name'       => "$this->main_css_element div .gform_wrapper .ginput_complex",
+				'name_first' => "$this->main_css_element div .gform_wrapper .name_first",
+				'name_last'  => "$this->main_css_element div .gform_wrapper .name_last",
+				'address'    => "$this->main_css_element div .gform_wrapper .ginput_complex.ginput_container_address",
 			),
 			'submit_button'   => array(
-				'all' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gform_button.button",
+				'all' => "$this->main_css_element div .gform_wrapper .gform_button.button",
+			),
+			'form_buttons'    => array(
+				'next'          => array(
+					"$this->main_css_element div .gform_wrapper input[type=\"button\"].gform_next_button",
+					"$this->main_css_element div .gform_wrapper button[type=\"button\"].gform_next_button",
+				),
+				'previous'      => array(
+					"$this->main_css_element div .gform_wrapper input[type=\"button\"].gform_previous_button",
+					"$this->main_css_element div .gform_wrapper button[type=\"button\"].gform_previous_button",
+				),
+				'save'          => "$this->main_css_element div .gform_wrapper button.gform_save_link",
+				'file_upload'   => "$this->main_css_element div .gform_wrapper input[type=\"file\"]::file-selector-button",
+				'file_upload_hover' => "$this->main_css_element div .gform_wrapper input[type=\"file\"]:hover::file-selector-button",
+				'file_upload_focus' => "$this->main_css_element div .gform_wrapper input[type=\"file\"]:focus::file-selector-button",
 			),
 			'messages'        => array(
-				'validation' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gform_validation_errors",
-				'error'      => array(
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_error .gfield_label",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_error .gfield_repeater_cell label",
-					"$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .validation_message",
+				'validation'       => "$this->main_css_element div .gform_wrapper .gform_validation_errors",
+				'error'            => array(
+					"$this->main_css_element div .gform_wrapper .gfield_error .gfield_label",
+					"$this->main_css_element div .gform_wrapper .gfield_error .gfield_repeater_cell label",
 				),
-				'success'    => "$this->main_css_element div .gform_confirmation_wrapper",
+				'field_validation' => "$this->main_css_element div .gform_wrapper .gfield_validation_message, "
+					. "$this->main_css_element div .gform_wrapper .gfield_description.validation_message",
+				'success'          => "$this->main_css_element div .gform_confirmation_wrapper",
 			),
 			'required_field'  => array(
-				'wrapper' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield.gfield_contains_required",
-				'text'    => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_required.gfield_required_text",
-				'input'   => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_contains_required input, "
-					. "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_contains_required select, "
-					. "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_contains_required textarea",
-				'error'   => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_contains_required.gfield_error",
+				'wrapper' => "$this->main_css_element div .gform_wrapper .gfield.gfield_contains_required",
+				'text'    => "$this->main_css_element div .gform_wrapper .gfield_required.gfield_required_text",
+				'input'   => "$this->main_css_element div .gform_wrapper .gfield_contains_required input, "
+					. "$this->main_css_element div .gform_wrapper .gfield_contains_required select, "
+					. "$this->main_css_element div .gform_wrapper .gfield_contains_required textarea",
+				'error'   => "$this->main_css_element div .gform_wrapper .gfield_contains_required.gfield_error",
 			),
 			'description'     => array(
-				'field'   => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_description",
-				'section' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gsection_description",
+
+				/*
+				 * Exclude the field-level validation message: Gravity Forms renders it as
+				 * `gfield_description validation_message gfield_validation_message`
+				 * (class-gf-field.php get_field_content), so a bare `.gfield_description`
+				 * would paint Description styling onto error text.
+				 */
+				'field'   => "$this->main_css_element div .gform_wrapper .gfield_description:not(.gfield_validation_message):not(.validation_message)",
+				'section' => "$this->main_css_element div .gform_wrapper .gsection_description",
 			),
 			'sections'        => array(
-				'wrapper' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gsection",
-				'title'   => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gsection_title",
+				'wrapper' => "$this->main_css_element div .gform_wrapper .gsection",
+				'title'   => "$this->main_css_element div .gform_wrapper .gsection_title",
 			),
 			'list_fields'     => array(
-				'wrapper' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_list",
-				'header'  => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper table.gfield_list thead th",
-				'cell'    => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper table.gfield_list tbody td",
+				'wrapper' => "$this->main_css_element div .gform_wrapper .gfield_list",
+				'header'  => "$this->main_css_element div .gform_wrapper table.gfield_list thead th",
+				'cell'    => "$this->main_css_element div .gform_wrapper table.gfield_list tbody td",
 			),
 			'complex_buttons' => array(
-				'add'    => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .add_list_item",
-				'delete' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .delete_list_item",
+				'add'    => "$this->main_css_element div .gform_wrapper .add_list_item",
+				'delete' => "$this->main_css_element div .gform_wrapper .delete_list_item",
 			),
 			'consent_field'   => array(
-				'wrapper' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_consent_description",
+				'wrapper' => "$this->main_css_element div .gform_wrapper .gfield_consent_description",
 			),
 			'radio_checkbox'  => array(
-				'wrapper' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_checkbox, $this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_radio",
-				'item'    => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gchoice",
-				'input'   => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_checkbox input[type=\"checkbox\"], $this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_radio input[type=\"radio\"]",
-				'label'   => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_checkbox label, $this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gfield_radio label",
+				'wrapper' => "$this->main_css_element div .gform_wrapper .gfield_checkbox, $this->main_css_element div .gform_wrapper .gfield_radio",
+				'item'    => "$this->main_css_element div .gform_wrapper .gchoice",
+				'input'   => array(
+					'radio'    => "$this->main_css_element div .gform_wrapper .gfield_radio input[type=\"radio\"]",
+					'checkbox' => "$this->main_css_element div .gform_wrapper .gfield_checkbox input[type=\"checkbox\"], "
+						. "$this->main_css_element div .gform_wrapper .ginput_container_consent input[type=\"checkbox\"]",
+				),
+				'label'   => array(
+					'radio'    => "$this->main_css_element div .gform_wrapper .gfield_radio label",
+					'checkbox' => "$this->main_css_element div .gform_wrapper .gfield_checkbox label, "
+						. "$this->main_css_element div .gform_wrapper .ginput_container_consent .gfield_consent_label",
+				),
+			),
+			'image_choice'    => array(
+				'wrapper' => "$this->main_css_element div .gform_wrapper .gfield--type-image_choice .gfield-choice-image-wrapper",
+				'image'   => "$this->main_css_element div .gform_wrapper .gfield--type-image_choice .gfield-choice-image",
 			),
 			'page_steps'      => array(
-				'wrapper'     => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_page_steps",
-				'step'        => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_step",
-				'active_step' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_step_active",
-				'step_number' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_step_number",
-				'step_label'  => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_step_label",
+				'wrapper'     => "$this->main_css_element div .gform_wrapper .gf_page_steps",
+				'step'        => "$this->main_css_element div .gform_wrapper .gf_step",
+				'active_step' => "$this->main_css_element div .gform_wrapper .gf_step_active",
+				'step_number' => "$this->main_css_element div .gform_wrapper .gf_step_number",
+				'step_label'  => "$this->main_css_element div .gform_wrapper .gf_step_label",
 			),
 			'progress_bar'    => array(
-				'wrapper'    => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_progressbar_wrapper",
-				'bar'        => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_progressbar",
-				'percentage' => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_progressbar_percentage",
-				'text'       => "$this->main_css_element div .gform-theme.gform-theme--framework.gform_wrapper .gf_progressbar_percentage span",
+				'wrapper'    => "$this->main_css_element div .gform_wrapper .gf_progressbar_wrapper",
+				'bar'        => "$this->main_css_element div .gform_wrapper .gf_progressbar",
+				'percentage' => "$this->main_css_element div .gform_wrapper .gf_progressbar_percentage",
+				'text'       => "$this->main_css_element div .gform_wrapper .gf_progressbar_percentage span",
 			),
 		);
 
@@ -514,6 +603,9 @@ class Gravity_Forms extends Form_Styler {
 	protected function squad_init_selectors(): void {
 		$this->form_selector            = $this->squad_get_css_selector_string( 'form.wrapper' );
 		$this->field_selector           = $this->squad_get_css_selector_string( 'fields.all' );
+		$this->fields_wrapper_selector  = $this->squad_get_css_selector_string( 'form.fields' );
+		$this->form_footer_selector     = $this->squad_get_css_selector_string( 'form.footer' );
+		$this->select_field_selector    = $this->squad_get_css_selector_string( 'fields.select' );
 		$this->submit_button_selector   = $this->squad_get_css_selector_string( 'submit_button.all' );
 		$this->error_message_selector   = $this->squad_get_css_selector_string( 'messages.error' );
 		$this->success_message_selector = $this->squad_get_css_selector_string( 'messages.success' );
@@ -621,13 +713,91 @@ class Gravity_Forms extends Form_Styler {
 		$form_title_fields         = $this->squad_get_form_title_fields();
 		$form_description_fields   = $this->squad_get_form_description_fields();
 		$validation_message_fields = $this->squad_get_validation_message_fields();
+		$field_validation_fields   = $this->squad_get_field_validation_message_fields();
+		$form_buttons_fields       = $this->squad_get_form_buttons_design_fields();
 
 		return array_merge_recursive(
 			$parent_fields,
 			$form_title_fields,
 			$form_description_fields,
-			$validation_message_fields
+			$validation_message_fields,
+			$field_validation_fields,
+			$form_buttons_fields
 		);
+	}
+
+	/**
+	 * Get advanced fields for the module.
+	 *
+	 * @since  1.2.0
+	 * @access protected
+	 *
+	 * @return array<string, mixed> Array of advanced fields.
+	 */
+	protected function squad_get_additional_design_fields(): array {
+		$fields = parent::squad_get_additional_design_fields();
+
+		$fields['fields_wrapper_column_gap'] = divi_squad()->d4_module_helper->add_range_field(
+			esc_html__( 'Column Gaps', 'squad-modules-for-divi' ),
+			array(
+				'default'     => '',
+				'description' => esc_html__( 'Set the column gaps of the fields grid.', 'squad-modules-for-divi' ),
+				'max'         => 100,
+				'min'         => 0,
+				'step'        => 1,
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'fields_wrapper',
+			)
+		);
+
+		$fields['fields_wrapper_row_gap'] = divi_squad()->d4_module_helper->add_range_field(
+			esc_html__( 'Row Gaps', 'squad-modules-for-divi' ),
+			array(
+				'default'     => '',
+				'description' => esc_html__( 'Set the row gaps of the fields grid.', 'squad-modules-for-divi' ),
+				'max'         => 100,
+				'min'         => 0,
+				'step'        => 1,
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'fields_wrapper',
+			)
+		);
+
+		$fields['wrapper_footer_margin_start'] = divi_squad()->d4_module_helper->add_range_field(
+			esc_html__( 'Margin Block Start', 'squad-modules-for-divi' ),
+			array(
+				'default'     => '',
+				'description' => esc_html__( 'Set the margin block start of the form footer.', 'squad-modules-for-divi' ),
+				'max'         => 100,
+				'min'         => 0,
+				'step'        => 1,
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'form_footer',
+			)
+		);
+
+		$fields['wrapper_footer_margin_end'] = divi_squad()->d4_module_helper->add_range_field(
+			esc_html__( 'Margin Block End', 'squad-modules-for-divi' ),
+			array(
+				'default'     => '',
+				'description' => esc_html__( 'Set the margin block end of the form footer.', 'squad-modules-for-divi' ),
+				'max'         => 100,
+				'min'         => 0,
+				'step'        => 1,
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'form_footer',
+			)
+		);
+
+		/**
+		 * Filters the checkbox and radio fields for the Gravity Forms module.
+		 *
+		 * @since 3.2.0
+		 *
+		 * @param array $fields The default checkbox and radio fields.
+		 * @param self  $module The current module instance.
+		 */
+		return apply_filters( 'divi_squad_module_gravity_forms_checkbox_radio_fields', $fields, $this );
 	}
 
 	/**
@@ -700,6 +870,107 @@ class Gravity_Forms extends Form_Styler {
 		);
 
 		return array_merge_recursive( $background_fields, $margin_padding_fields );
+	}
+
+	/**
+	 * Get field validation message design fields for the module.
+	 *
+	 * Defines background and margin/padding styling for the per-field validation
+	 * message, which Gravity Forms renders separately from the form-level summary.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @return array<string, mixed> An array of field validation message design field definitions.
+	 */
+	protected function squad_get_field_validation_message_fields(): array {
+		$background_fields     = $this->squad_add_background_field(
+			esc_html__( 'Field Validation Message Background', 'squad-modules-for-divi' ),
+			'field_validation_message_background',
+			'messages'
+		);
+		$margin_padding_fields = $this->squad_get_margin_padding_fields(
+			'field_validation_message',
+			esc_html__( 'Field Validation Message', 'squad-modules-for-divi' )
+		);
+
+		foreach ( $margin_padding_fields as &$margin_padding_field ) {
+			if ( is_array( $margin_padding_field ) ) {
+				$margin_padding_field['toggle_slug'] = 'messages';
+				$margin_padding_field['sub_toggle']  = 'field';
+			}
+		}
+		unset( $margin_padding_field );
+
+		return array_merge_recursive( $background_fields, $margin_padding_fields );
+	}
+
+	/**
+	 * Get form buttons design fields for the module.
+	 *
+	 * Defines background and margin/padding styling for the next, previous,
+	 * save & continue and file-upload buttons used by multi-page, save-enabled
+	 * and file-upload forms.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @return array<string, mixed> An array of form buttons design field definitions.
+	 */
+	protected function squad_get_form_buttons_design_fields(): array {
+		$fields = array();
+
+		foreach (
+			array(
+				'next'        => array( 'next', 'Next Button' ),
+				'previous'    => array( 'previous', 'Previous Button' ),
+				'save'        => array( 'save', 'Save & Continue Button' ),
+				'file_upload' => array( 'file_upload', 'File Upload Button' ),
+			) as $sub_toggle => $config
+		) {
+			// translators: %s is the human-readable name of the form button (Next, Previous, Save & Continue, File Upload).
+			$background_field_label = sprintf( esc_html__( '%s Background', 'squad-modules-for-divi' ), $config[1] );
+			$background_fields      = $this->squad_add_background_field(
+				$background_field_label,
+				"{$config[0]}_button_background",
+				'form_buttons'
+			);
+			$margin_padding_fields  = $this->squad_get_margin_padding_fields(
+				"{$config[0]}_button",
+				$config[1]
+			);
+
+			// Re-home the fields under the `form_buttons` tabbed toggle and the button's sub-tab.
+			foreach ( $background_fields as &$background_field ) {
+				if ( is_array( $background_field ) ) {
+					$background_field['toggle_slug'] = 'form_buttons';
+					$background_field['sub_toggle']  = $sub_toggle;
+				}
+			}
+			unset( $background_field );
+
+			foreach ( $margin_padding_fields as &$margin_padding_field ) {
+				if ( is_array( $margin_padding_field ) ) {
+					$margin_padding_field['toggle_slug'] = 'form_buttons';
+					$margin_padding_field['sub_toggle']  = $sub_toggle;
+				}
+			}
+			unset( $margin_padding_field );
+
+			$fields = array_merge_recursive( $fields, $background_fields, $margin_padding_fields );
+		}
+
+		$image_choice_background = $this->squad_add_background_field(
+			esc_html__( 'Image Choice Background', 'squad-modules-for-divi' ),
+			'image_choice_background',
+			'image_choice'
+		);
+		$image_choice_spacing    = $this->squad_get_margin_padding_fields(
+			'image_choice',
+			esc_html__( 'Image Choice', 'squad-modules-for-divi' )
+		);
+
+		return array_merge_recursive( $fields, $image_choice_background, $image_choice_spacing );
 	}
 
 	/**
@@ -803,6 +1074,58 @@ class Gravity_Forms extends Form_Styler {
 					'toggle_slug' => 'form_button',
 				)
 			),
+			'next_button'        => divi_squad()->d4_module_helper->add_font_field(
+				esc_html__( 'Next Button', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'  => $this->squad_get_css_selector_string( 'form_buttons.next' ),
+						'hover' => $this->squad_get_hover_selector_string( 'form_buttons.next' ),
+					),
+					'font_size'   => array( 'default' => '14px' ),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'next',
+				)
+			),
+			'previous_button'    => divi_squad()->d4_module_helper->add_font_field(
+				esc_html__( 'Previous Button', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'  => $this->squad_get_css_selector_string( 'form_buttons.previous' ),
+						'hover' => $this->squad_get_hover_selector_string( 'form_buttons.previous' ),
+					),
+					'font_size'   => array( 'default' => '14px' ),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'previous',
+				)
+			),
+			'save_button'        => divi_squad()->d4_module_helper->add_font_field(
+				esc_html__( 'Save & Continue Button', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'  => $this->squad_get_css_selector_string( 'form_buttons.save' ),
+						'hover' => $this->squad_get_hover_selector_string( 'form_buttons.save' ),
+					),
+					'font_size'   => array( 'default' => '14px' ),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'save',
+				)
+			),
+			'file_upload_button' => divi_squad()->d4_module_helper->add_font_field(
+				esc_html__( 'File Upload Button', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'  => $this->squad_get_css_selector_string( 'form_buttons.file_upload' ),
+						'hover' => $this->squad_get_css_selector_string( 'form_buttons.file_upload_hover' ),
+					),
+					'font_size'   => array( 'default' => '14px' ),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'file_upload',
+				)
+			),
 			'validation_message' => divi_squad()->d4_module_helper->add_font_field(
 				esc_html__( 'Validation Message', 'squad-modules-for-divi' ),
 				array(
@@ -828,6 +1151,31 @@ class Gravity_Forms extends Form_Styler {
 					'tab_slug'    => 'advanced',
 					'toggle_slug' => 'messages',
 					'sub_toggle'  => 'success',
+				)
+			),
+			'field_validation_message' => divi_squad()->d4_module_helper->add_font_field(
+				esc_html__( 'Field Validation Message', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'      => $this->squad_get_css_selector_string( 'messages.field_validation' ),
+						'important' => 'all',
+					),
+					'font_size'   => array( 'default' => '14px' ),
+					'line_height' => array( 'default' => '1.5em' ),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'messages',
+					'sub_toggle'  => 'field',
+				)
+			),
+			'image_choice_label' => divi_squad()->d4_module_helper->add_font_field(
+				esc_html__( 'Image Choice Label', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'  => $this->squad_get_css_selector_string( 'radio_checkbox.label' ),
+					),
+					'font_size'   => array( 'default' => '14px' ),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'image_choice',
 				)
 			),
 			'error_message'      => divi_squad()->d4_module_helper->add_font_field(
@@ -961,6 +1309,80 @@ class Gravity_Forms extends Form_Styler {
 					'toggle_slug' => 'form_button',
 				)
 			),
+			'next_button'        => divi_squad()->d4_module_helper->add_border_field(
+				esc_html__( 'Next Button', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'      => array(
+							'border_radii'  => $this->squad_get_css_selector_string( 'form_buttons.next' ),
+							'border_styles' => $this->squad_get_css_selector_string( 'form_buttons.next' ),
+						),
+						'important' => 'all',
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'next',
+				)
+			),
+			'previous_button'    => divi_squad()->d4_module_helper->add_border_field(
+				esc_html__( 'Previous Button', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'      => array(
+							'border_radii'  => $this->squad_get_css_selector_string( 'form_buttons.previous' ),
+							'border_styles' => $this->squad_get_css_selector_string( 'form_buttons.previous' ),
+						),
+						'important' => 'all',
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'previous',
+				)
+			),
+			'save_button'        => divi_squad()->d4_module_helper->add_border_field(
+				esc_html__( 'Save & Continue Button', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'      => array(
+							'border_radii'  => $this->squad_get_css_selector_string( 'form_buttons.save' ),
+							'border_styles' => $this->squad_get_css_selector_string( 'form_buttons.save' ),
+						),
+						'important' => 'all',
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'save',
+				)
+			),
+			'file_upload_button' => divi_squad()->d4_module_helper->add_border_field(
+				esc_html__( 'File Upload Button', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'      => array(
+							'border_radii'  => $this->squad_get_css_selector_string( 'form_buttons.file_upload' ),
+							'border_styles' => $this->squad_get_css_selector_string( 'form_buttons.file_upload' ),
+						),
+						'important' => 'all',
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'file_upload',
+				)
+			),
+			'image_choice'       => divi_squad()->d4_module_helper->add_border_field(
+				esc_html__( 'Image Choice', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'      => array(
+							'border_radii'  => $this->squad_get_css_selector_string( 'image_choice.wrapper' ),
+							'border_styles' => $this->squad_get_css_selector_string( 'image_choice.wrapper' ),
+						),
+						'important' => 'all',
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'image_choice',
+				)
+			),
 			'message_validation' => divi_squad()->d4_module_helper->add_border_field(
 				esc_html__( 'Validation Message', 'squad-modules-for-divi' ),
 				array(
@@ -1025,6 +1447,29 @@ class Gravity_Forms extends Form_Styler {
 					),
 					'tab_slug'    => 'advanced',
 					'toggle_slug' => 'message_error',
+				)
+			),
+			'field_validation_message' => divi_squad()->d4_module_helper->add_border_field(
+				esc_html__( 'Field Validation Message', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main'      => array(
+							'border_radii'  => $this->squad_get_css_selector_string( 'messages.field_validation' ),
+							'border_styles' => $this->squad_get_css_selector_string( 'messages.field_validation' ),
+						),
+						'important' => 'all',
+					),
+					'defaults'    => array(
+						'border_radii'  => 'on||||',
+						'border_styles' => array(
+							'width' => '0px',
+							'color' => '#dc3232',
+							'style' => 'solid',
+						),
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'messages',
+					'sub_toggle'  => 'field',
 				)
 			),
 		);
@@ -1101,6 +1546,60 @@ class Gravity_Forms extends Form_Styler {
 					'toggle_slug' => 'form_button',
 				)
 			),
+			'next_button'        => divi_squad()->d4_module_helper->add_box_shadow_field(
+				esc_html__( 'Next Button Box Shadow', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main' => $this->squad_get_css_selector_string( 'form_buttons.next' ),
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'next',
+				)
+			),
+			'previous_button'    => divi_squad()->d4_module_helper->add_box_shadow_field(
+				esc_html__( 'Previous Button Box Shadow', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main' => $this->squad_get_css_selector_string( 'form_buttons.previous' ),
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'previous',
+				)
+			),
+			'save_button'        => divi_squad()->d4_module_helper->add_box_shadow_field(
+				esc_html__( 'Save & Continue Button Box Shadow', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main' => $this->squad_get_css_selector_string( 'form_buttons.save' ),
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'save',
+				)
+			),
+			'file_upload_button' => divi_squad()->d4_module_helper->add_box_shadow_field(
+				esc_html__( 'File Upload Button Box Shadow', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main' => $this->squad_get_css_selector_string( 'form_buttons.file_upload' ),
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'form_buttons',
+					'sub_toggle'  => 'file_upload',
+				)
+			),
+			'image_choice'       => divi_squad()->d4_module_helper->add_box_shadow_field(
+				esc_html__( 'Image Choice Box Shadow', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main' => $this->squad_get_css_selector_string( 'image_choice.wrapper' ),
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'image_choice',
+				)
+			),
 			'message_validation' => divi_squad()->d4_module_helper->add_box_shadow_field(
 				esc_html__( 'Validation Message Box Shadow', 'squad-modules-for-divi' ),
 				array(
@@ -1129,6 +1628,17 @@ class Gravity_Forms extends Form_Styler {
 					),
 					'tab_slug'    => 'advanced',
 					'toggle_slug' => 'message_error',
+				)
+			),
+			'field_validation_message' => divi_squad()->d4_module_helper->add_box_shadow_field(
+				esc_html__( 'Field Validation Message Box Shadow', 'squad-modules-for-divi' ),
+				array(
+					'css'         => array(
+						'main' => $this->squad_get_css_selector_string( 'messages.field_validation' ),
+					),
+					'tab_slug'    => 'advanced',
+					'toggle_slug' => 'messages',
+					'sub_toggle'  => 'field',
 				)
 			),
 		);
@@ -1183,6 +1693,20 @@ class Gravity_Forms extends Form_Styler {
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'required_input', $this->squad_get_css_selector_string( 'required_field.input' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'required_error', $this->squad_get_css_selector_string( 'required_field.error' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'page_steps_text', $this->squad_get_css_selector_string( 'page_steps.step' ) );
+		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'next_button_text', $this->squad_get_css_selector_string( 'form_buttons.next' ) );
+		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'previous_button_text', $this->squad_get_css_selector_string( 'form_buttons.previous' ) );
+		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'save_button_text', $this->squad_get_css_selector_string( 'form_buttons.save' ) );
+		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'file_upload_button_text', $this->squad_get_css_selector_string( 'form_buttons.file_upload' ) );
+		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'next_button', $this->squad_get_css_selector_string( 'form_buttons.next' ) );
+		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'previous_button', $this->squad_get_css_selector_string( 'form_buttons.previous' ) );
+		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'save_button', $this->squad_get_css_selector_string( 'form_buttons.save' ) );
+		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'file_upload_button', $this->squad_get_css_selector_string( 'form_buttons.file_upload' ) );
+		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'image_choice', $this->squad_get_css_selector_string( 'image_choice.wrapper' ) );
+		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'next_button', $this->squad_get_css_selector_string( 'form_buttons.next' ) );
+		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'previous_button', $this->squad_get_css_selector_string( 'form_buttons.previous' ) );
+		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'save_button', $this->squad_get_css_selector_string( 'form_buttons.save' ) );
+		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'file_upload_button', $this->squad_get_css_selector_string( 'form_buttons.file_upload' ) );
+		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'image_choice', $this->squad_get_css_selector_string( 'image_choice.wrapper' ) );
 
 		/**
 		 * Fires after adding transition fields to the Gravity Forms module.
@@ -1214,6 +1738,7 @@ class Gravity_Forms extends Form_Styler {
 				'form_title_padding'          => array( 'padding' => $this->squad_get_css_selector_string( 'typography.title' ) ),
 			)
 		);
+
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'form_title_text', $this->squad_get_css_selector_string( 'typography.title' ) );
 		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'form_title', $this->squad_get_css_selector_string( 'typography.title' ) );
 		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'form_title', $this->squad_get_css_selector_string( 'typography.title' ) );
@@ -1238,6 +1763,7 @@ class Gravity_Forms extends Form_Styler {
 				'form_description_padding'          => array( 'padding' => $this->squad_get_css_selector_string( 'typography.description' ) ),
 			)
 		);
+
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'form_description_text', $this->squad_get_css_selector_string( 'typography.description' ) );
 		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'form_description', $this->squad_get_css_selector_string( 'typography.description' ) );
 		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'form_description', $this->squad_get_css_selector_string( 'typography.description' ) );
@@ -1264,9 +1790,23 @@ class Gravity_Forms extends Form_Styler {
 				'message_validation_padding'          => array( 'padding' => $this->squad_get_css_selector_string( 'messages.validation' ) ),
 			)
 		);
+
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'message_validation_text', $this->squad_get_css_selector_string( 'messages.validation' ) );
 		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'message_validation', $this->squad_get_css_selector_string( 'messages.validation' ) );
 		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'message_validation', $this->squad_get_css_selector_string( 'messages.validation' ) );
+
+		$fields = array_merge(
+			$fields,
+			array(
+				'field_validation_message_background_color' => array( 'background' => $this->squad_get_css_selector_string( 'messages.field_validation' ) ),
+				'field_validation_message_margin'           => array( 'margin' => $this->squad_get_css_selector_string( 'messages.field_validation' ) ),
+				'field_validation_message_padding'          => array( 'padding' => $this->squad_get_css_selector_string( 'messages.field_validation' ) ),
+			)
+		);
+
+		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'field_validation_message_text', $this->squad_get_css_selector_string( 'messages.field_validation' ) );
+		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'field_validation_message', $this->squad_get_css_selector_string( 'messages.field_validation' ) );
+		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'field_validation_message', $this->squad_get_css_selector_string( 'messages.field_validation' ) );
 	}
 
 	/**
@@ -1283,6 +1823,12 @@ class Gravity_Forms extends Form_Styler {
 		$parent_fields['form_title_background']         = $this->squad_get_css_selector_string( 'typography.title' );
 		$parent_fields['form_description_background']   = $this->squad_get_css_selector_string( 'typography.description' );
 		$parent_fields['message_validation_background'] = $this->squad_get_css_selector_string( 'messages.validation' );
+		$parent_fields['field_validation_message_background'] = $this->squad_get_css_selector_string( 'messages.field_validation' );
+		$parent_fields['next_button_background']        = $this->squad_get_css_selector_string( 'form_buttons.next' );
+		$parent_fields['previous_button_background']    = $this->squad_get_css_selector_string( 'form_buttons.previous' );
+		$parent_fields['save_button_background']        = $this->squad_get_css_selector_string( 'form_buttons.save' );
+		$parent_fields['file_upload_button_background'] = $this->squad_get_css_selector_string( 'form_buttons.file_upload' );
+		$parent_fields['image_choice_background']       = $this->squad_get_css_selector_string( 'image_choice.wrapper' );
 
 		return $parent_fields;
 	}
@@ -1305,8 +1851,75 @@ class Gravity_Forms extends Form_Styler {
 		$parent_fields['form_title']         = $this->squad_get_css_selector_string( 'typography.title' );
 		$parent_fields['form_description']   = $this->squad_get_css_selector_string( 'typography.description' );
 		$parent_fields['validation_message'] = $this->squad_get_css_selector_string( 'messages.validation' );
+		$parent_fields['field_validation_message'] = $this->squad_get_css_selector_string( 'messages.field_validation' );
+		$parent_fields['next_button']        = $this->squad_get_css_selector_string( 'form_buttons.next' );
+		$parent_fields['previous_button']    = $this->squad_get_css_selector_string( 'form_buttons.previous' );
+		$parent_fields['save_button']        = $this->squad_get_css_selector_string( 'form_buttons.save' );
+		$parent_fields['file_upload_button'] = $this->squad_get_css_selector_string( 'form_buttons.file_upload' );
+		$parent_fields['image_choice']       = $this->squad_get_css_selector_string( 'image_choice.wrapper' );
 
 		return $parent_fields;
+	}
+
+	/**
+	 * Get module stylesheet selectors.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @param array<string, mixed> $attrs List of attributes.
+	 *
+	 * @return array<string, mixed> Array of stylesheet selectors.
+	 */
+	protected function squad_get_module_stylesheet_selectors( array $attrs ): array {
+		$options = parent::squad_get_module_stylesheet_selectors( $attrs );
+
+		$this->squad_add_form_variable_stylesheet_option( $options, $attrs );
+
+		return $options;
+	}
+
+	/**
+	 * Add form variable options to the stylesheet selectors.
+	 *
+	 * @since  3.2.0
+	 * @access protected
+	 *
+	 * @param array<string, mixed> $options Array of options to add button width option to.
+	 * @param array<string, mixed> $attrs   List of attributes.
+	 *
+	 * @return void
+	 */
+	protected function squad_add_form_variable_stylesheet_option( array &$options, array $attrs ): void {
+		$options['fields_wrapper_column_gap'] = array(
+			'type'           => 'default',
+			'selector'       => $this->fields_wrapper_selector,
+			'hover_selector' => $this->squad_get_hover_selector( $this->fields_wrapper_selector ),
+			'css_property'   => '--gf-form-gap-x',
+			'data_type'      => 'range',
+		);
+		$options['fields_wrapper_row_gap'] = array(
+			'type'           => 'default',
+			'selector'       => $this->fields_wrapper_selector,
+			'hover_selector' => $this->squad_get_hover_selector( $this->fields_wrapper_selector ),
+			'css_property'   => '--gf-form-gap-y',
+			'data_type'      => 'range',
+		);
+
+		$options['wrapper_footer_margin_start'] = array(
+			'type'           => 'default',
+			'selector'       => $this->form_footer_selector,
+			'hover_selector' => $this->squad_get_hover_selector( $this->form_footer_selector ),
+			'css_property'   => '--gf-form-footer-margin-y-start',
+			'data_type'      => 'range',
+		);
+		$options['wrapper_footer_margin_end'] = array(
+			'type'           => 'default',
+			'selector'       => $this->form_footer_selector,
+			'hover_selector' => $this->squad_get_hover_selector( $this->form_footer_selector ),
+			'css_property'   => '--gf-form-footer-margin-y-end',
+			'data_type'      => 'range',
+		);
 	}
 
 	/**

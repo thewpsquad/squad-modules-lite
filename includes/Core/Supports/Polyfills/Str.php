@@ -35,12 +35,16 @@ class Str {
 	 * @return bool True if `$haystack` starts with `$needle`, otherwise false.
 	 */
 	public static function starts_with( string $haystack, string $needle ): bool {
-		if ( function_exists( '\str_starts_with' ) ) {
-			return \str_starts_with( $haystack, $needle );
-		}
-
 		if ( '' === $needle ) {
 			return true;
+		}
+
+		if ( '' === $haystack ) {
+			return false;
+		}
+
+		if ( function_exists( '\str_starts_with' ) ) {
+			return \str_starts_with( $haystack, $needle );
 		}
 
 		return 0 === strpos( $haystack, $needle );
@@ -58,12 +62,16 @@ class Str {
 	 * @return bool True if `$haystack` ends with `$needle`, otherwise false.
 	 */
 	public static function ends_with( string $haystack, string $needle ): bool {
-		if ( function_exists( '\str_ends_with' ) ) {
-			return \str_ends_with( $haystack, $needle );
+		if ( '' === $needle ) {
+			return true;
 		}
 
 		if ( '' === $haystack ) {
-			return '' === $needle;
+			return false;
+		}
+
+		if ( function_exists( '\str_ends_with' ) ) {
+			return \str_ends_with( $haystack, $needle );
 		}
 
 		$len = strlen( $needle );
@@ -82,12 +90,16 @@ class Str {
 	 * @return bool True if `$needle` is in `$haystack`, otherwise false.
 	 */
 	public static function contains( string $haystack, string $needle ): bool {
-		if ( function_exists( '\str_contains' ) ) {
-			return \str_contains( $haystack, $needle );
-		}
-
 		if ( '' === $needle ) {
 			return true;
+		}
+
+		if ( '' === $haystack ) {
+			return false;
+		}
+
+		if ( function_exists( '\str_contains' ) ) {
+			return \str_contains( $haystack, $needle );
 		}
 
 		return false !== strpos( $haystack, $needle );

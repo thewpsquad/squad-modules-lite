@@ -25,6 +25,7 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 
 use DiviSquad\Builder\Version5\Abstracts\Form_Styler;
 use function do_shortcode;
+use function esc_html__;
 
 /**
  * SureForms Styler module class.
@@ -103,5 +104,34 @@ class Sure_Forms extends Form_Styler {
 		);
 
 		return do_shortcode( $shortcode );
+	}
+
+	/**
+	 * Render SureForms validation (error) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Validation preview markup.
+	 */
+	protected static function render_preview_validation_messages(): string {
+		return sprintf(
+			'<p id="srfm-error-message" class="srfm-common-error-message srfm-error-message srfm-footer-error"><span class="srfm-error-content">%1$s</span></p><div class="srfm-error-wrap"><div class="srfm-error-message" data-srfm-id="srfm-error-1">%2$s</div></div>',
+			esc_html__( 'There was an error trying to submit your form. Please try again.', 'squad-modules-for-divi' ),
+			esc_html__( 'This field is required.', 'squad-modules-for-divi' )
+		);
+	}
+
+	/**
+	 * Render SureForms confirmation (success) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Confirmation preview markup.
+	 */
+	protected static function render_preview_confirmation_message(): string {
+		return sprintf(
+			'<div class="srfm-single-form srfm-success-box in-page srfm-active"><div class="srfm-success-box-description">%s</div></div>',
+			esc_html__( 'Your form has been submitted successfully.', 'squad-modules-for-divi' )
+		);
 	}
 }

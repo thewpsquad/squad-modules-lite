@@ -25,6 +25,7 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 
 use DiviSquad\Builder\Version5\Abstracts\Form_Styler;
 use function do_shortcode;
+use function esc_html__;
 
 /**
  * MetForm Styler module class.
@@ -103,5 +104,34 @@ class Met_Form extends Form_Styler {
 		);
 
 		return do_shortcode( $shortcode );
+	}
+
+	/**
+	 * Render MetForm validation (error) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Validation preview markup.
+	 */
+	protected static function render_preview_validation_messages(): string {
+		return sprintf(
+			'<div class="mf-main-response-wrap mf-response-msg-wrap mf-error-res" data-show="1"><div class="mf-response-msg"><i class="fas fa-exclamation-triangle mf-alert-icon"></i><p>%1$s</p></div></div><span class="mf-error-message">%2$s</span>',
+			esc_html__( 'Please fill out all required fields.', 'squad-modules-for-divi' ),
+			esc_html__( 'This field is required.', 'squad-modules-for-divi' )
+		);
+	}
+
+	/**
+	 * Render MetForm confirmation (success) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Confirmation preview markup.
+	 */
+	protected static function render_preview_confirmation_message(): string {
+		return sprintf(
+			'<div class="mf-main-response-wrap mf-response-msg-wrap" data-show="1"><div class="mf-response-msg"><i class="fas fa-check mf-success-icon"></i><p>%s</p></div></div>',
+			esc_html__( 'Your form has been submitted.', 'squad-modules-for-divi' )
+		);
 	}
 }

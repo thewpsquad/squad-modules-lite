@@ -65,9 +65,20 @@ class Builder implements Hookable {
 		add_filter( 'divi_squad_modules_registered_list', array( $this, 'registered_modules' ) );
 		add_filter( 'divi_squad_modules_premium_list', array( $this, 'premium_modules' ) );
 
-		// Feed the Divi 5 Visual Builder the list of available forms (per plugin) so the
-		// form-styler modules' form-picker dropdowns can populate from the `divi/settings`
-		// store. Mirrors Divi core's `contactForm7` settings-data item.
+		/*
+		 * Registered on init, not on a settings-data action.
+		 *
+		 * SettingsData::load() calls register_items() straight away and the registered
+		 * values are then delivered through the divi_visual_builder_settings_data filter.
+		 * The ..._before_register_all_shortcodes action this used to hook fires inside the
+		 * after-app-load REST controller — a later request entirely — so the item was
+		 * added long after the app-load payload had been built and the pickers had already
+		 * looked for it. Registering during init puts it in the static list before the
+		 * filter runs, which is all the timing requires.
+		 */
+		add_action( 'init', array( $this, 'register_form_styler_settings_item' ), 20 );
+
+		// Kept so anything already filtering this value keeps working.
 		add_filter( 'divi_visual_builder_settings_data', array( $this, 'inject_form_styler_settings_data' ) );
 	}
 
@@ -79,14 +90,43 @@ class Builder implements Hookable {
 	 * matching the option shape Divi's own `divi/select-*` field components consume. Only
 	 * form plugins that are active contribute entries.
 	 *
-	 * @since 3.4.0
+	 * Registered with a usage of `app_load` so the value is in the store before the builder
+	 * renders its fields, which is what Divi does for its own `contactForm7` item.
 	 *
-	 * @param array<string, mixed> $settings Existing VB settings data.
+	 * @since 4.6.2
 	 *
-	 * @return array<string, mixed>
+	 * @return void
 	 */
-	public function inject_form_styler_settings_data( array $settings ): array {
-		$types = array(
+	public function register_form_styler_settings_item(): void {
+		if ( ! class_exists( '\\ET\\Builder\\VisualBuilder\\SettingsData\\SettingsData' ) ) {
+			return;
+		}
+
+		try {
+			\ET\Builder\VisualBuilder\SettingsData\SettingsData::register_item(
+				array(
+					'name'               => 'squadForms',
+					'usage'              => 'app_load',
+					'get_value_function' => array( $this, 'get_form_styler_settings_value' ),
+				)
+			);
+		} catch ( \Throwable $e ) {
+			divi_squad()->log_error( $e, 'Failed to register the form-styler settings data item' );
+		}
+	}
+
+	/**
+	 * Which form plugins are active.
+	 *
+	 * Single source of truth for the detection checks — the settings-data value and the
+	 * legacy filter both read it, so a tenth form plugin is added in one place.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return array<string, bool> Form type key => whether its plugin is active.
+	 */
+	protected function get_active_form_plugin_types(): array {
+		return array(
 			'cf7'           => class_exists( 'WPCF7' ),
 			'wpforms'       => function_exists( 'wpforms' ),
 			'gravity_forms' => function_exists( 'gravity_form' ),
@@ -97,26 +137,70 @@ class Builder implements Hookable {
 			'metform'       => class_exists( 'MetForm\Plugin' ),
 			'sureforms'     => defined( 'SRFM_VER' ),
 		);
+	}
 
-		$forms_data = array();
+	/**
+	 * The available forms per plugin, in the shape Divi's select fields consume.
+	 *
+	 * Each form-styler module reads `divi/settings` -> `getSetting('squadForms')[<type>]` to
+	 * populate its form-picker dropdown. The shape per type is `{ <formKey>: { label } }`,
+	 * matching the option shape Divi's own `divi/select-*` field components consume. Only
+	 * form plugins that are active contribute entries.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return array<string, array<string, array<string, string>>>
+	 */
+	public function get_form_styler_settings_value(): array {
+		static $forms_data = null;
 
-		foreach ( $types as $type => $is_active ) {
-			$forms = array();
+		if ( null === $forms_data ) {
+			$forms_data = array();
 
-			if ( $is_active ) {
-				try {
-					foreach ( (array) divi_squad()->forms_element->get_forms_by( $type, 'title' ) as $key => $title ) {
-						$forms[ (string) $key ] = array( 'label' => (string) $title );
+			foreach ( $this->get_active_form_plugin_types() as $type => $is_active ) {
+				$forms = array();
+
+				if ( $is_active ) {
+					try {
+						foreach ( (array) divi_squad()->forms_element->get_forms_by( $type, 'title' ) as $key => $title ) {
+							/*
+							 * `get_forms_by()` prepends the "Select a form" placeholder option for the
+							 * D4 frontend. That placeholder is not a real form: include it in the VB
+							 * payload and the picker's `formIds[0]` default becomes a form that never
+							 * renders, so drop it here.
+							 */
+							if ( divi_squad()->forms_element::DEFAULT_FORM_ID === $key ) {
+								continue;
+							}
+
+							$forms[ (string) $key ] = array( 'label' => (string) $title );
+						}
+					} catch ( \Throwable $e ) {
+						divi_squad()->log_error( $e, sprintf( 'Failed to collect %s forms for the Divi 5 builder', $type ) );
 					}
-				} catch ( \Throwable $e ) {
-					divi_squad()->log_error( $e, sprintf( 'Failed to collect %s forms for the Divi 5 builder', $type ) );
 				}
-			}
 
-			$forms_data[ $type ] = $forms;
+				$forms_data[ $type ] = $forms;
+			}
 		}
 
-		$settings['squadForms'] = $forms_data;
+		return $forms_data;
+	}
+
+	/**
+	 * Inject the available forms into the Divi 5 VB settings data.
+	 *
+	 * Retained for anything filtering this payload; the store value itself now comes from
+	 * the registered settings item above.
+	 *
+	 * @since 3.4.0
+	 *
+	 * @param array<string, mixed> $settings Existing VB settings data.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function inject_form_styler_settings_data( array $settings ): array {
+		$settings['squadForms'] = $this->get_form_styler_settings_value();
 
 		return $settings;
 	}

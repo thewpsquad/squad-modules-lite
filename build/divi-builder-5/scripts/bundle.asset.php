@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('lodash', 'react', 'react-jsx-runtime', 'wp-data', 'wp-element', 'wp-hooks', 'wp-i18n'), 'version' => '0d1479fbaee2c03acddd');
+<?php return array('dependencies' => array('divi-data', 'divi-vendor-react', 'divi-vendor-wp-element', 'divi-vendor-wp-hooks', 'divi-vendor-wp-i18n', 'lodash'), 'version' => 'a12f6ba40b95f951d499');

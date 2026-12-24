@@ -162,6 +162,19 @@ class Forms {
 		return array(
 			'wrapper'         => array( 'label' => __( 'Wrapper', 'squad-modules-for-divi' ) ),
 			'field'           => array( 'label' => __( 'Field', 'squad-modules-for-divi' ) ),
+
+			/*
+			 * The field grid, the footer and select fields each get their own spacing
+			 * controls. Previously the only spacing available was on the fields
+			 * themselves, so the gap between fields (a grid property of their container)
+			 * and the space above the submit button (a footer property) could not be
+			 * changed from the builder at all — users had to write CSS by hand. Selects
+			 * are separated from the shared field padding because a dropdown carries an
+			 * indicator glyph and rarely wants the same padding as a text input.
+			 */
+			'fields_wrapper'  => array( 'label' => __( 'Field Grid', 'squad-modules-for-divi' ) ),
+			'form_footer'     => array( 'label' => __( 'Footer', 'squad-modules-for-divi' ) ),
+			'select_field'    => array( 'label' => __( 'Select Field', 'squad-modules-for-divi' ) ),
 			'message_error'   => array( 'label' => __( 'Message', 'squad-modules-for-divi' ) ),
 			'message_success' => array( 'label' => __( 'Message', 'squad-modules-for-divi' ) ),
 		);

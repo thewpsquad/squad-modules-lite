@@ -25,6 +25,7 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 
 use DiviSquad\Builder\Version5\Abstracts\Form_Styler;
 use function do_shortcode;
+use function esc_html__;
 
 /**
  * Ninja Forms Styler module class.
@@ -103,5 +104,33 @@ class Ninja_Forms extends Form_Styler {
 		);
 
 		return do_shortcode( $shortcode );
+	}
+
+	/**
+	 * Render Ninja Forms validation (error) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Validation preview markup.
+	 */
+	protected static function render_preview_validation_messages(): string {
+		return sprintf(
+			'<div id="nf-form-errors-1" class="nf-form-errors" role="alert"><div class="nf-error-msg nf-error-0">%s</div></div>',
+			esc_html__( 'Please complete all required fields.', 'squad-modules-for-divi' )
+		);
+	}
+
+	/**
+	 * Render Ninja Forms confirmation (success) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Confirmation preview markup.
+	 */
+	protected static function render_preview_confirmation_message(): string {
+		return sprintf(
+			'<div class="nf-response-msg"><p>%s</p></div>',
+			esc_html__( 'Thanks for submitting your form.', 'squad-modules-for-divi' )
+		);
 	}
 }

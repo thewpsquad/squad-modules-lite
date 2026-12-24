@@ -303,6 +303,12 @@ class Forminator extends Form_Styler {
 		$css_selectors = array(
 			'form'          => array(
 				'form' => "$this->main_css_element div form.forminator-ui.forminator-custom-form",
+
+				/*
+				 * The footer row holding the submit button. Forminator renders the button
+				 * inside `.forminator-row.forminator-row-last` (front-render.php get_button_markup).
+				 */
+				'footer' => "$this->main_css_element div form.forminator-ui.forminator-custom-form .forminator-row.forminator-row-last",
 			),
 			'fields'        => array(
 				'all'      => $this->get_field_selector(),
@@ -350,6 +356,8 @@ class Forminator extends Form_Styler {
 	protected function squad_init_selectors(): void {
 		$this->form_selector            = $this->squad_get_css_selector_string( 'form.form' );
 		$this->field_selector           = $this->squad_get_css_selector_string( 'fields.all' );
+		$this->form_footer_selector     = $this->squad_get_css_selector_string( 'form.footer' );
+		$this->select_field_selector    = $this->squad_get_css_selector_string( 'fields.select' );
 		$this->submit_button_selector   = $this->squad_get_css_selector_string( 'submit_button.all' );
 		$this->error_message_selector   = $this->squad_get_css_selector_string( 'messages.error' );
 		$this->success_message_selector = $this->squad_get_css_selector_string( 'messages.success' );

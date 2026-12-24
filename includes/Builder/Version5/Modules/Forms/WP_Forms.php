@@ -25,6 +25,7 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 
 use DiviSquad\Builder\Version5\Abstracts\Form_Styler;
 use function do_shortcode;
+use function esc_html__;
 
 /**
  * WP Forms Styler module class.
@@ -103,5 +104,33 @@ class WP_Forms extends Form_Styler {
 		);
 
 		return do_shortcode( $shortcode );
+	}
+
+	/**
+	 * Render WP Forms validation (error) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Validation preview markup.
+	 */
+	protected static function render_preview_validation_messages(): string {
+		return sprintf(
+			'<div class="wpforms-error-container"><div class="wpforms-error">%s</div></div>',
+			esc_html__( 'Please enter a valid email address.', 'squad-modules-for-divi' )
+		);
+	}
+
+	/**
+	 * Render WP Forms confirmation (success) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Confirmation preview markup.
+	 */
+	protected static function render_preview_confirmation_message(): string {
+		return sprintf(
+			'<div class="wpforms-confirmation-container-full"><p>%s</p></div>',
+			esc_html__( 'Thanks for contacting us! We will be in touch with you shortly.', 'squad-modules-for-divi' )
+		);
 	}
 }

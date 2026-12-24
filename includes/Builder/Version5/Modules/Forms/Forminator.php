@@ -25,6 +25,7 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 
 use DiviSquad\Builder\Version5\Abstracts\Form_Styler;
 use function do_shortcode;
+use function esc_html__;
 
 /**
  * Forminator Styler module class.
@@ -103,5 +104,34 @@ class Forminator extends Form_Styler {
 		);
 
 		return do_shortcode( $shortcode );
+	}
+
+	/**
+	 * Render Forminator validation (error) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Validation preview markup.
+	 */
+	protected static function render_preview_validation_messages(): string {
+		return sprintf(
+			'<div class="forminator-response-message forminator-error" aria-hidden="true"><label class="forminator-label--forminator-error">%1$s</label></div><span class="forminator-error-message">%2$s</span>',
+			esc_html__( 'Please correct the errors above.', 'squad-modules-for-divi' ),
+			esc_html__( 'This field is required.', 'squad-modules-for-divi' )
+		);
+	}
+
+	/**
+	 * Render Forminator confirmation (success) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Confirmation preview markup.
+	 */
+	protected static function render_preview_confirmation_message(): string {
+		return sprintf(
+			'<div class="forminator-response-message forminator-success"><label class="forminator-label--forminator-success">%s</label></div>',
+			esc_html__( 'Your form has been submitted.', 'squad-modules-for-divi' )
+		);
 	}
 }

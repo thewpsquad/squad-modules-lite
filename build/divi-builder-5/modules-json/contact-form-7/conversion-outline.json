@@ -33,6 +33,6 @@
   },
   "module": {
     "form_id": "forms.innerContent.*.formId",
-    "form_messages__enable": "forms.innerContent.*.formMessages"
+    "form_messages__enable": "forms.advanced.*.showValidationMessagesPreview"
   }
 }

@@ -316,10 +316,16 @@ class Contact_Form_7 extends Form_Styler {
 				),
 			),
 			'fields'        => array(
-				'all'      => "$this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-form-control:not(.wpcf7-submit)",
+				'all'      => "$this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-form-control:not(.wpcf7-submit):not([type=\"checkbox\"]):not([type=\"radio\"])",
 				'input'    => "$this->main_css_element div .wpcf7 form.wpcf7-form input.wpcf7-form-control",
 				'textarea' => "$this->main_css_element div .wpcf7 form.wpcf7-form textarea.wpcf7-form-control",
 				'select'   => "$this->main_css_element div .wpcf7 form.wpcf7-form select.wpcf7-form-control",
+			),
+			'radio_checkbox' => array(
+				'wrapper' => "$this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-checkbox, $this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-radio",
+				'item'    => "$this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-list-item",
+				'input'   => "$this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-list-item input[type=\"checkbox\"], $this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-list-item input[type=\"radio\"]",
+				'label'   => "$this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-list-item-label",
 			),
 			'submit_button' => array(
 				'all' => "$this->main_css_element div .wpcf7 form.wpcf7-form .wpcf7-submit",
@@ -353,6 +359,7 @@ class Contact_Form_7 extends Form_Styler {
 	protected function squad_init_selectors(): void {
 		$this->form_selector            = $this->squad_get_css_selector_string( 'form.form' );
 		$this->field_selector           = $this->squad_get_css_selector_string( 'fields.all' );
+		$this->select_field_selector    = $this->squad_get_css_selector_string( 'fields.select' );
 		$this->submit_button_selector   = $this->squad_get_css_selector_string( 'submit_button.all' );
 		$this->error_message_selector   = $this->squad_get_css_selector_string( 'messages.error' );
 		$this->success_message_selector = $this->squad_get_css_selector_string( 'messages.success' );
@@ -422,6 +429,38 @@ class Contact_Form_7 extends Form_Styler {
 		 * @param self  $module  Current module instance
 		 */
 		return apply_filters( 'divi_squad_module_cf7_stylesheet_selectors', $options, $attrs, $this );
+	}
+
+	/**
+	 * Get background option fields for various form elements.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @return array<string, string> An associative array of form elements and their corresponding CSS selectors.
+	 */
+	protected function squad_get_background_stylesheet_option_fields(): array {
+		$parent_fields = parent::squad_get_background_stylesheet_option_fields();
+
+		$parent_fields['message_validation_background'] = $this->squad_get_css_selector_string( 'messages.validation' );
+
+		return $parent_fields;
+	}
+
+	/**
+	 * Get margin and padding option fields for various form elements.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @return array<string, string> An associative array of form elements and their corresponding CSS selectors.
+	 */
+	protected function squad_get_margin_padding_stylesheet_option_fields(): array {
+		$parent_fields = parent::squad_get_margin_padding_stylesheet_option_fields();
+
+		$parent_fields['message_validation'] = $this->squad_get_css_selector_string( 'messages.validation' );
+
+		return $parent_fields;
 	}
 
 	/**
@@ -503,6 +542,56 @@ class Contact_Form_7 extends Form_Styler {
 	}
 
 	/**
+	 * Get design fields for the module.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @return array<string, mixed> Array of design fields.
+	 */
+	protected function squad_get_design_fields(): array {
+		$parent_fields             = parent::squad_get_design_fields();
+		$validation_message_fields = $this->squad_get_validation_message_fields();
+
+		return array_merge_recursive(
+			$parent_fields,
+			$validation_message_fields
+		);
+	}
+
+	/**
+	 * Get validation message fields for the module.
+	 *
+	 * Defines the fields related to the validation message styling.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @return array<string, mixed> An array of validation message field definitions.
+	 */
+	protected function squad_get_validation_message_fields(): array {
+		$background_fields     = $this->squad_add_background_field(
+			esc_html__( 'Validation Message Background', 'squad-modules-for-divi' ),
+			'message_validation_background',
+			'field_validation'
+		);
+		$margin_padding_fields = $this->squad_get_margin_padding_fields(
+			'message_validation',
+			esc_html__( 'Validation Message', 'squad-modules-for-divi' )
+		);
+
+		// Re-home margin/padding under the field_validation toggle (the helper defaults to the field prefix).
+		foreach ( $margin_padding_fields as &$margin_padding_field ) {
+			if ( is_array( $margin_padding_field ) ) {
+				$margin_padding_field['toggle_slug'] = 'field_validation';
+			}
+		}
+		unset( $margin_padding_field );
+
+		return array_merge_recursive( $background_fields, $margin_padding_fields );
+	}
+
+	/**
 	 * Add transition fields to the provided fields array.
 	 *
 	 * @since  1.0.0
@@ -524,6 +613,8 @@ class Contact_Form_7 extends Form_Styler {
 		do_action( 'divi_squad_module_cf7_before_add_transition_fields', $fields, $this );
 
 		parent::squad_add_transition_fields( $fields );
+
+		$this->squad_add_validation_message_transition_fields( $fields );
 
 		$font_transitions = array(
 			'field_label_text'       => 'typography.labels',
@@ -582,6 +673,24 @@ class Contact_Form_7 extends Form_Styler {
 		 * @param self  $module Current module instance
 		 */
 		do_action( 'divi_squad_module_cf7_after_add_transition_fields', $fields, $this );
+	}
+
+	/**
+	 * Add validation message transition fields.
+	 *
+	 * Adds transition fields for the validation message styling options.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @param array<string, mixed> $fields Array of fields to add validation message transition fields to.
+	 *
+	 * @return void
+	 */
+	protected function squad_add_validation_message_transition_fields( array &$fields ): void {
+		$fields['message_validation_background_color'] = array( 'background' => $this->squad_get_css_selector_string( 'messages.validation' ) );
+		$fields['message_validation_margin']           = array( 'margin' => $this->squad_get_css_selector_string( 'messages.validation' ) );
+		$fields['message_validation_padding']          = array( 'padding' => $this->squad_get_css_selector_string( 'messages.validation' ) );
 	}
 
 	/**

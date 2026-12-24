@@ -81,24 +81,6 @@
                 }
               }
             },
-            "formMessages": {
-              "groupSlug": "contentForm",
-              "attrName": "forms.innerContent",
-              "subName": "formMessages",
-              "label": "Show Error & Success Messages",
-              "description": "Display sample error and success messages in the Visual Builder so they can be styled.",
-              "features": {
-                "responsive": false,
-                "hover": false,
-                "sticky": false
-              },
-              "render": true,
-              "priority": 20,
-              "component": {
-                "type": "field",
-                "name": "divi/toggle"
-              }
-            },
             "formTitle": {
               "groupSlug": "contentForm",
               "attrName": "forms.innerContent",
@@ -134,10 +116,15 @@
                 "type": "field",
                 "name": "divi/toggle"
               }
-            },
-            "formAjax": {
+            }
+          }
+        },
+        "advanced": {
+          "formAjax": {
+            "groupType": "group-item",
+            "item": {
               "groupSlug": "contentForm",
-              "attrName": "forms.innerContent",
+              "attrName": "forms.advanced",
               "subName": "formAjax",
               "label": "Enable AJAX Submission",
               "description": "Submit the form without reloading the page.",
@@ -147,7 +134,49 @@
                 "sticky": false
               },
               "render": true,
-              "priority": 50,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            }
+          },
+          "showValidationMessagesPreview": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentForm",
+              "attrName": "forms.advanced",
+              "subName": "showValidationMessagesPreview",
+              "label": "Show validation messages (builder preview)",
+              "description": "Visual Builder only. Renders the form plugin's real validation messages so the validation message styles can be previewed.",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            }
+          },
+          "showConfirmationMessagePreview": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentForm",
+              "attrName": "forms.advanced",
+              "subName": "showConfirmationMessagePreview",
+              "label": "Show confirmation message (builder preview)",
+              "description": "Visual Builder only. Renders the form plugin's real confirmation message so the success message styles can be previewed.",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
@@ -217,18 +246,452 @@
         }
       }
     },
+    "fieldsWrapper": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gform_fields",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldsWrapper",
+              "attrName": "fieldsWrapper.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "formFooter": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gform_footer, {{selector}} .gform_wrapper .gform-footer",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormFooter",
+              "attrName": "formFooter.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormFooter",
+              "attrName": "formFooter.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormFooter",
+              "attrName": "formFooter.decoration.spacing",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "selectField": {
+      "type": "object",
+      "selector": "{{selector}} .gfield select",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.font",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.spacing",
+              "priority": 50,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
     "field": {
       "type": "object",
-      "selector": "{{selector}} .gfield input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"submit\"]), {{selector}} .gfield textarea, {{selector}} .gfield select",
+      "selector": "{{selector}} .gform_wrapper input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):not([type=\"button\"]):not([type=\"hidden\"]):not(.gform-phone__search), {{selector}} .gform_wrapper textarea, {{selector}} .gform_wrapper select, {{selector}} .gform_wrapper button.gform-phone__country-selector",
       "elementType": "field",
       "settings": {
         "advanced": {},
         "decoration": {}
       }
     },
+    "formTitle": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gform_title",
+      "settings": {
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormTitle",
+              "attrName": "formTitle.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormTitle",
+              "attrName": "formTitle.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "formDescription": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gform_description",
+      "settings": {
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormDescription",
+              "attrName": "formDescription.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormDescription",
+              "attrName": "formDescription.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "fieldDescription": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gfield_description:not(.gfield_validation_message):not(.validation_message), {{selector}} .gform_wrapper .gsection_description, {{selector}} .gform_wrapper .gfield_consent_description",
+      "settings": {
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldDescription",
+              "attrName": "fieldDescription.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldDescription",
+              "attrName": "fieldDescription.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "fieldSubLabel": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gform-field-label--type-sub, {{selector}} .gform_wrapper .gform-field-label--type-sub-large",
+      "settings": {
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldSubLabel",
+              "attrName": "fieldSubLabel.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldSubLabel",
+              "attrName": "fieldSubLabel.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "requiredIndicator": {
+      "type": "object",
+      "selector": "{{selector}} .gfield_required, {{selector}} .gfield_required_text",
+      "settings": {
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designRequiredIndicator",
+              "attrName": "requiredIndicator.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designRequiredIndicator",
+              "attrName": "requiredIndicator.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sectionBreak": {
+      "type": "object",
+      "selector": "{{selector}} .gsection",
+      "settings": {
+        "decoration": {
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSectionBreak",
+              "attrName": "sectionBreak.decoration.border",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSectionBreak",
+              "attrName": "sectionBreak.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sectionTitle": {
+      "type": "object",
+      "selector": "{{selector}} .gsection_title",
+      "settings": {
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSectionTitle",
+              "attrName": "sectionTitle.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSectionTitle",
+              "attrName": "sectionTitle.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sectionDescription": {
+      "type": "object",
+      "selector": "{{selector}} .gsection_description",
+      "settings": {
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSectionDescription",
+              "attrName": "sectionDescription.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSectionDescription",
+              "attrName": "sectionDescription.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "complexField": {
+      "type": "object",
+      "selector": "{{selector}} .ginput_complex, {{selector}} .ginput_container_address",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designComplexField",
+              "attrName": "complexField.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
     "fieldLabel": {
       "type": "object",
-      "selector": "{{selector}} .gfield_label",
+      "selector": "{{selector}} .gform_wrapper label.gfield_label, {{selector}} .gform_wrapper legend.gfield_label, {{selector}} .gform_wrapper .gform-field-label",
       "settings": {
         "decoration": {
           "font": {
@@ -270,7 +733,7 @@
     },
     "checkboxRadio": {
       "type": "object",
-      "selector": "{{selector}} .gfield input[type=\"checkbox\"], {{selector}} .gfield input[type=\"radio\"]",
+      "selector": "{{selector}} .gform_wrapper .gfield input[type=\"checkbox\"], {{selector}} .gform_wrapper .gfield input[type=\"radio\"], {{selector}} .gform_wrapper .gfield_checkbox label, {{selector}} .gform_wrapper .gfield_radio label, {{selector}} .gform_wrapper .ginput_container_consent .gfield_consent_label",
       "settings": {
         "decoration": {
           "border": {
@@ -286,12 +749,25 @@
               }
             }
           },
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designCheckboxRadio",
+              "attrName": "checkboxRadio.decoration.font",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
           "spacing": {
             "groupType": "group-item",
             "item": {
               "groupSlug": "designCheckboxRadio",
               "attrName": "checkboxRadio.decoration.spacing",
-              "priority": 20,
+              "priority": 30,
               "render": true,
               "component": {
                 "name": "divi/spacing",
@@ -304,7 +780,7 @@
     },
     "submitButton": {
       "type": "object",
-      "selector": "{{selector}} .gform_button",
+      "selector": "body {{selector}}.disq_form_styler_gravity_forms .gform_wrapper .gform_button.button",
       "elementType": "button",
       "settings": {
         "advanced": {},
@@ -319,9 +795,137 @@
         }
       }
     },
+    "nextButton": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper input[type=\"button\"].gform_next_button, {{selector}} .gform_wrapper button[type=\"button\"].gform_next_button",
+      "elementType": "button",
+      "settings": {
+        "advanced": {},
+        "decoration": {
+          "background": {},
+          "border": {},
+          "boxShadow": {},
+          "button": {},
+          "font": {},
+          "sizing": {},
+          "spacing": {}
+        }
+      }
+    },
+    "previousButton": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper input[type=\"button\"].gform_previous_button, {{selector}} .gform_wrapper button[type=\"button\"].gform_previous_button",
+      "elementType": "button",
+      "settings": {
+        "advanced": {},
+        "decoration": {
+          "background": {},
+          "border": {},
+          "boxShadow": {},
+          "button": {},
+          "font": {},
+          "sizing": {},
+          "spacing": {}
+        }
+      }
+    },
+    "saveButton": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper button.gform_save_link",
+      "elementType": "button",
+      "settings": {
+        "advanced": {},
+        "decoration": {
+          "background": {},
+          "border": {},
+          "boxShadow": {},
+          "button": {},
+          "font": {},
+          "sizing": {},
+          "spacing": {}
+        }
+      }
+    },
+    "fileUploadButton": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper input[type=\"file\"]::file-selector-button",
+      "elementType": "button",
+      "settings": {
+        "advanced": {},
+        "decoration": {
+          "background": {},
+          "border": {},
+          "boxShadow": {},
+          "button": {},
+          "font": {},
+          "sizing": {},
+          "spacing": {}
+        }
+      }
+    },
+    "imageChoice": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gfield--type-image_choice .gfield-choice-image",
+      "settings": {
+        "decoration": {
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designImageChoice",
+              "attrName": "imageChoice.decoration.border",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designImageChoice",
+              "attrName": "imageChoice.decoration.boxShadow",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "sizing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designImageChoice",
+              "attrName": "imageChoice.decoration.sizing",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/sizing",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designImageChoice",
+              "attrName": "imageChoice.decoration.spacing",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
     "messageError": {
       "type": "object",
-      "selector": "{{selector}} .gform_validation_errors, {{selector}} .validation_message",
+      "selector": "{{selector}} .gform_wrapper .gform_validation_errors",
       "settings": {
         "decoration": {
           "background": {
@@ -392,9 +996,82 @@
         }
       }
     },
+    "fieldValidationMessage": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gfield .gfield_validation_message, {{selector}} .gform_wrapper .gfield .gfield_description.validation_message",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.font",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.spacing",
+              "priority": 50,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
     "messageSuccess": {
       "type": "object",
-      "selector": "{{selector}} .gform_confirmation_message",
+      "selector": "{{selector}} .gform_confirmation_wrapper",
       "settings": {
         "decoration": {
           "background": {
@@ -491,9 +1168,53 @@
           }
         }
       },
-      "designField": {
+      "designFieldsWrapper": {
         "panel": "design",
         "priority": 20,
+        "groupName": "designFieldsWrapper",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Field Grid"
+          }
+        }
+      },
+      "designFormFooter": {
+        "panel": "design",
+        "priority": 30,
+        "groupName": "designFormFooter",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Footer"
+          }
+        }
+      },
+      "designFormTitle": {
+        "panel": "design",
+        "priority": 40,
+        "groupName": "designFormTitle",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Form Title"
+          }
+        }
+      },
+      "designFormDescription": {
+        "panel": "design",
+        "priority": 50,
+        "groupName": "designFormDescription",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Form Description"
+          }
+        }
+      },
+      "designField": {
+        "panel": "design",
+        "priority": 60,
         "groupName": "field",
         "multiElements": true,
         "component": {
@@ -503,9 +1224,20 @@
           }
         }
       },
+      "designSelectField": {
+        "panel": "design",
+        "priority": 70,
+        "groupName": "designSelectField",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Select Field"
+          }
+        }
+      },
       "designFieldLabel": {
         "panel": "design",
-        "priority": 30,
+        "priority": 80,
         "groupName": "designFieldLabel",
         "component": {
           "name": "divi/composite",
@@ -514,9 +1246,20 @@
           }
         }
       },
+      "designFieldSubLabel": {
+        "panel": "design",
+        "priority": 90,
+        "groupName": "designFieldSubLabel",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Field Sub-Label"
+          }
+        }
+      },
       "designFieldPlaceholder": {
         "panel": "design",
-        "priority": 40,
+        "priority": 100,
         "groupName": "designFieldPlaceholder",
         "component": {
           "name": "divi/composite",
@@ -525,9 +1268,31 @@
           }
         }
       },
+      "designFieldDescription": {
+        "panel": "design",
+        "priority": 110,
+        "groupName": "designFieldDescription",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Field Description"
+          }
+        }
+      },
+      "designRequiredIndicator": {
+        "panel": "design",
+        "priority": 120,
+        "groupName": "designRequiredIndicator",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Required Indicator"
+          }
+        }
+      },
       "designCheckboxRadio": {
         "panel": "design",
-        "priority": 50,
+        "priority": 130,
         "groupName": "designCheckboxRadio",
         "component": {
           "name": "divi/composite",
@@ -536,9 +1301,53 @@
           }
         }
       },
+      "designComplexField": {
+        "panel": "design",
+        "priority": 140,
+        "groupName": "designComplexField",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Complex Fields"
+          }
+        }
+      },
+      "designSectionBreak": {
+        "panel": "design",
+        "priority": 150,
+        "groupName": "designSectionBreak",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Section Break"
+          }
+        }
+      },
+      "designSectionTitle": {
+        "panel": "design",
+        "priority": 160,
+        "groupName": "designSectionTitle",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Section Title"
+          }
+        }
+      },
+      "designSectionDescription": {
+        "panel": "design",
+        "priority": 170,
+        "groupName": "designSectionDescription",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Section Description"
+          }
+        }
+      },
       "designSubmitButton": {
         "panel": "design",
-        "priority": 60,
+        "priority": 180,
         "groupName": "submitButton",
         "multiElements": true,
         "component": {
@@ -548,20 +1357,90 @@
           }
         }
       },
+      "designNextButton": {
+        "panel": "design",
+        "priority": 185,
+        "groupName": "nextButton",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Next Button"
+          }
+        }
+      },
+      "designPreviousButton": {
+        "panel": "design",
+        "priority": 186,
+        "groupName": "previousButton",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Previous Button"
+          }
+        }
+      },
+      "designSaveButton": {
+        "panel": "design",
+        "priority": 187,
+        "groupName": "saveButton",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Save & Continue Button"
+          }
+        }
+      },
+      "designFileUploadButton": {
+        "panel": "design",
+        "priority": 188,
+        "groupName": "fileUploadButton",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "File Upload Button"
+          }
+        }
+      },
+      "designImageChoice": {
+        "panel": "design",
+        "priority": 189,
+        "groupName": "designImageChoice",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Image Choice"
+          }
+        }
+      },
       "designMessageError": {
         "panel": "design",
-        "priority": 70,
+        "priority": 190,
         "groupName": "designMessageError",
         "component": {
           "name": "divi/composite",
           "props": {
-            "groupLabel": "Error Message"
+            "groupLabel": "Validation Summary"
+          }
+        }
+      },
+      "designFieldValidationMessage": {
+        "panel": "design",
+        "priority": 195,
+        "groupName": "designFieldValidationMessage",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Field Validation Message"
           }
         }
       },
       "designMessageSuccess": {
         "panel": "design",
-        "priority": 80,
+        "priority": 200,
         "groupName": "designMessageSuccess",
         "component": {
           "name": "divi/composite",

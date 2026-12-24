@@ -80,13 +80,39 @@
                   "options": {}
                 }
               }
-            },
-            "formMessages": {
+            }
+          }
+        },
+        "advanced": {
+          "formAjax": {
+            "groupType": "group-item",
+            "item": {
               "groupSlug": "contentForm",
-              "attrName": "forms.innerContent",
-              "subName": "formMessages",
-              "label": "Show Error & Success Messages",
-              "description": "Display sample error and success messages in the Visual Builder so they can be styled.",
+              "attrName": "forms.advanced",
+              "subName": "formAjax",
+              "label": "Enable AJAX Submission",
+              "description": "Submit the form without reloading the page.",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            }
+          },
+          "showValidationMessagesPreview": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentForm",
+              "attrName": "forms.advanced",
+              "subName": "showValidationMessagesPreview",
+              "label": "Show validation messages (builder preview)",
+              "description": "Visual Builder only. Renders the form plugin's real validation messages so the validation message styles can be previewed.",
               "features": {
                 "responsive": false,
                 "hover": false,
@@ -94,6 +120,27 @@
               },
               "render": true,
               "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            }
+          },
+          "showConfirmationMessagePreview": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "contentForm",
+              "attrName": "forms.advanced",
+              "subName": "showConfirmationMessagePreview",
+              "label": "Show confirmation message (builder preview)",
+              "description": "Visual Builder only. Renders the form plugin's real confirmation message so the success message styles can be previewed.",
+              "features": {
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
@@ -163,6 +210,74 @@
         }
       }
     },
+    "fieldsWrapper": {
+      "type": "object",
+      "selector": "{{selector}} .frm_forms form .frm_fields_container",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldsWrapper",
+              "attrName": "fieldsWrapper.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "formFooter": {
+      "type": "object",
+      "selector": "{{selector}} .frm_forms form .frm_submit",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormFooter",
+              "attrName": "formFooter.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormFooter",
+              "attrName": "formFooter.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFormFooter",
+              "attrName": "formFooter.decoration.spacing",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
     "field": {
       "type": "object",
       "selector": "{{selector}} .frm_forms .frm_form_field input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"submit\"]), {{selector}} .frm_forms .frm_form_field textarea, {{selector}} .frm_forms .frm_form_field select",
@@ -170,6 +285,79 @@
       "settings": {
         "advanced": {},
         "decoration": {}
+      }
+    },
+    "selectField": {
+      "type": "object",
+      "selector": "{{selector}} .frm_forms form .frm_form_field select",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.font",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSelectField",
+              "attrName": "selectField.decoration.spacing",
+              "priority": 50,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
       }
     },
     "fieldLabel": {
@@ -437,9 +625,20 @@
           }
         }
       },
-      "designField": {
+      "designFieldsWrapper": {
         "panel": "design",
         "priority": 20,
+        "groupName": "designFieldsWrapper",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Field Grid"
+          }
+        }
+      },
+      "designField": {
+        "panel": "design",
+        "priority": 30,
         "groupName": "field",
         "multiElements": true,
         "component": {
@@ -449,9 +648,20 @@
           }
         }
       },
+      "designSelectField": {
+        "panel": "design",
+        "priority": 40,
+        "groupName": "designSelectField",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Select Field"
+          }
+        }
+      },
       "designFieldLabel": {
         "panel": "design",
-        "priority": 30,
+        "priority": 50,
         "groupName": "designFieldLabel",
         "component": {
           "name": "divi/composite",
@@ -462,7 +672,7 @@
       },
       "designFieldPlaceholder": {
         "panel": "design",
-        "priority": 40,
+        "priority": 60,
         "groupName": "designFieldPlaceholder",
         "component": {
           "name": "divi/composite",
@@ -473,7 +683,7 @@
       },
       "designCheckboxRadio": {
         "panel": "design",
-        "priority": 50,
+        "priority": 70,
         "groupName": "designCheckboxRadio",
         "component": {
           "name": "divi/composite",
@@ -482,9 +692,20 @@
           }
         }
       },
+      "designFormFooter": {
+        "panel": "design",
+        "priority": 80,
+        "groupName": "designFormFooter",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Footer"
+          }
+        }
+      },
       "designSubmitButton": {
         "panel": "design",
-        "priority": 60,
+        "priority": 90,
         "groupName": "submitButton",
         "multiElements": true,
         "component": {
@@ -496,7 +717,7 @@
       },
       "designMessageError": {
         "panel": "design",
-        "priority": 70,
+        "priority": 100,
         "groupName": "designMessageError",
         "component": {
           "name": "divi/composite",
@@ -507,7 +728,7 @@
       },
       "designMessageSuccess": {
         "panel": "design",
-        "priority": 80,
+        "priority": 110,
         "groupName": "designMessageSuccess",
         "component": {
           "name": "divi/composite",

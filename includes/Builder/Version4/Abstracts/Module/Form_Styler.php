@@ -58,6 +58,37 @@ abstract class Form_Styler extends Module {
 	protected string $field_selector;
 
 	/**
+	 * CSS selector for the field grid that owns the space between fields.
+	 *
+	 * Form plugins increasingly lay fields out with CSS grid, so the gap between them
+	 * belongs to this container rather than to the fields themselves. Without it a
+	 * "field margin" setting cannot move them apart.
+	 *
+	 * @since 4.6.2
+	 * @var string
+	 */
+	protected string $fields_wrapper_selector = '';
+
+	/**
+	 * CSS selector for the form footer that holds the submit button.
+	 *
+	 * @since 4.6.2
+	 * @var string
+	 */
+	protected string $form_footer_selector = '';
+
+	/**
+	 * CSS selector for select (dropdown) fields specifically.
+	 *
+	 * Selects need their own spacing: a dropdown carries an indicator glyph, so the
+	 * padding that suits a text input usually crowds or offsets it.
+	 *
+	 * @since 4.6.2
+	 * @var string
+	 */
+	protected string $select_field_selector = '';
+
+	/**
 	 * CSS selector for the submit button
 	 *
 	 * @since 3.2.0
@@ -138,20 +169,17 @@ abstract class Form_Styler extends Module {
 					'title_text'             => esc_html__( 'Form Title Text', 'squad-modules-for-divi' ),
 					'form_before_text'       => esc_html__( 'Form Before Text', 'squad-modules-for-divi' ),
 					'field'                  => esc_html__( 'Field', 'squad-modules-for-divi' ),
+					'fields_wrapper'         => esc_html__( 'Field Grid', 'squad-modules-for-divi' ),
+					'select_field'           => esc_html__( 'Select Field', 'squad-modules-for-divi' ),
+					'form_footer'            => esc_html__( 'Footer', 'squad-modules-for-divi' ),
 					'field_text'             => esc_html__( 'Field Text', 'squad-modules-for-divi' ),
 					'field_elements'         => array(
 						'title'             => esc_html__( 'Field Elements', 'squad-modules-for-divi' ),
 						'tabbed_subtoggles' => true,
 						'sub_toggles'       => array(
-							'label'       => array(
-								'name' => esc_html__( 'Label', 'squad-modules-for-divi' ),
-							),
-							'input'       => array(
-								'name' => esc_html__( 'Input', 'squad-modules-for-divi' ),
-							),
-							'placeholder' => array(
-								'name' => esc_html__( 'Placeholder', 'squad-modules-for-divi' ),
-							),
+							'label'       => array( 'name' => esc_html__( 'Label', 'squad-modules-for-divi' ) ),
+							'input'       => array( 'name' => esc_html__( 'Input', 'squad-modules-for-divi' ) ),
+							'placeholder' => array( 'name' => esc_html__( 'Placeholder', 'squad-modules-for-divi' ) ),
 						),
 					),
 					'field_label_text'       => esc_html__( 'Field Label Text', 'squad-modules-for-divi' ),
@@ -797,8 +825,24 @@ abstract class Form_Styler extends Module {
 			'tab_slug'       => 'advanced',
 		);
 
+		/*
+		 * The field grid, footer and select areas are opt-in: a styler joins in by
+		 * pointing the matching selector at its plugin's markup. Skip generating their
+		 * controls on stylers that have not, so the builder does not offer settings that
+		 * are bound to nothing.
+		 */
+		$optional_area_selectors = array(
+			'fields_wrapper' => $this->fields_wrapper_selector,
+			'form_footer'    => $this->form_footer_selector,
+			'select_field'   => $this->select_field_selector,
+		);
+
 		// Generate margin and padding fields for each prefix in a single pass.
 		foreach ( $custom_spacing_prefixes as $prefix => $options ) {
+			if ( isset( $optional_area_selectors[ $prefix ] ) && '' === $optional_area_selectors[ $prefix ] ) {
+				continue;
+			}
+
 			$label                   = isset( $options['label'] ) && '' !== $options['label'] ? $options['label'] : '';
 			$settings                = $base_range_settings;
 			$settings['toggle_slug'] = $prefix;
@@ -1014,6 +1058,35 @@ abstract class Form_Styler extends Module {
 		$fields['field_margin']            = array( 'margin' => $this->field_selector );
 		$fields['field_padding']           = array( 'padding' => $this->field_selector );
 
+		// Spacing for the field grid, the footer and select fields, each on its own
+		// selector so they can be adjusted without disturbing the others.
+
+		/*
+		 * These three areas are opt-in. A styler joins in by pointing the matching
+		 * selector at its plugin's markup in squad_init_selectors(); until it does, the
+		 * area is skipped entirely rather than mapped to an empty selector.
+		 *
+		 * Mapping unconditionally is what the first version of this did, and it was
+		 * wrong twice over: the typed properties have no value on a styler that never
+		 * assigns them, so reading one throws "must not be accessed before
+		 * initialization", and even where that was survived the controls appeared in the
+		 * builder bound to nothing and silently did nothing.
+		 */
+		$optional_spacing_areas = array(
+			'fields_wrapper' => $this->fields_wrapper_selector,
+			'form_footer'    => $this->form_footer_selector,
+			'select_field'   => $this->select_field_selector,
+		);
+
+		foreach ( $optional_spacing_areas as $area => $selector ) {
+			if ( '' === $selector ) {
+				continue;
+			}
+
+			$fields[ "{$area}_margin" ]  = array( 'margin' => $selector );
+			$fields[ "{$area}_padding" ] = array( 'padding' => $selector );
+		}
+
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'field_text', $this->field_selector );
 		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'field', $this->field_selector );
 		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'field', $this->field_selector );
@@ -1210,7 +1283,7 @@ abstract class Form_Styler extends Module {
 
 		$this->squad_get_background_stylesheet_options( $options );
 		$this->squad_add_checkbox_radio_stylesheet_options( $options );
-		$this->squad_add_button_width_stylesheet_option( $options, $attrs );
+		$this->squad_add_field_grid_variable_stylesheet_option( $options, $attrs );
 		$this->squad_add_margin_padding_stylesheet_options( $options );
 
 		return $options;
@@ -1327,7 +1400,7 @@ abstract class Form_Styler extends Module {
 	 *
 	 * @return void
 	 */
-	protected function squad_add_button_width_stylesheet_option( array &$options, array $attrs ): void {
+	protected function squad_add_field_grid_variable_stylesheet_option( array &$options, array $attrs ): void {
 		if ( isset( $attrs['form_button_custom_width'] ) && 'on' === $attrs['form_button_custom_width'] ) {
 			$options['form_button_width'] = array(
 				'type'           => 'default',

@@ -369,6 +369,12 @@ class Ninja_Forms extends Form_Styler {
 			'form'           => array(
 				'wrapper' => "$this->main_css_element div .nf-form-cont",
 				'form'    => "$this->main_css_element div .nf-form-cont .nf-form-layout form",
+
+				/*
+				 * The submit field's container. Ninja Forms renders the submit button inside
+				 * `.nf-field-container.submit-container` (fields-submit.html / wrap-no-label).
+				 */
+				'footer'  => "$this->main_css_element div .nf-form-cont .submit-container",
 			),
 			'typography'     => array(
 				'title'        => "$this->main_css_element div .nf-form-cont .nf-form-title *",
@@ -406,6 +412,12 @@ class Ninja_Forms extends Form_Styler {
 				'all' => array(
 					"$this->main_css_element div .nf-form-cont .submit-container input[type=\"button\"]",
 					"$this->main_css_element div .nf-form-cont .submit-container input[type=\"submit\"]",
+					// Also match a <button> submit. Form plugins have been moving from
+					// <input> to <button> for accessibility — Gravity Forms did exactly this
+					// in 3.0 — and a tag-qualified selector silently stops matching when they
+					// do, taking every submit-button design control with it.
+					"$this->main_css_element div .nf-form-cont .submit-container button[type=\"submit\"]",
+					"$this->main_css_element div .nf-form-cont .submit-container .nf-element[type=\"button\"]",
 				),
 			),
 			'messages'       => array(
@@ -454,6 +466,8 @@ class Ninja_Forms extends Form_Styler {
 	protected function squad_init_selectors(): void {
 		$this->form_selector            = $this->squad_get_css_selector_string( 'form.form' );
 		$this->field_selector           = $this->squad_get_css_selector_string( 'fields.all' );
+		$this->form_footer_selector     = $this->squad_get_css_selector_string( 'form.footer' );
+		$this->select_field_selector    = $this->squad_get_css_selector_string( 'fields.select' );
 		$this->submit_button_selector   = $this->squad_get_css_selector_string( 'submit_button.all' );
 		$this->error_message_selector   = $this->squad_get_css_selector_string( 'messages.error' );
 		$this->success_message_selector = $this->squad_get_css_selector_string( 'messages.success' );

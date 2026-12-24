@@ -25,6 +25,7 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 }
 
 use DiviSquad\Builder\Version5\Abstracts\Form_Styler;
+use function esc_html__;
 use function gravity_form;
 
 /**
@@ -124,5 +125,34 @@ class Gravity_Forms extends Form_Styler {
 		 * @see gravityforms.php gravity_form() — `if ( ! $echo ) { return GFForms::get_form( … ); }`
 		 */
 		return (string) gravity_form( $form_id, $display_title, $display_description, false, null, $use_ajax, 0, false );
+	}
+
+	/**
+	 * Render Gravity Forms validation (error) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Validation preview markup.
+	 */
+	protected static function render_preview_validation_messages(): string {
+		return sprintf(
+			'<div class="gform_validation_errors" data-js="gform-focus-validation-error" autofocus><h2 class="gform_submission_error"><span class="gform-icon gform-icon--circle-error"></span>%1$s</h2></div><div class="gfield_description validation_message gfield_validation_message">%2$s</div>',
+			esc_html__( 'There was a problem with your submission. Please review the fields below.', 'squad-modules-for-divi' ),
+			esc_html__( 'This field is required.', 'squad-modules-for-divi' )
+		);
+	}
+
+	/**
+	 * Render Gravity Forms confirmation (success) preview markup for the Visual Builder.
+	 *
+	 * @since 4.6.2
+	 *
+	 * @return string Confirmation preview markup.
+	 */
+	protected static function render_preview_confirmation_message(): string {
+		return sprintf(
+			'<div class="gform_confirmation_wrapper"><div class="gform_confirmation_message">%s</div></div>',
+			esc_html__( 'Thanks for contacting us! We will get in touch with you shortly.', 'squad-modules-for-divi' )
+		);
 	}
 }
