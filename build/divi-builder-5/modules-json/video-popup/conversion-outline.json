@@ -51,6 +51,22 @@
     "use_animation": "popup.innerContent.*.useAnimation",
     "wave_bg": "popup.innerContent.*.waveBg",
     "icon_alignment": "popup.innerContent.*.iconAlignment",
-    "icon_spacing": "popup.innerContent.*.iconSpacing"
+    "icon_spacing": "popup.innerContent.*.iconSpacing",
+    "trigger_aria_label": "popup.innerContent.*.triggerAriaLabel",
+    "img_height": "popup.innerContent.*.imgHeight",
+    "icon_color": "popup.innerContent.*.iconColor",
+    "icon_bg": "popup.innerContent.*.iconBg",
+    "icon_size": "popup.innerContent.*.iconSize",
+    "icon_opacity": "popup.innerContent.*.iconOpacity",
+    "icon_width": "popup.innerContent.*.iconWidth",
+    "icon_height": "popup.innerContent.*.iconHeight",
+    "icon_radius": "popup.innerContent.*.iconRadius",
+    "use_text_box": "popup.innerContent.*.useTextBox",
+    "text_box_width": "popup.innerContent.*.textBoxWidth",
+    "text_box_height": "popup.innerContent.*.textBoxHeight",
+    "text_box_bg": "popup.innerContent.*.textBoxBg",
+    "text_box_radius": "popup.innerContent.*.textBoxRadius",
+    "popup_bg": "popup.innerContent.*.popupBg",
+    "close_icon_color": "popup.innerContent.*.closeIconColor"
   }
 }

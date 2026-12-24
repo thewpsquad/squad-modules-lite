@@ -18,7 +18,13 @@
           "title": "Star Rating",
           "titlePosition": "left",
           "showNumber": "off",
-          "starsColor": "#f0ad4e"
+          "starsColor": "#f0ad4e",
+          "textElementTag": "h2",
+          "titleGap": "7px",
+          "starAlignment": "left",
+          "starsSize": "14px",
+          "starsGap": "0px",
+          "schemaMarkup": "off"
         }
       }
     }

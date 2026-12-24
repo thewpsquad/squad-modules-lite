@@ -18,10 +18,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -29,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -64,6 +68,7 @@
               "label": "Element Type",
               "description": "Show an icon, image or Lottie animation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -98,6 +103,7 @@
               "label": "Choose an Icon",
               "description": "Pick an icon to display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -116,6 +122,7 @@
               "label": "Image",
               "description": "Upload an image to display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -134,6 +141,7 @@
               "label": "Image Alt Text",
               "description": "Alt text for the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -152,6 +160,7 @@
               "label": "Lottie JSON",
               "description": "Upload or paste a Lottie .json animation URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -170,6 +179,7 @@
               "label": "Loop Animation",
               "description": "Play the Lottie animation on a loop.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -198,6 +208,7 @@
               "label": "Title",
               "description": "The heading text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -216,6 +227,7 @@
               "label": "Title Heading Level",
               "description": "HTML heading tag for the title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -256,6 +268,7 @@
               "label": "Body",
               "description": "The description text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -274,6 +287,7 @@
               "label": "Show Badge",
               "description": "Display a small badge above the title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -302,6 +316,7 @@
               "label": "Badge Text",
               "description": "The badge label, e.g. New.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -320,6 +335,7 @@
               "label": "Box Link URL",
               "description": "Make the whole box clickable.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -338,6 +354,7 @@
               "label": "Open in New Tab",
               "description": "Open the box link in a new tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -366,6 +383,7 @@
               "label": "Icon Placement",
               "description": "Where the icon sits relative to the content.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -397,6 +415,7 @@
               "label": "Content Alignment",
               "description": "Align the box content.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -428,6 +447,7 @@
               "label": "Icon Color",
               "description": "Color of the font icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -446,6 +466,7 @@
               "label": "Icon Background Color",
               "description": "Background color behind the icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -464,6 +485,7 @@
               "label": "Icon Size",
               "description": "Size of the font icon (e.g. 48px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

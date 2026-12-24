@@ -52,6 +52,7 @@
               "label": "Plan Title",
               "description": "The plan name.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -70,6 +71,7 @@
               "label": "Price",
               "description": "The plan price, e.g. $29.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -88,6 +90,7 @@
               "label": "Period",
               "description": "Billing period, e.g. /mo.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -106,6 +109,7 @@
               "label": "Description",
               "description": "A short description under the price.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -124,6 +128,7 @@
               "label": "Ribbon Text",
               "description": "Optional badge, e.g. Popular.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -142,6 +147,7 @@
               "label": "Featured Plan",
               "description": "Highlight this plan with the accent color.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -170,6 +176,7 @@
               "label": "Accent Color",
               "description": "Used for the button, ribbon and featured highlight.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -188,6 +195,7 @@
               "label": "Features",
               "description": "One feature per line. Start a line with \"-\" to show it as not included.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -206,6 +214,7 @@
               "label": "Button Text",
               "description": "Call-to-action label. Leave empty to hide.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -224,6 +233,7 @@
               "label": "Button URL",
               "description": "Where the button links to.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -242,6 +252,7 @@
               "label": "Button Text Color",
               "description": "Color of the button label.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

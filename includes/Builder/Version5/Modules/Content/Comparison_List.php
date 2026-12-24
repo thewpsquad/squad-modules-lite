@@ -537,11 +537,12 @@ class Comparison_List extends Module {
 	 * `[data-status="…"]` attribute selector, so no HTML string-parsing of
 	 * the already-rendered child content is required.
 	 *
-	 * The author picks each state's icon with the native Divi icon picker
-	 * (`type => 'select_icon'`). The raw extended-icon value is resolved to a
-	 * glyph exactly as the Divi 4 parent (and `Inline_Content_Item`) do —
-	 * `Divi::inject_fa_icons()` (loads the relevant icon font) then
-	 * `et_pb_get_extended_font_icon_value()`. Because the resolved glyph is
+	 * The author picks each state's icon with the native Divi icon picker, which stores
+	 * `{unicode, type, weight}` under Divi 5 and the packed `'&#xe003;||divi||400'` string
+	 * under Divi 4. The defaults here are written in the Divi 4 form, so both shapes reach
+	 * this method and each is decoded by the resolver that understands it —
+	 * `Module::resolve_icon()` for the array, `et_pb_get_extended_font_icon_value()` for the
+	 * string. `Divi::inject_fa_icons()` loads the matching icon font either way. Because the resolved glyph is
 	 * interpolated into a CSS `content` string (not HTML text, so
 	 * `esc_html()` can't apply) it is first run through
 	 * `sanitize_css_background()` to strip any character that could break
@@ -557,13 +558,20 @@ class Comparison_List extends Module {
 	 * @return string
 	 */
 	protected static function build_icon_glyph_declaration( array $value, string $icon_field, string $default_icon ): string {
-		$icon_raw = (string) ( $value[ $icon_field ] ?? $default_icon );
-		if ( '' === $icon_raw ) {
+		$icon_raw = $value[ $icon_field ] ?? $default_icon;
+		if ( '' === $icon_raw || array() === $icon_raw ) {
 			$icon_raw = $default_icon;
 		}
 
 		Divi::inject_fa_icons( $icon_raw );
-		$icon_glyph = (string) et_pb_get_extended_font_icon_value( $icon_raw, true );
+
+		// The picker stores `{unicode, type, weight}` under Divi 5 and the packed
+		// `'&#xe003;||divi||400'` string under Divi 4 — and the defaults above are written in
+		// the Divi 4 form, so both shapes reach here and each needs its own decoder. Casting
+		// the array to a string would resolve every user-picked icon to the literal `Array`.
+		$icon_glyph = is_array( $icon_raw )
+			? self::resolve_icon( $icon_raw )
+			: (string) et_pb_get_extended_font_icon_value( (string) $icon_raw, true );
 
 		// Strip any CSS-breakout characters before interpolating the
 		// resolved glyph into a `content` declaration.

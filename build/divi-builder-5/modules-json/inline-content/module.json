@@ -23,10 +23,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +38,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +74,7 @@
               "label": "Horizontal Alignment",
               "description": "How items are distributed horizontally.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -103,6 +109,7 @@
               "label": "Vertical Alignment",
               "description": "How items are aligned vertically.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -137,6 +144,9 @@
               "label": "Column Gap",
               "description": "Horizontal gap between items (e.g. 12px).",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -166,6 +176,9 @@
               "label": "Row Gap",
               "description": "Vertical gap when items wrap (e.g. 8px).",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

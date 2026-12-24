@@ -246,11 +246,11 @@ trait Pluggable {
 			 * @param string $path      The path to append.
 			 * @param self   $plugin    The plugin instance.
 			 */
-			return apply_filters( 'divi_squad_icon_path', $this->get_path( '/build/admin/icons/' . $path ), $path, $this );
+			return apply_filters( 'divi_squad_icon_path', $this->get_path( '/build/divi-builder-4/icons/' . $path ), $path, $this );
 		} catch ( Throwable $e ) {
 			$this->log_error( $e, 'Failed to get icon path' );
 
-			return $this->get_path( '/build/admin/icons/' . $path );
+			return $this->get_path( '/build/divi-builder-4/icons/' . $path );
 		}
 	}
 

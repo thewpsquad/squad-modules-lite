@@ -2543,6 +2543,7 @@ class Flip_Box extends Module {
 		// wrapper background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => "{$slide_type}_wrapper_background",
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .flip-box .flip-box-slides .$slide_type-slide",
@@ -3254,6 +3255,7 @@ class Flip_Box extends Module {
 			// button background with default, responsive, hover.
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => "{$slide_type}_button_background",
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .flip-box .flip-box-slides .$slide_type-slide .squad-slide-button",

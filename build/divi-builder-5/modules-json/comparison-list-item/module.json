@@ -51,6 +51,7 @@
               "label": "Status",
               "description": "Whether this feature is included, excluded, or neutral. The parent module supplies the icon and color for each state.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -82,6 +83,7 @@
               "label": "Title",
               "description": "The feature label shown for this row.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

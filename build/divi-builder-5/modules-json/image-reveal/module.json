@@ -17,16 +17,20 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -62,6 +66,7 @@
               "label": "Image",
               "description": "The image to reveal.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -80,6 +85,7 @@
               "label": "Image Alt Text",
               "description": "Alternative text for accessibility and SEO.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -98,6 +104,7 @@
               "label": "Image Title",
               "description": "The title attribute on the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -116,6 +123,7 @@
               "label": "Link URL",
               "description": "Optional URL to wrap the image in a link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -134,6 +142,7 @@
               "label": "Open in New Window",
               "description": "Open the link in a new browser tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -152,6 +161,7 @@
               "label": "Trigger",
               "description": "When the reveal plays.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -180,6 +190,7 @@
               "label": "Reveal Style",
               "description": "Color overlay that slides away, or a clip-path wipe of the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -208,6 +219,7 @@
               "label": "Direction",
               "description": "Direction the reveal travels.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -242,6 +254,7 @@
               "label": "Animation Duration (ms)",
               "description": "How long the reveal takes.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -267,6 +280,7 @@
               "label": "Start Delay (ms)",
               "description": "Delay before the reveal begins.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -292,6 +306,7 @@
               "label": "Easing",
               "description": "Animation timing function.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -332,6 +347,7 @@
               "label": "Viewport Trigger (%)",
               "description": "How much of the image must be visible before a scroll reveal fires.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -388,6 +404,9 @@
               "label": "Reveal Color",
               "description": "Color of the overlay layer (Color Overlay style only).",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -404,6 +423,10 @@
               "label": "Enable Hover Zoom",
               "description": "Scale the image up while hovered.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -422,6 +445,9 @@
               "label": "Zoom Scale",
               "description": "Scale factor applied on hover.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

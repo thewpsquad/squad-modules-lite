@@ -423,6 +423,7 @@ class Text_Effects extends Module {
 
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'text_gradient',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .text-effects-wrapper .text-effects-element",

@@ -18,10 +18,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -29,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -64,6 +68,7 @@
               "label": "Image",
               "description": "Image URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -82,6 +87,7 @@
               "label": "Image Alt Text",
               "description": "Alt text for the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -100,6 +106,7 @@
               "label": "Float Motion",
               "description": "How the image floats.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -134,6 +141,7 @@
               "label": "Horizontal Position",
               "description": "Offset from the container left.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -163,6 +171,7 @@
               "label": "Vertical Position",
               "description": "Offset from the container top.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -192,6 +201,7 @@
               "label": "Float Distance",
               "description": "How far the image travels each cycle.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -220,6 +230,7 @@
               "label": "Rotate Angle (deg)",
               "description": "Sway angle in degrees (may be negative).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -245,6 +256,7 @@
               "label": "Duration (ms)",
               "description": "One full cycle in milliseconds.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -270,6 +282,7 @@
               "label": "Delay (ms)",
               "description": "Start delay in milliseconds.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -295,6 +308,7 @@
               "label": "Easing",
               "description": "Animation timing function.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -335,6 +349,7 @@
               "label": "Enable Link",
               "description": "Wrap the image in a link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -352,6 +367,7 @@
               "subName": "linkUrl",
               "label": "Link URL",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -369,6 +385,7 @@
               "subName": "linkNewWindow",
               "label": "Open Link in New Tab",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -386,6 +403,9 @@
               "subName": "imageMaxWidth",
               "label": "Image Max Width",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -415,6 +435,9 @@
               "subName": "imageMaxHeight",
               "label": "Image Max Height",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

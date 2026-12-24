@@ -25,6 +25,7 @@
     "effect": "carousel.innerContent.*.effect",
     "slides_per_view": "carousel.innerContent.*.slidesPerView",
     "space_between": "carousel.innerContent.*.spaceBetween",
+    "slide_height": "carousel.innerContent.*.slideHeight",
     "loop": "carousel.innerContent.*.loop",
     "centered_slides": "carousel.innerContent.*.centeredSlides",
     "enable_autoplay": "carousel.innerContent.*.enableAutoplay",

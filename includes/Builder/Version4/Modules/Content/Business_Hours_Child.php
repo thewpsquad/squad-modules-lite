@@ -463,6 +463,7 @@ class Business_Hours_Child extends Child_Module {
 		// wrapper background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => $wrapper,
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element .day-elements",

@@ -776,12 +776,26 @@ abstract class Form_Styler extends Module {
 						'max'       => '200',
 						'step'      => '1',
 					),
+					'default'        => '',
 					'default_unit'   => 'px',
 					'tab_slug'       => 'advanced',
 					'toggle_slug'    => 'field',
 				)
 			),
 		);
+
+		/*
+		 * The checked label's colour is declared by the styler that can apply it, not here.
+		 *
+		 * It colours the label beside a checked choice, which needs a selector for the checked
+		 * state, and Gravity Forms is the only one of the eleven that defines one. Declared in
+		 * the base it appeared in all eleven panels and wrote CSS in one: ten stylers offered a
+		 * colour picker that changed nothing, on any site, ever — which also made Divi 5 look
+		 * like it had dropped a setting when what it had dropped was a dead control.
+		 *
+		 * A layout that stored a value against one of the other ten keeps it in the database and
+		 * loses nothing, since nothing was ever rendered from it.
+		 */
 
 		/**
 		 * Filters additional checkbox and radio fields for the Form Styler.
@@ -1245,6 +1259,7 @@ abstract class Form_Styler extends Module {
 		$options = (array) apply_filters( 'divi_squad_form_styler_style_options', $options, $attrs );
 
 		$this->squad_form_styler_generate_module_styles( $attrs, $options );
+		$this->squad_generate_checkbox_radio_size_styles( $attrs );
 
 		/**
 		 * Fires after generating all module styles.
@@ -1578,6 +1593,7 @@ abstract class Form_Styler extends Module {
 
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => $option_key,
 				'props'                  => $attrs,
 				'function_name'          => $this->slug,
@@ -1722,5 +1738,136 @@ abstract class Form_Styler extends Module {
 		}
 
 		return $fields;
+	}
+
+	/**
+	 * The CSS that takes a native checkbox or radio over so it can be resized.
+	 *
+	 * A browser draws a native control at whatever size it likes and ignores `width` and
+	 * `height` while doing so, which is why the size field on its own appeared to do
+	 * nothing. The control has to be taken over with `appearance: none` first — and once it
+	 * is, the browser stops drawing the tick and the dot as well, so both are drawn here:
+	 * the tick as an inline SVG, the dot as a radial gradient. Neither needs markup the
+	 * form plugin would have to provide.
+	 *
+	 * `accent-color`, which is what the colour field sets, stops applying at the same
+	 * moment and for the same reason. The colour is therefore repeated as the border and
+	 * the checked background, so a form styled with both fields keeps looking the way it
+	 * did. With no colour set the control inherits `currentColor` and stays neutral.
+	 *
+	 * Only the size-independent half is built here. The width and height stay with the
+	 * range field, which already handles responsive and hover values.
+	 *
+	 * Returned rather than emitted, and static, so it can be tested without a builder:
+	 * rendering a Divi 4 module needs the whole shortcode framework, and a site running
+	 * Divi 5 does not register these modules at all.
+	 *
+	 * @since  5.0.0
+	 * @access protected
+	 *
+	 * @param string $checkbox Checkbox selector.
+	 * @param string $radio    Radio selector.
+	 * @param string $accent   Colour the author chose, or an empty string.
+	 *
+	 * @return array<int, array{selector: string, declaration: string}>
+	 */
+	protected static function squad_get_checkbox_radio_size_declarations( string $checkbox, string $radio, string $accent ): array {
+		$color = '' !== $accent ? $accent : 'currentColor';
+
+		return array(
+			array(
+				'selector'    => "$checkbox, $radio",
+				'declaration' => sprintf(
+					'-webkit-appearance: none; appearance: none; display: inline-block; vertical-align: middle;'
+						. ' box-sizing: border-box; flex-shrink: 0; cursor: pointer; padding: 0;'
+						. ' border: 1px solid %1$s; background-color: transparent;'
+						. ' background-repeat: no-repeat; background-position: center; background-size: 72%% 72%%;',
+					$color
+				),
+			),
+			array(
+				'selector'    => $radio,
+				'declaration' => 'border-radius: 50%;',
+			),
+			array(
+
+				/*
+				 * The glyph the form plugin draws itself. Several of them mark a checked
+				 * control with a pseudo-element rather than the native tick — Gravity Forms
+				 * reveals a `::before` with
+				 * `.gform-theme--framework input[type=checkbox]…:checked::before { opacity: 1 }`
+				 * and also uses `::after`, and WPForms, Formidable, SureForms and Everest
+				 * Forms each draw a `::before` of their own. Those survive `appearance: none`, so once the
+				 * tick and the dot are drawn above, the plugin's glyph sits on top of ours and
+				 * the control shows two marks.
+				 *
+				 * `content: none` stops the pseudo-element being generated at all, rather than
+				 * hiding a box that still takes part in layout the way `opacity: 0` would.
+				 *
+				 * Scoped to the takeover on purpose: with no size set the control is still the
+				 * plugin's own, its glyph is the right one, and none of this is emitted.
+				 */
+				'selector'    => "$checkbox::before, $radio::before, $checkbox::after, $radio::after",
+				'declaration' => 'content: none;',
+			),
+			array(
+				'selector'    => "$checkbox:checked, $radio:checked",
+				'declaration' => sprintf( 'background-color: %1$s; border-color: %1$s;', $color ),
+			),
+			array(
+
+				/*
+				 * The tick the browser no longer draws. `%23` is `#`, which cannot appear
+				 * raw in a data URI, and the stroke is white so it reads against the
+				 * checked background.
+				 */
+				'selector'    => "$checkbox:checked",
+				'declaration' => "background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M3 8.5l3.5 3.5L13 5'/%3E%3C/svg%3E\");",
+			),
+			array(
+				'selector'    => "$radio:checked",
+				'declaration' => 'background-image: radial-gradient(circle, #ffffff 0 32%, transparent 34%); background-size: 100% 100%;',
+			),
+		);
+	}
+
+	/**
+	 * Emit the checkbox and radio takeover CSS, when a size has been set.
+	 *
+	 * @since  5.0.0
+	 * @access protected
+	 *
+	 * @param array<string, mixed> $attrs Module attributes.
+	 *
+	 * @return void
+	 */
+	protected function squad_generate_checkbox_radio_size_styles( array $attrs ): void {
+		if ( ! class_exists( 'ET_Builder_Element' ) ) {
+			return;
+		}
+
+		$size = '';
+
+		// The field is responsive, so a value on any breakpoint means the author asked for
+		// a size, and the control has to be taken over on every breakpoint.
+		foreach ( array( 'form_ch_rad_size', 'form_ch_rad_size_tablet', 'form_ch_rad_size_phone' ) as $key ) {
+			if ( '' === $size ) {
+				$size = (string) ( $attrs[ $key ] ?? '' );
+			}
+		}
+
+		if ( '' === $size ) {
+			return;
+		}
+
+		$declarations = static::squad_get_checkbox_radio_size_declarations(
+			"$this->form_selector input[type=checkbox]",
+			"$this->form_selector input[type=radio]",
+			(string) ( $attrs['form_ch_rad_color'] ?? '' )
+		);
+
+		foreach ( $declarations as $style ) {
+			\ET_Builder_Element::set_style( $this->slug, $style );
+		}
 	}
 }

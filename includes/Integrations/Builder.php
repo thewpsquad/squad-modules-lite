@@ -134,8 +134,10 @@ class Builder implements Hookable {
 			'fluent_forms'  => function_exists( 'wpFluentForm' ),
 			'forminator'    => class_exists( 'Forminator_API' ),
 			'formidable'    => class_exists( 'FrmForm' ),
-			'metform'       => class_exists( 'MetForm\Plugin' ),
 			'sureforms'     => defined( 'SRFM_VER' ),
+			'everest_forms' => defined( 'EVF_VERSION' ),
+			'happyforms'    => defined( 'HAPPYFORMS_VERSION' ),
+			'weforms'       => defined( 'WEFORMS_VERSION' ),
 		);
 	}
 
@@ -1316,25 +1318,6 @@ class Builder implements Hookable {
 			),
 			array(
 				'classes'            => array(
-					'root_class'       => \DiviSquad\Builder\Version4\Modules\Forms\Met_Form::class,
-					'root_block_class' => \DiviSquad\Builder\Version5\Modules\Forms\Met_Form::class,
-				),
-				'name'               => 'FormStylerMetForm',
-				'icon'               => 'metform',
-				'label'              => esc_html__( 'MetForm', 'squad-modules-for-divi' ),
-				'description'        => esc_html__( 'Style MetForm forms — colors, fonts, and spacing.', 'squad-modules-for-divi' ),
-				'release_version'    => '3.4.0',
-				'is_default_active'  => false,
-				'is_premium_feature' => false,
-				'type'               => array( 'D4', 'D5' ),
-				'required'           => array(
-					'plugin' => 'metform/metform.php',
-				),
-				'category'           => 'form-styler-modules',
-				'category_title'     => esc_html__( 'Form Styler Modules', 'squad-modules-for-divi' ),
-			),
-			array(
-				'classes'            => array(
 					'root_class'       => \DiviSquad\Builder\Version4\Modules\Forms\Sure_Forms::class,
 					'root_block_class' => \DiviSquad\Builder\Version5\Modules\Forms\Sure_Forms::class,
 				),
@@ -1348,6 +1331,63 @@ class Builder implements Hookable {
 				'type'               => array( 'D4', 'D5' ),
 				'required'           => array(
 					'plugin' => 'sureforms/sureforms.php',
+				),
+				'category'           => 'form-styler-modules',
+				'category_title'     => esc_html__( 'Form Styler Modules', 'squad-modules-for-divi' ),
+			),
+			array(
+				'classes'            => array(
+					'root_class'       => \DiviSquad\Builder\Version4\Modules\Forms\We_Forms::class,
+					'root_block_class' => \DiviSquad\Builder\Version5\Modules\Forms\We_Forms::class,
+				),
+				'name'               => 'FormStylerWeForms',
+				'icon'               => 'weforms',
+				'label'              => esc_html__( 'weForms', 'squad-modules-for-divi' ),
+				'description'        => esc_html__( 'Style weForms with Divi — colors, fonts, and spacing.', 'squad-modules-for-divi' ),
+				'release_version'    => '5.0.0',
+				'is_default_active'  => false,
+				'is_premium_feature' => false,
+				'type'               => array( 'D4', 'D5' ),
+				'required'           => array(
+					'plugin' => 'weforms/weforms.php',
+				),
+				'category'           => 'form-styler-modules',
+				'category_title'     => esc_html__( 'Form Styler Modules', 'squad-modules-for-divi' ),
+			),
+			array(
+				'classes'            => array(
+					'root_class'       => \DiviSquad\Builder\Version4\Modules\Forms\Happyforms::class,
+					'root_block_class' => \DiviSquad\Builder\Version5\Modules\Forms\Happyforms::class,
+				),
+				'name'               => 'FormStylerHappyforms',
+				'icon'               => 'happyforms',
+				'label'              => esc_html__( 'Happyforms', 'squad-modules-for-divi' ),
+				'description'        => esc_html__( 'Style Happyforms with Divi — colors, fonts, and spacing.', 'squad-modules-for-divi' ),
+				'release_version'    => '5.0.0',
+				'is_default_active'  => false,
+				'is_premium_feature' => false,
+				'type'               => array( 'D4', 'D5' ),
+				'required'           => array(
+					'plugin' => 'happyforms/happyforms.php',
+				),
+				'category'           => 'form-styler-modules',
+				'category_title'     => esc_html__( 'Form Styler Modules', 'squad-modules-for-divi' ),
+			),
+			array(
+				'classes'            => array(
+					'root_class'       => \DiviSquad\Builder\Version4\Modules\Forms\Everest_Forms::class,
+					'root_block_class' => \DiviSquad\Builder\Version5\Modules\Forms\Everest_Forms::class,
+				),
+				'name'               => 'FormStylerEverestForms',
+				'icon'               => 'everest-forms',
+				'label'              => esc_html__( 'Everest Forms', 'squad-modules-for-divi' ),
+				'description'        => esc_html__( 'Style Everest Forms with Divi — colors, fonts, and spacing.', 'squad-modules-for-divi' ),
+				'release_version'    => '5.0.0',
+				'is_default_active'  => false,
+				'is_premium_feature' => false,
+				'type'               => array( 'D4', 'D5' ),
+				'required'           => array(
+					'plugin' => 'everest-forms/everest-forms.php',
 				),
 				'category'           => 'form-styler-modules',
 				'category_title'     => esc_html__( 'Form Styler Modules', 'squad-modules-for-divi' ),

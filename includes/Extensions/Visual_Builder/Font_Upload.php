@@ -16,7 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use DiviSquad\Extensions\Abstracts\Base_Extension;
+use Throwable;
 use function add_filter;
+use function do_action;
 use function esc_html__;
 
 /**
@@ -42,9 +44,31 @@ class Font_Upload extends Base_Extension {
 	 * @return void
 	 */
 	public function load(): void {
-		add_filter( 'mime_types', array( $this, 'hook_add_extra_mime_types' ) );
-		add_filter( 'upload_mimes', array( $this, 'hook_add_extra_mime_types' ) );
-		add_filter( 'wp_handle_upload_prefilter', array( $this, 'validate_font_upload' ) );
+		try {
+			/**
+			 * Fires before the extension is loaded.
+			 *
+			 * @since 5.0.0
+			 *
+			 * @param Font_Upload $instance The Font Upload extension object.
+			 */
+			do_action( 'divi_squad_ext_font_upload_before_loaded', $this );
+
+			add_filter( 'mime_types', array( $this, 'hook_add_extra_mime_types' ) );
+			add_filter( 'upload_mimes', array( $this, 'hook_add_extra_mime_types' ) );
+			add_filter( 'wp_handle_upload_prefilter', array( $this, 'validate_font_upload' ) );
+
+			/**
+			 * Fires after the extension is loaded.
+			 *
+			 * @since 5.0.0
+			 *
+			 * @param Font_Upload $instance The Font Upload extension object.
+			 */
+			do_action( 'divi_squad_ext_font_upload_loaded', $this );
+		} catch ( Throwable $throwable ) {
+			divi_squad()->log_error( $throwable, 'Font Upload extension loading issue' );
+		}
 	}
 
 	/**

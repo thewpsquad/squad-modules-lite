@@ -39,8 +39,13 @@
     "home_text": "content.innerContent.*.homeText",
     "before_text": "content.innerContent.*.beforeText",
     "font_icon": "separator.innerContent.*.icon",
+    "before_icon": "separator.innerContent.*.beforeIcon",
     "link_color": "colors.innerContent.*.linkColor",
     "separator_color": "colors.innerContent.*.separatorColor",
     "current_text_color": "colors.innerContent.*.currentTextColor"
+  },
+  "valueExpansionFunctionMap": {
+    "font_icon": "convertFontIcon",
+    "before_icon": "convertFontIcon"
   }
 }

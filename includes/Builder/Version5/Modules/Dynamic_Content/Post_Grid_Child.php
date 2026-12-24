@@ -114,13 +114,18 @@ class Post_Grid_Child extends Module {
 						array(
 							'attrName'   => 'module',
 							'styleProps' => array(
-								'disabledOn' => array(
+								'disabledOn'     => array(
 									'disabledModuleVisibility' => $settings['disabledModuleVisibility'] ?? null,
 								),
+								'advancedStyles' => self::squad_element_styles( $args, $attrs ),
 							),
 						)
 					),
 					$elements->style( array( 'attrName' => 'elementText' ) ),
+					$elements->style( array( 'attrName' => 'elementsWrapper' ) ),
+					$elements->style( array( 'attrName' => 'elementBox' ) ),
+					$elements->style( array( 'attrName' => 'elementIconWrapper' ) ),
+					$elements->style( array( 'attrName' => 'titleIconWrapper' ) ),
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],
@@ -129,6 +134,159 @@ class Post_Grid_Child extends Module {
 					),
 				),
 			)
+		);
+	}
+
+	/**
+	 * The element and icon rules the classic builder exposes for one post element.
+	 *
+	 * The parent draws the markup but each element keeps its own module wrapper, so these
+	 * selectors are scoped to this child's order class and reach only its own element.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args  Style arguments, for the order class.
+	 * @param array<string, mixed> $attrs Block attributes.
+	 *
+	 * @return array<int, array<string, mixed>> Advanced style definitions.
+	 */
+	protected static function squad_element_styles( array $args, array $attrs ): array {
+		$order_class = (string) ( $args['orderClass'] ?? '' );
+		$attr        = $attrs['element']['innerContent'] ?? array();
+		$icon        = "{$order_class} .squad-element-icon-wrapper";
+
+		/**
+		 * Build one `divi/common` entry from a declaration builder.
+		 *
+		 * @param string   $selector    CSS selector the declaration applies to.
+		 * @param callable $declaration Receives the resolved attribute value, returns CSS.
+		 *
+		 * @return array<string, mixed>
+		 */
+		$rule = static function ( string $selector, callable $declaration ) use ( $attr ): array {
+			return array(
+				'componentName' => 'divi/common',
+				'props'         => array(
+					'selector'            => $selector,
+					'attr'                => $attr,
+					'declarationFunction' => static function ( $params ) use ( $declaration ) {
+						return $declaration( (array) ( $params['attrValue'] ?? array() ) );
+					},
+				),
+			);
+		};
+
+		return array(
+			$rule(
+				"{$order_class} .squad-post-element",
+				static function ( array $value ): string {
+					$alignment = (string) ( $value['elementTextOrientation'] ?? '' );
+
+					return in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true )
+						? 'text-align: ' . $alignment . ';'
+						: '';
+				}
+			),
+			$rule(
+				// Divi 4 names the featured-image element `image` and Divi 5 names it
+				// `featured_image`, so a layout converted from either has to match.
+				"{$order_class} .squad-post-element__image, {$order_class} .squad-post-element__image img, {$order_class} .squad-post-element__featured_image, {$order_class} .squad-post-element__featured_image img",
+				static function ( array $value ): string {
+					return 'on' === (string) ( $value['elementImageFullwidth'] ?? 'off' ) ? 'width: 100%;' : '';
+				}
+			),
+			$rule(
+				"{$icon} .icon-element",
+				static function ( array $value ): string {
+					$background = self::sanitize_css_background( (string) ( $value['elementIconBackgroundColor'] ?? '' ) );
+
+					return '' !== $background ? 'background-color: ' . $background . ';' : '';
+				}
+			),
+			$rule(
+				"{$icon} .squad-element-icon",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$color = self::sanitize_css_background( (string) ( $value['elementIconColor'] ?? '' ) );
+					if ( '' !== $color ) {
+						$declarations .= 'color: ' . $color . ';';
+					}
+
+					$size = self::sanitize_css_length( (string) ( $value['elementIconSize'] ?? '' ) );
+					if ( '' !== $size ) {
+						$declarations .= 'font-size: ' . $size . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$icon} .squad-element-icon-image",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$width = self::sanitize_css_length( (string) ( $value['elementImageWidth'] ?? '' ) );
+					if ( '' !== $width ) {
+						$declarations .= 'width: ' . $width . ';';
+					}
+
+					$height = self::sanitize_css_length( (string) ( $value['elementImageHeight'] ?? '' ) );
+					if ( '' !== $height ) {
+						$declarations .= 'height: ' . $height . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$order_class} .squad-post-element",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					// The icon and the body sit in one flex row, so the gap and both
+					// alignments belong to the element rather than to the icon.
+					$gap = self::sanitize_css_length( (string) ( $value['elementIconTextGap'] ?? '' ) );
+					if ( '' !== $gap ) {
+						$declarations .= 'gap: ' . $gap . ';';
+					}
+
+					$horizontal = (string) ( $value['elementIconHorizontalAlignment'] ?? '' );
+					if ( in_array( $horizontal, array( 'left', 'center', 'right' ), true ) ) {
+						$map           = array(
+							'left'   => 'flex-start',
+							'center' => 'center',
+							'right'  => 'flex-end',
+						);
+						$declarations .= 'justify-content: ' . $map[ $horizontal ] . ';';
+					}
+
+					$vertical = (string) ( $value['elementIconVerticalAlignment'] ?? '' );
+					if ( in_array( $vertical, array( 'flex-start', 'center', 'flex-end' ), true ) ) {
+						$declarations .= 'align-items: ' . $vertical . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$order_class} .squad-element-title-icon",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$color = self::sanitize_css_background( (string) ( $value['elementTitleIconColor'] ?? '' ) );
+					if ( '' !== $color ) {
+						$declarations .= 'color: ' . $color . ';';
+					}
+
+					$size = self::sanitize_css_length( (string) ( $value['elementTitleIconSize'] ?? '' ) );
+					if ( '' !== $size ) {
+						$declarations .= 'font-size: ' . $size . ';';
+					}
+
+					return $declarations;
+				}
+			),
 		);
 	}
 
@@ -177,6 +335,22 @@ class Post_Grid_Child extends Module {
 				'elementAcfName'            => $inner['elementAcfName'] ?? '',
 				'elementAcfBefore'          => $inner['elementAcfBefore'] ?? '',
 				'elementAcfAfter'           => $inner['elementAcfAfter'] ?? '',
+
+				/*
+				 * The parent draws the markup from this config, so anything that changes what
+				 * is drawn — rather than only how it looks — has to travel in it.
+				 */
+				'elementIconType'           => $inner['elementIconType'] ?? 'icon',
+				'elementImage'              => $inner['elementImage'] ?? '',
+				'elementImageAlt'           => $inner['elementImageAlt'] ?? '',
+				'elementIconText'           => $inner['elementIconText'] ?? '',
+				'elementIconOnHover'        => $inner['elementIconOnHover'] ?? 'off',
+				'elementIconHoverMoveIcon'  => $inner['elementIconHoverMoveIcon'] ?? 'off',
+				'elementTitleIconEnable'    => $inner['elementTitleIconEnable'] ?? 'off',
+				'elementTitleIcon'          => $inner['elementTitleIcon'] ?? '',
+				'elementTitleIconShowOnHover' => $inner['elementTitleIconShowOnHover'] ?? 'off',
+				'elementImageFullwidth'     => $inner['elementImageFullwidth'] ?? 'off',
+				'elementOutside'            => $inner['elementOutside'] ?? 'off',
 			);
 
 			$marker = sprintf(

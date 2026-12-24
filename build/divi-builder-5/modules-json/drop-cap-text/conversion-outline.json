@@ -32,6 +32,12 @@
   },
   "module": {
     "drop_cap_letter": "content.innerContent.*.dropCapLetter",
-    "body_content": "content.innerContent.*.bodyContent"
+    "body_content": "content.innerContent.*.bodyContent",
+    "drop_cap_letter_margin": "dropCapLetter.decoration.spacing.*.margin",
+    "drop_cap_letter_padding": "dropCapLetter.decoration.spacing.*.padding"
+  },
+  "valueExpansionFunctionMap": {
+    "drop_cap_letter_margin": "convertSpacing",
+    "drop_cap_letter_padding": "convertSpacing"
   }
 }

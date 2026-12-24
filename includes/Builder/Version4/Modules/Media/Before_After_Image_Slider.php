@@ -703,6 +703,7 @@ class Before_After_Image_Slider extends Module {
 
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => $prop_name_key_default,
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .compare-images.icv .icv__label.icv__label-{$label}",

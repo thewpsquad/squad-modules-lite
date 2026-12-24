@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +68,7 @@
               "label": "Prefix Text",
               "description": "Text shown before the rotating word.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -81,6 +87,7 @@
               "label": "Rotating Words",
               "description": "One word or phrase per line. Each is shown in turn.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -99,6 +106,7 @@
               "label": "Suffix Text",
               "description": "Text shown after the rotating word.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -117,6 +125,7 @@
               "label": "Heading Tag",
               "description": "HTML tag wrapping the full line.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -166,6 +175,7 @@
               "label": "Granularity",
               "description": "Animate the whole word, or each letter.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -194,6 +204,7 @@
               "label": "Effect",
               "description": "Transition used as each word enters.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -228,6 +239,7 @@
               "label": "Transition Duration (ms)",
               "description": "How long each in/out transition takes.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -253,6 +265,7 @@
               "label": "Hold Delay (ms)",
               "description": "How long each word is held before the next.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -278,6 +291,7 @@
               "label": "Easing",
               "description": "Animation timing function.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -318,6 +332,7 @@
               "label": "Letter Stagger (ms)",
               "description": "Per-character delay (letter granularity only).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -372,6 +387,9 @@
               "label": "Rotating Word Color",
               "description": "Color applied to the rotating word(s).",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -388,6 +406,10 @@
               "label": "Content Alignment",
               "description": "Horizontal alignment of the line.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

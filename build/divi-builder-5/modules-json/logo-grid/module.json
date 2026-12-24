@@ -23,16 +23,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Columns",
               "description": "Number of logo columns.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -93,6 +99,7 @@
               "label": "Columns (Tablet)",
               "description": "Number of logo columns on tablet.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -118,6 +125,7 @@
               "label": "Columns (Phone)",
               "description": "Number of logo columns on phone.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -143,6 +151,7 @@
               "label": "Gap (px)",
               "description": "Gap between logo items.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -168,6 +177,7 @@
               "label": "Logo Max Width",
               "description": "Maximum width of each logo (e.g. 160px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -186,6 +196,7 @@
               "label": "Logo Max Height",
               "description": "Maximum height of each logo (e.g. 80px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -204,6 +215,7 @@
               "label": "Hover Effect",
               "description": "Effect applied to logos on hover.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -238,6 +250,7 @@
               "label": "Resting Opacity",
               "description": "Logo opacity at rest (when Hover Effect is Opacity).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

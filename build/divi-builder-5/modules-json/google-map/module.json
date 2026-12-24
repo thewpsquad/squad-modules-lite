@@ -17,16 +17,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -78,6 +83,7 @@
               "label": "Address",
               "description": "Enter the address for the embedded Google Map.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -99,6 +105,7 @@
               "label": "Zoom",
               "description": "Set the zoom level of the map (1–22).",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "hover": false,
                 "responsive": false
@@ -124,6 +131,7 @@
               "label": "Google API Key",
               "description": "Optional. Provide a Google Maps Embed API key for improved stability. When empty, a keyless embed is used.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "hover": false,
                 "responsive": false

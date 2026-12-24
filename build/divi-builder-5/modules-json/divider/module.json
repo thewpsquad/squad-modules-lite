@@ -17,16 +17,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,9 @@
               "description": "Choose a divider type to display.",
               "render": true,
               "priority": 10,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/select",
@@ -93,6 +101,7 @@
               "label": "Text",
               "description": "The text that appears beside your divider line.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -112,6 +121,7 @@
               "label": "Text Tag",
               "description": "HTML tag used for the divider text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -154,6 +164,85 @@
                 }
               }
             },
+            "multipleDivider": {
+              "groupSlug": "contentDivider",
+              "attrName": "content.innerContent",
+              "subName": "multipleDivider",
+              "label": "Use Multiple Line",
+              "description": "This settings turns on and off the multiple divider line.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "multipleDividerNo": {
+              "groupSlug": "contentDivider",
+              "attrName": "content.innerContent",
+              "subName": "multipleDividerNo",
+              "label": "Amount Of Line",
+              "description": "Enter the number of divider lines to draw on each side.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 35,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 2,
+                  "max": 10,
+                  "step": 1,
+                  "allowedUnits": [],
+                  "defaultUnit": ""
+                }
+              }
+            },
+            "multipleDividerGap": {
+              "groupSlug": "contentDivider",
+              "attrName": "content.innerContent",
+              "subName": "multipleDividerGap",
+              "label": "Gap Between Multiple Line",
+              "description": "The vertical gap between each of the stacked divider lines.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
             "dividerIconType": {
               "groupSlug": "contentIcon",
               "attrName": "content.innerContent",
@@ -162,6 +251,9 @@
               "description": "Choose an icon type to display with your divider.",
               "render": true,
               "priority": 10,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/select",
@@ -191,6 +283,9 @@
               "description": "Choose an icon to display with your divider.",
               "render": true,
               "priority": 20,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/icon-picker"
@@ -203,6 +298,7 @@
               "label": "Image",
               "description": "Upload an image to display with your divider.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 }
@@ -221,6 +317,7 @@
               "label": "Image Alt Text",
               "description": "Define the HTML ALT text for your image here.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 }
@@ -240,6 +337,9 @@
               "description": "Choose a source type to display from your lottie.",
               "render": true,
               "priority": 10,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/select",
@@ -262,6 +362,7 @@
               "label": "External URL",
               "description": "Enter the external URL of your lottie json.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 }
@@ -281,9 +382,353 @@
               "description": "A json file is chosen for lottie.",
               "render": true,
               "priority": 30,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/upload"
+              }
+            },
+            "lottieTriggerMethod": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieTriggerMethod",
+              "label": "Animation Interaction",
+              "description": "Here you can choose interactivity with your Lottie animation.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "hover": {
+                      "label": "Play on hover/mouse over"
+                    },
+                    "click": {
+                      "label": "Play on click"
+                    },
+                    "scroll": {
+                      "label": "Play on scroll"
+                    },
+                    "play-on-show": {
+                      "label": "Play when container is visible"
+                    },
+                    "freeze-click": {
+                      "label": "Freeze on click"
+                    },
+                    "none": {
+                      "label": "None"
+                    }
+                  }
+                }
+              }
+            },
+            "lottieMouseoutAction": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieMouseoutAction",
+              "label": "On Mouseout Action",
+              "description": "Here you can choose an action when mouse out with your Lottie animation.",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "no_action": {
+                      "label": "No action"
+                    },
+                    "reverse": {
+                      "label": "Reverse"
+                    }
+                  }
+                }
+              }
+            },
+            "lottieClickAction": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieClickAction",
+              "label": "On Click Action",
+              "description": "Here you can choose an action when click with your Lottie animation.",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "no_action": {
+                      "label": "No action"
+                    },
+                    "lock": {
+                      "label": "Lock animation"
+                    }
+                  }
+                }
+              }
+            },
+            "lottieScroll": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieScroll",
+              "label": "Relative To",
+              "description": "Here you can choose a relation when scroll event with your Lottie animation.",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "page": {
+                      "label": "Entire page"
+                    },
+                    "row": {
+                      "label": "Within this section/row"
+                    }
+                  }
+                }
+              }
+            },
+            "lottiePlayOnHover": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottiePlayOnHover",
+              "label": "Play On Hover",
+              "description": "Here you can choose whether or not your Lottie will animate on hover.",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "lottieLoop": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieLoop",
+              "label": "Loop",
+              "description": "Here you can choose whether or not your Lottie will animate in loop.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 60,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "lottieLoopNoTimes": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieLoopNoTimes",
+              "label": "Amount Of Loops",
+              "description": "Enter the number of times you wish to have the animation loop before stopping.",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 70,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "allowedUnits": [],
+                  "defaultUnit": ""
+                }
+              }
+            },
+            "lottieDelay": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieDelay",
+              "label": "Delay",
+              "description": "Delay the lottie animation (in ms).",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 80,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 8000,
+                  "step": 1,
+                  "allowedUnits": [],
+                  "defaultUnit": ""
+                }
+              }
+            },
+            "lottieSpeed": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieSpeed",
+              "label": "Animation Speed",
+              "description": "The speed of the animation.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 90,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0.1,
+                  "max": 2.5,
+                  "step": 0.1,
+                  "allowedUnits": [],
+                  "defaultUnit": ""
+                }
+              }
+            },
+            "lottieMode": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieMode",
+              "label": "Play Mode",
+              "description": "Here you can choose play mode for your Lottie animation.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 100,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "normal": {
+                      "label": "Normal"
+                    },
+                    "bounce": {
+                      "label": "Reverse on complete"
+                    }
+                  }
+                }
+              }
+            },
+            "lottieDirection": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieDirection",
+              "label": "Direction",
+              "description": "Here you can choose play direction for your Lottie animation.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 110,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "1": {
+                      "label": "Normal"
+                    },
+                    "-1": {
+                      "label": "Reverse"
+                    }
+                  }
+                }
+              }
+            },
+            "lottieRenderer": {
+              "groupSlug": "contentLottieOptions",
+              "attrName": "content.innerContent",
+              "subName": "lottieRenderer",
+              "label": "Render",
+              "description": "Here you can choose renderer for your Lottie animation.",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 120,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "svg": {
+                      "label": "SVG"
+                    },
+                    "canvas": {
+                      "label": "Canvas"
+                    }
+                  }
+                }
               }
             },
             "dividerColor": {
@@ -294,6 +739,11 @@
               "description": "This will adjust the color of the divider line.",
               "render": true,
               "priority": 10,
+              "features": {
+                "preset": [
+                  "style"
+                ]
+              },
               "component": {
                 "type": "field",
                 "name": "divi/color-picker"
@@ -307,9 +757,268 @@
               "description": "Increasing the divider weight will increase the thickness of the dividing line.",
               "render": true,
               "priority": 20,
+              "features": {
+                "preset": [
+                  "style"
+                ]
+              },
               "component": {
                 "type": "field",
                 "name": "divi/range"
+              }
+            },
+            "dividerStyle": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "dividerStyle",
+              "label": "Line Style",
+              "description": "Select the shape of the dividing line used for the divider.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 15,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "solid": {
+                      "label": "Solid"
+                    },
+                    "dotted": {
+                      "label": "Dotted"
+                    },
+                    "dashed": {
+                      "label": "Dashed"
+                    },
+                    "double": {
+                      "label": "Double"
+                    },
+                    "groove": {
+                      "label": "Groove"
+                    },
+                    "ridge": {
+                      "label": "Ridge"
+                    },
+                    "inset": {
+                      "label": "Inset"
+                    },
+                    "outset": {
+                      "label": "Outset"
+                    }
+                  }
+                }
+              }
+            },
+            "dividerMaxWidth": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "dividerMaxWidth",
+              "label": "Divider Max Width",
+              "description": "Limit how wide the whole divider is allowed to grow.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem",
+                    "vw"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "dividerBorderRadius": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "dividerBorderRadius",
+              "label": "Divider Border Radius",
+              "description": "Round the ends of the dividing line.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "useCustomColor": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "useCustomColor",
+              "label": "Customize Divider Side Color",
+              "description": "Colour the line on each side of the element separately.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 60,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "dividerLeftColor": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "dividerLeftColor",
+              "label": "Left Side Color",
+              "description": "The colour of the line to the left of the element.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 70,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "dividerRightColor": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "dividerRightColor",
+              "label": "Right Side Color",
+              "description": "The colour of the line to the right of the element.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 80,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "dividerCustomSize": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "dividerCustomSize",
+              "label": "Customize Divider Size",
+              "description": "Give each side of the divider its own width.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 90,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "dividerCustomSizeLeft": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "dividerCustomSizeLeft",
+              "label": "Divider Left Side Width",
+              "description": "The width of the line to the left of the element.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 100,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem",
+                    "vw"
+                  ],
+                  "defaultUnit": "%"
+                }
+              }
+            },
+            "dividerCustomSizeRight": {
+              "groupSlug": "designDivider",
+              "attrName": "content.innerContent",
+              "subName": "dividerCustomSizeRight",
+              "label": "Divider Right Side Width",
+              "description": "The width of the line to the right of the element.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 110,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem",
+                    "vw"
+                  ],
+                  "defaultUnit": "%"
+                }
               }
             },
             "dividerPosition": {
@@ -320,6 +1029,12 @@
               "description": "The dividing line can be placed above, below or in the center of the module.",
               "render": true,
               "priority": 30,
+              "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ]
+              },
               "component": {
                 "type": "field",
                 "name": "divi/select",
@@ -335,6 +1050,300 @@
                       "label": "Bottom"
                     }
                   }
+                }
+              }
+            },
+            "elementPlacement": {
+              "groupSlug": "designElement",
+              "attrName": "content.innerContent",
+              "subName": "elementPlacement",
+              "label": "Element Placement",
+              "description": "Where the text, icon or image sits along the divider line.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "center": {
+                      "label": "Default"
+                    },
+                    "left": {
+                      "label": "Left"
+                    },
+                    "right": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "elementGap": {
+              "groupSlug": "designElement",
+              "attrName": "content.innerContent",
+              "subName": "elementGap",
+              "label": "Gap Between Element and Divider",
+              "description": "The space between the element and the lines either side of it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "iconColor": {
+              "groupSlug": "designIcon",
+              "attrName": "content.innerContent",
+              "subName": "iconColor",
+              "label": "Icon Color",
+              "description": "The colour of the divider icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "iconBackgroundColor": {
+              "groupSlug": "designIcon",
+              "attrName": "content.innerContent",
+              "subName": "iconBackgroundColor",
+              "label": "Icon Background Color",
+              "description": "The background behind the icon, which is what breaks the line.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "iconSize": {
+              "groupSlug": "designIcon",
+              "attrName": "content.innerContent",
+              "subName": "iconSize",
+              "label": "Icon Size",
+              "description": "The size of the divider icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "imageWidth": {
+              "groupSlug": "designIcon",
+              "attrName": "content.innerContent",
+              "subName": "imageWidth",
+              "label": "Image Width",
+              "description": "The width of the divider image.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "imageHeight": {
+              "groupSlug": "designIcon",
+              "attrName": "content.innerContent",
+              "subName": "imageHeight",
+              "label": "Image Height",
+              "description": "The height of the divider image.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "lottieBackgroundColor": {
+              "groupSlug": "designLottie",
+              "attrName": "content.innerContent",
+              "subName": "lottieBackgroundColor",
+              "label": "Lottie Background Color",
+              "description": "The background behind the Lottie animation.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "lottieColor": {
+              "groupSlug": "designLottie",
+              "attrName": "content.innerContent",
+              "subName": "lottieColor",
+              "label": "Lottie Color",
+              "description": "Recolours the strokes and fills the Lottie animation draws.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "lottieWidth": {
+              "groupSlug": "designLottie",
+              "attrName": "content.innerContent",
+              "subName": "lottieWidth",
+              "label": "Lottie Width",
+              "description": "The width of the Lottie animation.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "lottieHeight": {
+              "groupSlug": "designLottie",
+              "attrName": "content.innerContent",
+              "subName": "lottieHeight",
+              "label": "Lottie Height",
+              "description": "The height of the Lottie animation.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "%",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
                 }
               }
             }
@@ -353,7 +1362,209 @@
               "lottieSrcType": "remote",
               "dividerColor": "#7ebec5",
               "dividerWeight": "2px",
-              "dividerPosition": "center"
+              "dividerPosition": "center",
+              "dividerStyle": "solid",
+              "multipleDivider": "off",
+              "multipleDividerNo": "2",
+              "useCustomColor": "off",
+              "dividerCustomSize": "off",
+              "elementPlacement": "center",
+              "lottieTriggerMethod": "freeze-click",
+              "lottieMouseoutAction": "no_action",
+              "lottieClickAction": "no_action",
+              "lottieScroll": "row",
+              "lottiePlayOnHover": "off",
+              "lottieLoop": "off",
+              "lottieLoopNoTimes": "0",
+              "lottieDelay": "0",
+              "lottieSpeed": "1",
+              "lottieMode": "normal",
+              "lottieDirection": "1",
+              "lottieRenderer": "svg"
+            }
+          }
+        }
+      }
+    },
+    "dividerWrapper": {
+      "type": "object",
+      "selector": "{{selector}} .divider-elements",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designWrapperSpacing",
+              "attrName": "dividerWrapper.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dividerElement": {
+      "type": "object",
+      "selector": "{{selector}} .divider-elements .divider-icon-wrapper",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designElementSpacing",
+              "attrName": "dividerElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dividerIconElement": {
+      "type": "object",
+      "selector": "{{selector}} .divider-elements .divider-icon-wrapper .icon-element",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designIconSpacing",
+              "attrName": "dividerIconElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dividerTextElement": {
+      "type": "object",
+      "selector": "{{selector}} .divider-elements .divider-icon-text",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "clipEnable": {
+              "groupSlug": "designDividerText",
+              "attrName": "dividerTextElement.innerContent",
+              "subName": "clipEnable",
+              "label": "Use Text Clip",
+              "description": "Fill and outline this text yourself instead of letting the text colour do it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "bgClipEnable": {
+              "groupSlug": "designDividerText",
+              "attrName": "dividerTextElement.innerContent",
+              "subName": "bgClipEnable",
+              "label": "Clip Background to Text",
+              "description": "Show the background through the text rather than behind it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 11,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "fillColor": {
+              "groupSlug": "designDividerText",
+              "attrName": "dividerTextElement.innerContent",
+              "subName": "fillColor",
+              "label": "Fill Colour",
+              "description": "The colour inside the letters.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 12,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "strokeColor": {
+              "groupSlug": "designDividerText",
+              "attrName": "dividerTextElement.innerContent",
+              "subName": "strokeColor",
+              "label": "Stroke Colour",
+              "description": "The colour of the outline around the letters.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 13,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "strokeWidth": {
+              "groupSlug": "designDividerText",
+              "attrName": "dividerTextElement.innerContent",
+              "subName": "strokeWidth",
+              "label": "Stroke Width",
+              "description": "How thick that outline is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 14,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 20,
+                  "step": 1
+                }
+              }
             }
           }
         }
@@ -410,6 +1621,18 @@
           }
         }
       },
+      "contentLottieOptions": {
+        "panel": "content",
+        "priority": 35,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Lottie Options"
+          }
+        }
+      },
       "designDivider": {
         "panel": "design",
         "priority": 10,
@@ -419,6 +1642,87 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Divider"
+          }
+        }
+      },
+      "designElement": {
+        "panel": "design",
+        "priority": 20,
+        "groupName": "design",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Divider Element"
+          }
+        }
+      },
+      "designWrapperSpacing": {
+        "panel": "design",
+        "priority": 15,
+        "groupName": "designWrapperSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Divider Spacing"
+          }
+        }
+      },
+      "designElementSpacing": {
+        "panel": "design",
+        "priority": 25,
+        "groupName": "designElementSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Element Spacing"
+          }
+        }
+      },
+      "designIcon": {
+        "panel": "design",
+        "priority": 30,
+        "groupName": "design",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Icon & Image"
+          }
+        }
+      },
+      "designIconSpacing": {
+        "panel": "design",
+        "priority": 35,
+        "groupName": "designIconSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Icon Spacing"
+          }
+        }
+      },
+      "designLottie": {
+        "panel": "design",
+        "priority": 40,
+        "groupName": "design",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Lottie"
+          }
+        }
+      },
+      "designDividerText": {
+        "panel": "design",
+        "priority": 45,
+        "groupName": "dividerTextElement",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Divider Text"
           }
         }
       }

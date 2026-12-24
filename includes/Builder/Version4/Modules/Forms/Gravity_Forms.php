@@ -152,6 +152,7 @@ class Gravity_Forms extends Form_Styler {
 					'placeholder' => array( 'name' => esc_html__( 'Placeholder', 'squad-modules-for-divi' ) ),
 				),
 			),
+			'image_choice'       => esc_html__( 'Checkbox and Radio', 'squad-modules-for-divi' ),
 			'special_fields'     => array(
 				'title'             => esc_html__( 'Special Fields', 'squad-modules-for-divi' ),
 				'tabbed_subtoggles' => true,
@@ -172,6 +173,7 @@ class Gravity_Forms extends Form_Styler {
 				),
 			),
 			'page_steps_text'    => esc_html__( 'Page Steps Text', 'squad-modules-for-divi' ),
+			'progress_bar'       => esc_html__( 'Progress Bar', 'squad-modules-for-divi' ),
 			'form_button'        => esc_html__( 'Submit Button', 'squad-modules-for-divi' ),
 			'form_button_text'   => esc_html__( 'Submit Button Text', 'squad-modules-for-divi' ),
 			'form_buttons'       => array(
@@ -184,7 +186,6 @@ class Gravity_Forms extends Form_Styler {
 					'file_upload' => array( 'name' => esc_html__( 'File Upload', 'squad-modules-for-divi' ) ),
 				),
 			),
-			'image_choice'       => esc_html__( 'Image Choice', 'squad-modules-for-divi' ),
 			'message_validation' => esc_html__( 'Validation Message', 'squad-modules-for-divi' ),
 			'message_success'    => esc_html__( 'Success Message', 'squad-modules-for-divi' ),
 			'message_error'      => esc_html__( 'Error Message', 'squad-modules-for-divi' ),
@@ -473,6 +474,11 @@ class Gravity_Forms extends Form_Styler {
 					"$this->main_css_element div .gform_wrapper textarea",
 					"$this->main_css_element div .gform_wrapper select",
 					"$this->main_css_element div .gform_wrapper button.gform-phone__country-selector",
+					"$this->main_css_element div .gform_wrapper .gform-phone__dial-code",
+					"$this->main_css_element div .gform_wrapper .chosen-container-multi .chosen-choices li.search-field input[type=\"text\"]",
+					"$this->main_css_element div .gform_wrapper .chosen-container-single .chosen-search input[type=\"text\"]",
+					"$this->main_css_element div .gform_wrapper .chosen-rtl .chosen-search input[type=\"text\"]",
+					"$this->main_css_element div .gform_wrapper div.form_saved_message div.form_saved_message_emailform form input[type=\"email\"]",
 				),
 				'input'    => "$this->main_css_element div .gform_wrapper input",
 				'select'   => "$this->main_css_element div .gform_wrapper select",
@@ -546,18 +552,31 @@ class Gravity_Forms extends Form_Styler {
 			'consent_field'   => array(
 				'wrapper' => "$this->main_css_element div .gform_wrapper .gfield_consent_description",
 			),
+
+			/*
+			 * Kept in step with the Divi 5 module's `checkboxRadio` group selector, which is
+			 * the same set written the Block API's way. The inputs are matched at `.gfield`
+			 * rather than through each choice container: Gravity Forms puts consent and
+			 * image-choice controls in containers of their own, and the broad form catches
+			 * every one of them. Labels stay specific, because only a choice's label sits
+			 * directly after its input — a field's own label is a `<legend>`.
+			 */
 			'radio_checkbox'  => array(
 				'wrapper' => "$this->main_css_element div .gform_wrapper .gfield_checkbox, $this->main_css_element div .gform_wrapper .gfield_radio",
 				'item'    => "$this->main_css_element div .gform_wrapper .gchoice",
 				'input'   => array(
-					'radio'    => "$this->main_css_element div .gform_wrapper .gfield_radio input[type=\"radio\"]",
-					'checkbox' => "$this->main_css_element div .gform_wrapper .gfield_checkbox input[type=\"checkbox\"], "
-						. "$this->main_css_element div .gform_wrapper .ginput_container_consent input[type=\"checkbox\"]",
+					'radio'            => "$this->main_css_element div .gform_wrapper .gfield input[type=\"radio\"]",
+					'checkbox'         => "$this->main_css_element div .gform_wrapper .gfield input[type=\"checkbox\"]",
+					'radio_checked'    => "$this->main_css_element div .gform_wrapper .gfield input[type=\"radio\"]:checked",
+					'checkbox_checked' => "$this->main_css_element div .gform_wrapper .gfield input[type=\"checkbox\"]:checked",
 				),
 				'label'   => array(
-					'radio'    => "$this->main_css_element div .gform_wrapper .gfield_radio label",
-					'checkbox' => "$this->main_css_element div .gform_wrapper .gfield_checkbox label, "
-						. "$this->main_css_element div .gform_wrapper .ginput_container_consent .gfield_consent_label",
+					'radio'            => "$this->main_css_element div .gform_wrapper .gfield_radio .gchoice > input[type=\"radio\"] + label",
+					'checkbox'         => "$this->main_css_element div .gform_wrapper .gfield_checkbox .gchoice > input[type=\"checkbox\"] + label, "
+						. "$this->main_css_element div .gform_wrapper .ginput_container_consent input[type=\"checkbox\"] + .gfield_consent_label",
+					'radio_checked'    => "$this->main_css_element div .gform_wrapper .gfield_radio .gchoice > input[type=\"radio\"]:checked + label",
+					'checkbox_checked' => "$this->main_css_element div .gform_wrapper .gfield_checkbox .gchoice > input[type=\"checkbox\"]:checked + label, "
+						. "$this->main_css_element div .gform_wrapper .ginput_container_consent input[type=\"checkbox\"]:checked + .gfield_consent_label",
 				),
 			),
 			'image_choice'    => array(
@@ -736,6 +755,30 @@ class Gravity_Forms extends Form_Styler {
 	 */
 	protected function squad_get_additional_design_fields(): array {
 		$fields = parent::squad_get_additional_design_fields();
+
+		/*
+		 * The colour of a label beside a checked choice.
+		 *
+		 * Declared here rather than in the base because this is the only styler with a selector
+		 * for the checked state — see `squad_get_css_selector_string( 'radio_checkbox.label.*' )`
+		 * below. In the base it appeared in all eleven panels and did nothing in ten of them.
+		 */
+		$fields['form_ch_rad_checked_color'] = divi_squad()->d4_module_helper->add_color_field(
+			esc_html__( 'Checkbox & Radio Checked Color', 'squad-modules-for-divi' ),
+			array(
+				'description' => esc_html__( 'Here you can define a custom color for the label of the selected checkbox or radio option.', 'squad-modules-for-divi' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'field',
+			)
+		);
+
+		// Re-home the parent's checkbox & radio color/size fields under the
+		// dedicated "Checkbox and Radio" design toggle instead of the shared field toggle.
+		foreach ( array( 'form_ch_rad_color', 'form_ch_rad_size', 'form_ch_rad_checked_color' ) as $field_key ) {
+			if ( isset( $fields[ $field_key ] ) && is_array( $fields[ $field_key ] ) ) {
+				$fields[ $field_key ]['toggle_slug'] = 'image_choice';
+			}
+		}
 
 		$fields['fields_wrapper_column_gap'] = divi_squad()->d4_module_helper->add_range_field(
 			esc_html__( 'Column Gaps', 'squad-modules-for-divi' ),
@@ -961,16 +1004,279 @@ class Gravity_Forms extends Form_Styler {
 		}
 
 		$image_choice_background = $this->squad_add_background_field(
-			esc_html__( 'Image Choice Background', 'squad-modules-for-divi' ),
+			esc_html__( 'Checkbox and Radio Background', 'squad-modules-for-divi' ),
 			'image_choice_background',
 			'image_choice'
 		);
 		$image_choice_spacing    = $this->squad_get_margin_padding_fields(
 			'image_choice',
-			esc_html__( 'Image Choice', 'squad-modules-for-divi' )
+			esc_html__( 'Checkbox and Radio', 'squad-modules-for-divi' )
 		);
 
-		return array_merge_recursive( $fields, $image_choice_background, $image_choice_spacing );
+		// Progress bar (multi-page forms): track + percentage fill backgrounds, text, wrapper spacing.
+		$progress_bar_background = $this->squad_add_background_field(
+			esc_html__( 'Progress Bar Track Background', 'squad-modules-for-divi' ),
+			'progress_bar_background',
+			'progress_bar'
+		);
+		$progress_bar_percentage = $this->squad_add_background_field(
+			esc_html__( 'Progress Bar Fill Background', 'squad-modules-for-divi' ),
+			'progress_bar_percentage_background',
+			'progress_bar'
+		);
+		$progress_bar_text       = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'Progress Bar Text', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main'  => $this->squad_get_css_selector_string( 'progress_bar.text' ),
+				),
+				'font_size'   => array( 'default' => '13px' ),
+				'line_height' => array( 'default' => '1.5em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'progress_bar',
+			)
+		);
+		$progress_bar_spacing    = $this->squad_get_margin_padding_fields(
+			'progress_bar',
+			esc_html__( 'Progress Bar', 'squad-modules-for-divi' )
+		);
+
+		// Page steps (multi-page forms): wrapper spacing.
+		$page_steps_spacing = $this->squad_get_margin_padding_fields(
+			'page_steps_wrapper',
+			esc_html__( 'Page Steps', 'squad-modules-for-divi' )
+		);
+		foreach ( $page_steps_spacing as &$page_steps_field ) {
+			if ( is_array( $page_steps_field ) ) {
+				$page_steps_field['toggle_slug'] = 'page_steps_text';
+			}
+		}
+		unset( $page_steps_field );
+
+		// Consent field: description box background + wrapper spacing under the special_fields consent sub-tab.
+		$consent_background = $this->squad_add_background_field(
+			esc_html__( 'Consent Description Background', 'squad-modules-for-divi' ),
+			'consent_field_background',
+			'special_fields'
+		);
+		foreach ( $consent_background as &$consent_bg_field ) {
+			if ( is_array( $consent_bg_field ) ) {
+				$consent_bg_field['sub_toggle'] = 'consent';
+			}
+		}
+		unset( $consent_bg_field );
+		$consent_text = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'Consent Description Text', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main'  => $this->squad_get_css_selector_string( 'consent_field.wrapper' ),
+				),
+				'font_size'   => array( 'default' => '13px' ),
+				'line_height' => array( 'default' => '1.5em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'special_fields',
+				'sub_toggle'  => 'consent',
+			)
+		);
+		$consent_spacing = $this->squad_get_margin_padding_fields(
+			'consent_field',
+			esc_html__( 'Consent Description', 'squad-modules-for-divi' )
+		);
+		foreach ( $consent_spacing as &$consent_sp_field ) {
+			if ( is_array( $consent_sp_field ) ) {
+				$consent_sp_field['toggle_slug'] = 'special_fields';
+				$consent_sp_field['sub_toggle']  = 'consent';
+			}
+		}
+		unset( $consent_sp_field );
+
+		/*
+		 * Section breaks, list fields and the list's add/delete buttons.
+		 *
+		 * The selectors for all three have been in the map since 3.2.0, and the Visual
+		 * Builder had generators reading `sections_wrapper_font_size`, `list_fields_*` and
+		 * `complex_buttons_*` — names no field ever defined, so the generated CSS was
+		 * always empty. Divi 5 styles all three through its own groups; these are the
+		 * Divi 4 fields that make the same styling reachable, defined the way the rest of
+		 * this module defines styling rather than through the ad-hoc names.
+		 */
+		$field_sub_label_text = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'Field Sub Label', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main' => $this->squad_get_css_selector_string( 'typography.sub_labels' ),
+				),
+				'font_size'   => array( 'default' => '13px' ),
+				'line_height' => array( 'default' => '1.5em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'field_label_text',
+			)
+		);
+
+		// The asterisk Gravity Forms puts beside a required field's label. Divi 5 styles it
+		// through its `requiredMarker` group; this is the Divi 4 half.
+		$required_text = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'Required Marker', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main' => $this->squad_get_css_selector_string( 'required_field.text' ),
+				),
+				'font_size'   => array( 'default' => '14px' ),
+				'line_height' => array( 'default' => '1.5em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'required_fields',
+				'sub_toggle'  => 'text',
+			)
+		);
+
+		$section_background = $this->squad_add_background_field(
+			esc_html__( 'Section Break Background', 'squad-modules-for-divi' ),
+			'sections_wrapper_background',
+			'special_fields'
+		);
+		foreach ( $section_background as &$section_bg_field ) {
+			if ( is_array( $section_bg_field ) ) {
+				$section_bg_field['sub_toggle'] = 'section';
+			}
+		}
+		unset( $section_bg_field );
+
+		$section_spacing = $this->squad_get_margin_padding_fields(
+			'sections_wrapper',
+			esc_html__( 'Section Break', 'squad-modules-for-divi' )
+		);
+		foreach ( $section_spacing as &$section_sp_field ) {
+			if ( is_array( $section_sp_field ) ) {
+				$section_sp_field['toggle_slug'] = 'special_fields';
+				$section_sp_field['sub_toggle']  = 'section';
+			}
+		}
+		unset( $section_sp_field );
+
+		$section_title_text = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'Section Break Title', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main' => $this->squad_get_css_selector_string( 'sections.title' ),
+				),
+				'font_size'   => array( 'default' => '20px' ),
+				'line_height' => array( 'default' => '1.4em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'special_fields',
+				'sub_toggle'  => 'section',
+			)
+		);
+
+		$section_description_text = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'Section Break Description', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main' => $this->squad_get_css_selector_string( 'description.section' ),
+				),
+				'font_size'   => array( 'default' => '14px' ),
+				'line_height' => array( 'default' => '1.5em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'special_fields',
+				'sub_toggle'  => 'section',
+			)
+		);
+
+		$list_background = $this->squad_add_background_field(
+			esc_html__( 'List Field Background', 'squad-modules-for-divi' ),
+			'list_fields_wrapper_background',
+			'special_fields'
+		);
+		foreach ( $list_background as &$list_bg_field ) {
+			if ( is_array( $list_bg_field ) ) {
+				$list_bg_field['sub_toggle'] = 'list';
+			}
+		}
+		unset( $list_bg_field );
+
+		$list_spacing = $this->squad_get_margin_padding_fields(
+			'list_fields_wrapper',
+			esc_html__( 'List Field', 'squad-modules-for-divi' )
+		);
+		foreach ( $list_spacing as &$list_sp_field ) {
+			if ( is_array( $list_sp_field ) ) {
+				$list_sp_field['toggle_slug'] = 'special_fields';
+				$list_sp_field['sub_toggle']  = 'list';
+			}
+		}
+		unset( $list_sp_field );
+
+		$list_header_text = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'List Column Header', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main' => $this->squad_get_css_selector_string( 'list_fields.header' ),
+				),
+				'font_size'   => array( 'default' => '14px' ),
+				'line_height' => array( 'default' => '1.5em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'special_fields',
+				'sub_toggle'  => 'list',
+			)
+		);
+
+		$list_cell_text = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'List Cell', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main' => $this->squad_get_css_selector_string( 'list_fields.cell' ),
+				),
+				'font_size'   => array( 'default' => '14px' ),
+				'line_height' => array( 'default' => '1.5em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'special_fields',
+				'sub_toggle'  => 'list',
+			)
+		);
+
+		// The buttons that add and remove a row of a list field.
+		$complex_button_text = divi_squad()->d4_module_helper->add_font_field(
+			esc_html__( 'List Add & Delete Buttons', 'squad-modules-for-divi' ),
+			array(
+				'css'         => array(
+					'main' => $this->squad_get_css_selector_string( 'complex_buttons.add' ) . ', '
+						. $this->squad_get_css_selector_string( 'complex_buttons.delete' ),
+				),
+				'font_size'   => array( 'default' => '14px' ),
+				'line_height' => array( 'default' => '1.5em' ),
+				'tab_slug'    => 'advanced',
+				'toggle_slug' => 'special_fields',
+				'sub_toggle'  => 'list',
+			)
+		);
+
+		return array_merge_recursive(
+			$fields,
+			$image_choice_background,
+			$image_choice_spacing,
+			$progress_bar_background,
+			$progress_bar_percentage,
+			array( 'progress_bar_text' => $progress_bar_text ),
+			$progress_bar_spacing,
+			$page_steps_spacing,
+			$consent_background,
+			array( 'consent_description' => $consent_text ),
+			$consent_spacing,
+			$section_background,
+			$section_spacing,
+			array(
+				'section_title_text'       => $section_title_text,
+				'section_description_text' => $section_description_text,
+			),
+			$list_background,
+			$list_spacing,
+			array(
+				'list_header_text'    => $list_header_text,
+				'list_cell_text'      => $list_cell_text,
+				'complex_button_text' => $complex_button_text,
+				'field_sub_label'     => $field_sub_label_text,
+				'required'            => $required_text,
+			)
+		);
 	}
 
 	/**
@@ -1168,7 +1474,7 @@ class Gravity_Forms extends Form_Styler {
 				)
 			),
 			'image_choice_label' => divi_squad()->d4_module_helper->add_font_field(
-				esc_html__( 'Image Choice Label', 'squad-modules-for-divi' ),
+				esc_html__( 'Checkbox and Radio Label', 'squad-modules-for-divi' ),
 				array(
 					'css'         => array(
 						'main'  => $this->squad_get_css_selector_string( 'radio_checkbox.label' ),
@@ -1370,12 +1676,12 @@ class Gravity_Forms extends Form_Styler {
 				)
 			),
 			'image_choice'       => divi_squad()->d4_module_helper->add_border_field(
-				esc_html__( 'Image Choice', 'squad-modules-for-divi' ),
+				esc_html__( 'Checkbox and Radio', 'squad-modules-for-divi' ),
 				array(
 					'css'         => array(
 						'main'      => array(
-							'border_radii'  => $this->squad_get_css_selector_string( 'image_choice.wrapper' ),
-							'border_styles' => $this->squad_get_css_selector_string( 'image_choice.wrapper' ),
+							'border_radii'  => $this->squad_get_css_selector_string( 'radio_checkbox.wrapper' ),
+							'border_styles' => $this->squad_get_css_selector_string( 'radio_checkbox.wrapper' ),
 						),
 						'important' => 'all',
 					),
@@ -1591,10 +1897,10 @@ class Gravity_Forms extends Form_Styler {
 				)
 			),
 			'image_choice'       => divi_squad()->d4_module_helper->add_box_shadow_field(
-				esc_html__( 'Image Choice Box Shadow', 'squad-modules-for-divi' ),
+				esc_html__( 'Checkbox and Radio Box Shadow', 'squad-modules-for-divi' ),
 				array(
 					'css'         => array(
-						'main' => $this->squad_get_css_selector_string( 'image_choice.wrapper' ),
+						'main' => $this->squad_get_css_selector_string( 'radio_checkbox.wrapper' ),
 					),
 					'tab_slug'    => 'advanced',
 					'toggle_slug' => 'image_choice',
@@ -1686,12 +1992,19 @@ class Gravity_Forms extends Form_Styler {
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'field_description_text', $this->squad_get_css_selector_string( 'description.field' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'field_placeholder_text', $this->squad_get_css_selector_string( 'typography.placeholders' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'section_title_text', $this->squad_get_css_selector_string( 'sections.title' ) );
+		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'section_description_text', $this->squad_get_css_selector_string( 'description.section' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'list_header_text', $this->squad_get_css_selector_string( 'list_fields.header' ) );
+		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'list_cell_text', $this->squad_get_css_selector_string( 'list_fields.cell' ) );
+		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'complex_button_text', $this->squad_get_css_selector_string( 'complex_buttons.add' ) . ', ' . $this->squad_get_css_selector_string( 'complex_buttons.delete' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'consent_description_text', $this->squad_get_css_selector_string( 'consent_field.wrapper' ) );
-		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'required_wrapper', $this->squad_get_css_selector_string( 'required_field.wrapper' ) );
+
+		/*
+		 * Only the required marker has a font field behind it. Transitions for the required
+		 * wrapper, input and error state were registered here for years with nothing
+		 * defining them, so they bound to no attribute and produced nothing; styling those
+		 * needs background and border fields, which neither builder offers.
+		 */
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'required_text', $this->squad_get_css_selector_string( 'required_field.text' ) );
-		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'required_input', $this->squad_get_css_selector_string( 'required_field.input' ) );
-		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'required_error', $this->squad_get_css_selector_string( 'required_field.error' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'page_steps_text', $this->squad_get_css_selector_string( 'page_steps.step' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'next_button_text', $this->squad_get_css_selector_string( 'form_buttons.next' ) );
 		divi_squad()->d4_module_helper->fix_fonts_transition( $fields, 'previous_button_text', $this->squad_get_css_selector_string( 'form_buttons.previous' ) );
@@ -1701,12 +2014,12 @@ class Gravity_Forms extends Form_Styler {
 		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'previous_button', $this->squad_get_css_selector_string( 'form_buttons.previous' ) );
 		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'save_button', $this->squad_get_css_selector_string( 'form_buttons.save' ) );
 		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'file_upload_button', $this->squad_get_css_selector_string( 'form_buttons.file_upload' ) );
-		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'image_choice', $this->squad_get_css_selector_string( 'image_choice.wrapper' ) );
+		divi_squad()->d4_module_helper->fix_border_transition( $fields, 'image_choice', $this->squad_get_css_selector_string( 'radio_checkbox.wrapper' ) );
 		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'next_button', $this->squad_get_css_selector_string( 'form_buttons.next' ) );
 		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'previous_button', $this->squad_get_css_selector_string( 'form_buttons.previous' ) );
 		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'save_button', $this->squad_get_css_selector_string( 'form_buttons.save' ) );
 		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'file_upload_button', $this->squad_get_css_selector_string( 'form_buttons.file_upload' ) );
-		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'image_choice', $this->squad_get_css_selector_string( 'image_choice.wrapper' ) );
+		divi_squad()->d4_module_helper->fix_box_shadow_transition( $fields, 'image_choice', $this->squad_get_css_selector_string( 'radio_checkbox.wrapper' ) );
 
 		/**
 		 * Fires after adding transition fields to the Gravity Forms module.
@@ -1828,7 +2141,7 @@ class Gravity_Forms extends Form_Styler {
 		$parent_fields['previous_button_background']    = $this->squad_get_css_selector_string( 'form_buttons.previous' );
 		$parent_fields['save_button_background']        = $this->squad_get_css_selector_string( 'form_buttons.save' );
 		$parent_fields['file_upload_button_background'] = $this->squad_get_css_selector_string( 'form_buttons.file_upload' );
-		$parent_fields['image_choice_background']       = $this->squad_get_css_selector_string( 'image_choice.wrapper' );
+		$parent_fields['image_choice_background']       = $this->squad_get_css_selector_string( 'radio_checkbox.wrapper' );
 
 		return $parent_fields;
 	}
@@ -1856,7 +2169,7 @@ class Gravity_Forms extends Form_Styler {
 		$parent_fields['previous_button']    = $this->squad_get_css_selector_string( 'form_buttons.previous' );
 		$parent_fields['save_button']        = $this->squad_get_css_selector_string( 'form_buttons.save' );
 		$parent_fields['file_upload_button'] = $this->squad_get_css_selector_string( 'form_buttons.file_upload' );
-		$parent_fields['image_choice']       = $this->squad_get_css_selector_string( 'image_choice.wrapper' );
+		$parent_fields['image_choice']       = $this->squad_get_css_selector_string( 'radio_checkbox.wrapper' );
 
 		return $parent_fields;
 	}
@@ -1877,6 +2190,54 @@ class Gravity_Forms extends Form_Styler {
 		$this->squad_add_form_variable_stylesheet_option( $options, $attrs );
 
 		return $options;
+	}
+
+	/**
+	 * Add checkbox and radio options to the stylesheet selectors.
+	 *
+	 * Extends the shared parent options with the Gravity Forms checked-label colour,
+	 * scoped to the choice labels that belong to a selected option.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @param array<string, mixed> $options Array of options to add checkbox and radio options to.
+	 *
+	 * @return void
+	 */
+	protected function squad_add_checkbox_radio_stylesheet_options( array &$options ): void {
+		parent::squad_add_checkbox_radio_stylesheet_options( $options );
+
+		$checked_label_selector = $this->squad_get_css_selector_string( 'radio_checkbox.label.radio_checked' ) . ', '
+			. $this->squad_get_css_selector_string( 'radio_checkbox.label.checkbox_checked' );
+
+		$options['form_ch_rad_checked_color'] = array(
+			'type'         => 'default',
+			'selector'     => $checked_label_selector,
+			'css_property' => 'color',
+			'data_type'    => 'text',
+		);
+	}
+
+	/**
+	 * Add checkbox and radio transition fields.
+	 *
+	 * Extends the shared parent transitions with the Gravity Forms checked-label colour.
+	 *
+	 * @since  4.6.2
+	 * @access protected
+	 *
+	 * @param array<string, mixed> $fields Array of fields to add checkbox and radio transition fields to.
+	 *
+	 * @return void
+	 */
+	protected function squad_add_checkbox_radio_transition_fields( array &$fields ): void {
+		parent::squad_add_checkbox_radio_transition_fields( $fields );
+
+		$fields['form_ch_rad_checked_color'] = array(
+			'color' => $this->squad_get_css_selector_string( 'radio_checkbox.label.radio_checked' ) . ', '
+				. $this->squad_get_css_selector_string( 'radio_checkbox.label.checkbox_checked' ),
+		);
 	}
 
 	/**

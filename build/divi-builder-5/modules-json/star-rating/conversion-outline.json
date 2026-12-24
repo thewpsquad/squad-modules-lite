@@ -39,6 +39,24 @@
     "title_inline_position": "content.innerContent.*.titlePosition",
     "title_stacked_position": "content.innerContent.*.titlePosition",
     "show_number": "content.innerContent.*.showNumber",
-    "stars_color": "content.innerContent.*.starsColor"
+    "stars_color": "content.innerContent.*.starsColor",
+    "text_element_tag": "content.innerContent.*.textElementTag",
+    "title_gap": "content.innerContent.*.titleGap",
+    "star_alignment": "content.innerContent.*.starAlignment",
+    "stars_size": "content.innerContent.*.starsSize",
+    "stars_gap": "content.innerContent.*.starsGap",
+    "stars_schema_markup": "content.innerContent.*.schemaMarkup",
+    "stars_schema_author": "content.innerContent.*.schemaAuthor",
+    "stars_schema_product_name": "content.innerContent.*.schemaProductName",
+    "stars_schema_num_of_rating": "content.innerContent.*.schemaNumOfRating"
+  },
+  "deprecatedMap": [
+    "stars_display_type"
+  ],
+  "valueExpansionFunctionMap": {
+    "rating_upto_5": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::star_rating_upto_5",
+    "rating_upto_10": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::star_rating_upto_10",
+    "title_inline_position": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::star_rating_title_inline_position",
+    "title_stacked_position": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::star_rating_title_stacked_position"
   }
 }

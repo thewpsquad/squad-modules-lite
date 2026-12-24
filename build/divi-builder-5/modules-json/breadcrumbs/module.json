@@ -17,10 +17,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +31,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +72,7 @@
               "label": "Home Text",
               "description": "The default Home text in the Breadcrumbs.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -87,6 +92,7 @@
               "label": "Before Text",
               "description": "Text to display before breadcrumbs.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -127,10 +133,28 @@
               "label": "Separator Icon",
               "description": "Choose an icon to separate breadcrumb items.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
               "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/icon-picker"
+              }
+            },
+            "beforeIcon": {
+              "groupSlug": "contentSeparator",
+              "attrName": "separator.innerContent",
+              "subName": "beforeIcon",
+              "label": "Before Icon",
+              "description": "Icon to display before breadcrumbs.",
+              "features": {
+                "preset": "content",
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
               "component": {
                 "type": "field",
                 "name": "divi/icon-picker"
@@ -167,6 +191,9 @@
               "label": "Link Color",
               "description": "Here you can define a custom color for the links in the breadcrumbs.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -183,6 +210,9 @@
               "label": "Separator Color",
               "description": "Here you can define a custom color for the separator in the breadcrumbs.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -199,6 +229,9 @@
               "label": "Current Page Color",
               "description": "Here you can define a custom color for the current text in the breadcrumbs.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

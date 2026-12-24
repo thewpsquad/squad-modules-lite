@@ -23,10 +23,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +37,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +73,7 @@
               "label": "Share Source",
               "description": "Share the current page or a custom URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -97,6 +102,7 @@
               "label": "Custom URL",
               "description": "The URL to share. Falls back to the current page when empty.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -115,6 +121,7 @@
               "label": "Custom Title",
               "description": "Title/text passed to networks that support it.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -133,6 +140,7 @@
               "label": "Custom Description",
               "description": "Description passed to networks that support it.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -151,6 +159,7 @@
               "label": "Show Header",
               "description": "Show a title/subtitle above the buttons.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -169,6 +178,7 @@
               "label": "Header Title",
               "description": "The header title text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -187,6 +197,7 @@
               "label": "Header Subtitle",
               "description": "The header subtitle text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -205,6 +216,7 @@
               "label": "Button Style",
               "description": "Show icon only, or icon plus label.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -233,6 +245,7 @@
               "label": "Open in Popup",
               "description": "Open the share dialog in a centered popup window.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -251,6 +264,11 @@
               "label": "Orientation",
               "description": "Lay buttons out horizontally or vertically.",
               "features": {
+                "preset": [
+                  "html",
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -279,6 +297,10 @@
               "label": "Columns",
               "description": "Number of columns when buttons wrap.",
               "features": {
+                "preset": [
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -304,6 +326,9 @@
               "label": "Gap Between Buttons",
               "description": "Spacing between buttons (e.g. 10px).",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -322,6 +347,10 @@
               "label": "Button Shape",
               "description": "Corner style of each button.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -353,6 +382,10 @@
               "label": "Hover Effect",
               "description": "Animation on hover.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -387,6 +420,9 @@
               "label": "Icon Size",
               "description": "Size of the network icon.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -416,6 +452,9 @@
               "label": "Icon Color",
               "description": "Color of the icon/label.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -434,6 +473,9 @@
               "label": "Button Background",
               "description": "Override the per-network brand background.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -452,6 +494,9 @@
               "label": "Button Padding",
               "description": "Inner padding of each button.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

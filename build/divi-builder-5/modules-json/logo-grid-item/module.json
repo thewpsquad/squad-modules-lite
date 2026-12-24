@@ -50,6 +50,7 @@
               "label": "Logo Image",
               "description": "Upload or select the logo image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -68,6 +69,7 @@
               "label": "Image Alt Text",
               "description": "Alternative text for the logo image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -86,6 +88,7 @@
               "label": "Logo Link URL",
               "description": "URL to navigate to when clicked. Leave empty for no link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -104,6 +107,7 @@
               "label": "Link Target",
               "description": "Open link in same or new tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

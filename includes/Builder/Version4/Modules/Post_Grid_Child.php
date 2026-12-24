@@ -1192,6 +1192,7 @@ class Post_Grid_Child extends Child_Module {
 		// background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'element_wrapper_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .post-elements",
@@ -1210,6 +1211,7 @@ class Post_Grid_Child extends Child_Module {
 		);
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'element_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .post-elements .et_pb_with_background",

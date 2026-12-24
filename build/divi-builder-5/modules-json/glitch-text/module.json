@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Glitch Text",
               "description": "The text will appear in with your glitch text.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -87,6 +93,7 @@
               "label": "Glitch Text Tag",
               "description": "Choose a tag to display with your glitch text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -136,6 +143,7 @@
               "label": "Glitch Effect",
               "description": "Choose a effect to display with your glitch text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -173,6 +181,7 @@
               "label": "Primary Color",
               "description": "Here you can define a custom color for your glitch text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -191,6 +200,7 @@
               "label": "Secondary Color",
               "description": "Here you can define a custom color for your glitch text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

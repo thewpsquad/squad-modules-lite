@@ -38,6 +38,26 @@
     "glitch_text_tag": "content.innerContent.*.glitchTag",
     "glitch_text_effect": "content.innerContent.*.glitchEffect",
     "glitch_color_primary_one": "content.innerContent.*.primaryColor",
-    "glitch_color_secondary_one": "content.innerContent.*.secondaryColor"
+    "glitch_color_secondary_one": "content.innerContent.*.secondaryColor",
+    "glitch_color_primary_two": "content.innerContent.*.primaryColor",
+    "glitch_color_secondary_two": "content.innerContent.*.secondaryColor",
+    "glitch_color_primary_three": "content.innerContent.*.primaryColor",
+    "glitch_color_secondary_three": "content.innerContent.*.secondaryColor",
+    "glitch_color_primary_four": "content.innerContent.*.primaryColor",
+    "glitch_color_secondary_four": "content.innerContent.*.secondaryColor",
+    "glitch_color_primary_five": "content.innerContent.*.primaryColor",
+    "glitch_color_secondary_five": "content.innerContent.*.secondaryColor"
+  },
+  "valueExpansionFunctionMap": {
+    "glitch_color_primary_one": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_secondary_one": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_primary_two": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_secondary_two": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_primary_three": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_secondary_three": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_primary_four": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_secondary_four": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_primary_five": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color",
+    "glitch_color_secondary_five": "DiviSquad\\Builder\\Version5\\Conversion\\Value_Expansion::glitch_text_color"
   }
 }

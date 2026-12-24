@@ -611,6 +611,7 @@ class Post_Reading_Time extends Module {
 		// Wrapper background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'time_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .time-text-wrapper .time-text-container",
@@ -624,6 +625,33 @@ class Post_Reading_Time extends Module {
 					'use_time_background_color_gradient' => 'time_background_use_color_gradient',
 					'time_background'                    => 'time_background_color',
 				),
+			)
+		);
+
+		/*
+		 * Alignment and the gap between the text pieces are declared as fields and drawn by
+		 * `stylesheets-builder.ts`, so they respond while editing — but nothing generated
+		 * the matching frontend CSS, and the published page ignored both. The Divi 5 module
+		 * reads the same two values, so generating them here keeps the builders in step.
+		 */
+		$this->generate_styles(
+			array(
+				'base_attr_name' => 'time_horizontal_alignment',
+				'selector'       => "$this->main_css_element div .time-text-wrapper .time-text-container",
+				'css_property'   => 'text-align',
+				'render_slug'    => $this->slug,
+				'type'           => 'align',
+			)
+		);
+		$this->generate_styles(
+			array(
+				'base_attr_name' => 'time_text_gap',
+				// Every text piece but the last, so the gap sits between them rather than
+				// trailing after the line.
+				'selector'       => "$this->main_css_element div .time-text-wrapper .time-text-container .time-text-item:not(:last-child)",
+				'css_property'   => 'margin-right',
+				'render_slug'    => $this->slug,
+				'type'           => 'range',
 			)
 		);
 

@@ -100,6 +100,7 @@ class Register_Form extends Module {
 		$args['elements']->script_data( array( 'attrName' => 'module' ) );
 	}
 
+
 	/**
 	 * Add module styles.
 	 *
@@ -129,6 +130,18 @@ class Register_Form extends Module {
 							),
 						)
 					),
+
+					/*
+					 * Every other design group this module declares.
+					 *
+					 * Only `module` was emitted before, so the panel, title, label, input and
+					 * submit button had a full set of design fields that produced no CSS at
+					 * all. The list is read from the registered block rather than repeated
+					 * here: the groups are already declared in `module.json` with the selector
+					 * each one targets, and a second list beside that one only has to be
+					 * forgotten once for a field to stop working silently.
+					 */
+					...static::squad_get_group_styles( $elements ),
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],

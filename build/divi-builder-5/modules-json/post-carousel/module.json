@@ -23,10 +23,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +37,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +73,7 @@
               "label": "Display By",
               "description": "Choose which posts to display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -98,8 +103,9 @@
               "attrName": "query.innerContent",
               "subName": "listPostIncludeCategories",
               "label": "Categories",
-              "description": "Comma-separated category IDs to include.",
+              "description": "Choose the categories to include. \"All Categories\" applies no filter; \"Current Category\" follows the page being viewed.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -108,7 +114,10 @@
               "priority": 20,
               "component": {
                 "type": "field",
-                "name": "divi/text"
+                "name": "divi/squad-select-terms-category",
+                "props": {
+                  "defaultValue": "all"
+                }
               }
             },
             "listPostIncludeTags": {
@@ -116,8 +125,9 @@
               "attrName": "query.innerContent",
               "subName": "listPostIncludeTags",
               "label": "Tags",
-              "description": "Comma-separated tag IDs to include.",
+              "description": "Choose the tags to include.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -126,7 +136,7 @@
               "priority": 30,
               "component": {
                 "type": "field",
-                "name": "divi/text"
+                "name": "divi/squad-select-terms-post-tag"
               }
             },
             "listPostCount": {
@@ -136,6 +146,7 @@
               "label": "Post Count",
               "description": "Number of posts to show.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -161,6 +172,7 @@
               "label": "Order By",
               "description": "Order posts by.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -204,6 +216,7 @@
               "label": "Order",
               "description": "Ascending or descending.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -232,6 +245,7 @@
               "label": "Offset",
               "description": "Number of posts to skip.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -257,6 +271,7 @@
               "label": "Ignore Sticky Posts",
               "description": "Exclude sticky posts from the top.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -275,6 +290,7 @@
               "label": "Exclude Post IDs",
               "description": "Comma-separated post IDs to exclude from the results.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -293,6 +309,7 @@
               "label": "Posts For Current Page",
               "description": "Inherit the current page query (related posts on singles, author/term/search/date archives). Overrides Display By.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -304,6 +321,43 @@
                 "name": "divi/toggle"
               }
             },
+            "postTextOrientation": {
+              "groupSlug": "designSlideItem",
+              "attrName": "query.innerContent",
+              "subName": "postTextOrientation",
+              "label": "Text Orientation",
+              "description": "How the text inside each slide is aligned.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 400,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "left": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "right": {
+                      "label": "Right"
+                    },
+                    "justify": {
+                      "label": "Justified"
+                    }
+                  }
+                }
+              }
+            },
             "carouselSlidesDesktop": {
               "groupSlug": "contentCarousel",
               "attrName": "query.innerContent",
@@ -311,6 +365,7 @@
               "label": "Slides (Desktop)",
               "description": "Number of slides shown on desktop.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -336,6 +391,7 @@
               "label": "Slides (Tablet)",
               "description": "Number of slides shown on tablet.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -361,6 +417,7 @@
               "label": "Slides (Phone)",
               "description": "Number of slides shown on phone.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -386,6 +443,7 @@
               "label": "Slide Gap",
               "description": "Space between slides (px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -411,6 +469,7 @@
               "label": "Transition Speed",
               "description": "Slide transition duration (ms).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -436,6 +495,7 @@
               "label": "Effect",
               "description": "Transition effect between slides.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -467,6 +527,7 @@
               "label": "Centered Slides",
               "description": "Center the active slide.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -485,6 +546,7 @@
               "label": "Show Arrows",
               "description": "Show previous/next navigation arrows.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -503,6 +565,7 @@
               "label": "Show Dots",
               "description": "Show clickable pagination dots.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -521,6 +584,7 @@
               "label": "Loop",
               "description": "Continuously loop the slides.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -539,6 +603,7 @@
               "label": "Autoplay",
               "description": "Automatically advance slides.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -557,6 +622,7 @@
               "label": "Autoplay Delay",
               "description": "Delay between auto transitions (ms).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -582,6 +648,7 @@
               "label": "Pause On Hover",
               "description": "Pause autoplay while hovering the carousel.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -591,6 +658,48 @@
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
+              }
+            }
+          }
+        }
+      }
+    },
+    "postElements": {
+      "type": "object",
+      "selector": "{{selector}} .swiper-slide .post-elements",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPostElements",
+              "attrName": "postElements.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "postElement": {
+      "type": "object",
+      "selector": "{{selector}} .swiper-slide .squad-post-element",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPostElement",
+              "attrName": "postElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
               }
             }
           }
@@ -719,7 +828,7 @@
     },
     "dots": {
       "type": "object",
-      "selector": "{{selector}} .swiper-pagination-bullet",
+      "selector": "body {{selector}}.disq_post_carousel.disq_post_carousel .swiper .swiper-pagination-bullet",
       "settings": {
         "decoration": {
           "background": {
@@ -799,6 +908,28 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Slide Item"
+          }
+        }
+      },
+      "designPostElements": {
+        "panel": "design",
+        "priority": 55,
+        "groupName": "designPostElements",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Element Wrapper"
+          }
+        }
+      },
+      "designPostElement": {
+        "panel": "design",
+        "priority": 56,
+        "groupName": "designPostElement",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Element"
           }
         }
       },

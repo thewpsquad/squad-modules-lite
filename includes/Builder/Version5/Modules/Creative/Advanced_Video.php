@@ -212,11 +212,11 @@ class Advanced_Video extends Module {
 				array(
 					'source'          => (string) ( $inner['source'] ?? 'youtube' ),
 					'video_url'       => (string) ( $inner['videoUrl'] ?? '' ),
-					'video_file'      => (string) ( $inner['videoFile'] ?? '' ),
+					'video_file'      => self::resolve_upload_url( $inner['videoFile'] ?? '' ),
 					'display'         => (string) ( $inner['display'] ?? 'inline' ),
 					'aspect_ratio'    => (string) ( $inner['aspectRatio'] ?? '16-9' ),
 					'use_poster'      => (string) ( $inner['usePoster'] ?? 'on' ),
-					'poster_image'    => (string) ( $inner['posterImage'] ?? '' ),
+					'poster_image'    => self::resolve_upload_url( $inner['posterImage'] ?? '' ),
 					'poster_alt'      => (string) ( $inner['posterAlt'] ?? '' ),
 					'play_icon'       => (string) ( $inner['playIcon'] ?? 'circle' ),
 					'autoplay'        => (string) ( $inner['autoplay'] ?? 'off' ),

@@ -23,16 +23,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Columns",
               "description": "Number of cards per row.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -108,6 +114,7 @@
               "label": "Column Gap",
               "description": "Horizontal gap between cards (e.g. 30px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -126,6 +133,7 @@
               "label": "Row Gap",
               "description": "Vertical gap between rows (e.g. 30px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

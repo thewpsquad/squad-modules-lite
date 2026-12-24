@@ -312,8 +312,20 @@ class Upgrades {
 		// Get all versions that need to be upgraded to.
 		$versions_to_apply = array_keys( $this->upgrade_procedures );
 
-		// Sort them by version number.
-		usort( $versions_to_apply, 'version_compare' );
+		/*
+		 * Sort them by version number.
+		 *
+		 * Wrapped rather than passed as `'version_compare'`, whose third `$operator` parameter is
+		 * optional but part of its signature — so the string form does not satisfy
+		 * `callable(string, string): int`. It works, because `usort()` calls it with two
+		 * arguments, but nothing in the types says the third is safe to omit.
+		 */
+		usort(
+			$versions_to_apply,
+			static function ( string $left, string $right ): int {
+				return version_compare( $left, $right );
+			}
+		);
 
 		// Track success.
 		$success = true;

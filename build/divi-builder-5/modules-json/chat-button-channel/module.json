@@ -52,6 +52,7 @@
               "label": "Channel Type",
               "description": "Which messaging channel this row links to.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -92,6 +93,7 @@
               "label": "Identifier",
               "description": "Phone number, username, email, or URL for this channel.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -110,6 +112,7 @@
               "label": "Prefilled Message",
               "description": "Optional message pre-filled in the chat (WhatsApp / Email only).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -128,6 +131,7 @@
               "label": "Label",
               "description": "Text shown next to the channel icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -146,6 +150,9 @@
               "label": "Channel Color",
               "description": "Accent color for this channel row.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

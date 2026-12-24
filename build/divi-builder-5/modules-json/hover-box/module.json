@@ -17,10 +17,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +31,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +67,7 @@
               "label": "Image",
               "description": "Upload the hover box background image. Leave empty to show background color.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -82,6 +87,7 @@
               "label": "Image Alt Text",
               "description": "Alt text for the image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -101,6 +107,7 @@
               "label": "Image Hover Effect",
               "description": "CSS-only effect applied to the image on hover.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -141,6 +148,7 @@
               "label": "Persistent Title",
               "description": "Always-visible text over the image. Empty to hide.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -160,6 +168,7 @@
               "label": "Show Icon",
               "description": "Show an icon in the overlay.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -188,6 +197,7 @@
               "label": "Choose an Icon",
               "description": "Pick the overlay icon.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -204,6 +214,7 @@
               "label": "Overlay Title",
               "description": "Title shown in the overlay.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -223,6 +234,7 @@
               "label": "Overlay Text",
               "description": "Body text in the overlay. Allows safe inline HTML.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -242,6 +254,7 @@
               "label": "Button Text",
               "description": "Label for the overlay button. Empty to hide.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -261,6 +274,7 @@
               "label": "Button URL",
               "description": "Destination URL. Empty for a non-link button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -280,6 +294,7 @@
               "label": "Open in New Tab",
               "description": "Open the button link in a new tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -308,6 +323,7 @@
               "label": "Content Animation",
               "description": "How the overlay content enters on hover.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -348,6 +364,7 @@
               "label": "Content Vertical Alignment",
               "description": "Vertical position of overlay content.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -411,6 +428,9 @@
               "label": "Box Height",
               "description": "Height of the hover box.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -439,6 +459,9 @@
               "label": "Overlay Background",
               "description": "Background color of the hover overlay.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -455,6 +478,9 @@
               "label": "Overlay Opacity",
               "description": "Opacity of the overlay at hover state (0–100).",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -478,6 +504,9 @@
               "label": "Icon Color",
               "description": "Color of the overlay icon.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -494,6 +523,9 @@
               "label": "Icon Size",
               "description": "Size of the overlay icon.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -521,6 +553,10 @@
               "label": "Content Alignment",
               "description": "Horizontal alignment of overlay content.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

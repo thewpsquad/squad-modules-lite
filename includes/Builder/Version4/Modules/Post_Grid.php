@@ -26,6 +26,7 @@ use DiviSquad\Utils\LRCart;
 use ET_Builder_Module_Helper_MultiViewOptions;
 use Exception;
 use Throwable;
+use DiviSquad\Builder\Shared\Modules\Dynamic_Content\Post_Term_Filter;
 use WP_Post;
 use WP_Query;
 use WP_Term;
@@ -1889,17 +1890,12 @@ class Post_Grid extends Module {
 	 * @return array<string, mixed> Updated query arguments.
 	 */
 	protected static function squad_add_custom_display_args( array $query_args, array $attrs ): array {
-		$display_by = isset( $attrs['list_post_display_by'] ) ? sanitize_key( $attrs['list_post_display_by'] ) : 'recent';
-		$categories = $attrs['list_post_include_categories'] ?? '';
-		$tags       = $attrs['list_post_include_tags'] ?? '';
-
-		if ( 'category' === $display_by && '' !== $categories ) {
-			$query_args['cat'] = $categories;
-		} elseif ( 'tag' === $display_by && '' !== $tags ) {
-			$query_args['tag__in'] = $tags;
-		}
-
-		return $query_args;
+		return Post_Term_Filter::apply(
+			$query_args,
+			isset( $attrs['list_post_display_by'] ) ? sanitize_key( $attrs['list_post_display_by'] ) : 'recent',
+			(string) ( $attrs['list_post_include_categories'] ?? '' ),
+			(string) ( $attrs['list_post_include_tags'] ?? '' )
+		);
 	}
 
 	/**
@@ -3345,6 +3341,7 @@ class Post_Grid extends Module {
 		// background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'post_wrapper_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element .squad-post-container .post",
@@ -3363,6 +3360,7 @@ class Post_Grid extends Module {
 		);
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'element_wrapper_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element .squad-post-container .post .post-elements",
@@ -3381,6 +3379,7 @@ class Post_Grid extends Module {
 		);
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'element_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element .squad-post-container .post .squad-post-element",
@@ -3495,6 +3494,7 @@ class Post_Grid extends Module {
 			// button background with default, responsive, hover.
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => 'load_more_button_background',
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .squad-load-more-button-wrapper .squad-load-more-button",
@@ -3751,6 +3751,7 @@ class Post_Grid extends Module {
 			// background with default, responsive, hover.
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => 'pagination_wrapper_background',
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .squad-pagination",
@@ -3769,6 +3770,7 @@ class Post_Grid extends Module {
 			);
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => 'pagination_background',
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .squad-pagination .pagination-numbers .page-numbers, $this->main_css_element div .squad-pagination .pagination-entries",
@@ -3787,6 +3789,7 @@ class Post_Grid extends Module {
 			);
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => 'active_pagination_background',
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .squad-pagination .pagination-numbers .page-numbers.current",

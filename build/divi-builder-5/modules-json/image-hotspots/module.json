@@ -23,10 +23,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +38,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +74,7 @@
               "label": "Image",
               "description": "The base image that hotspot pins are placed on.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -87,6 +93,7 @@
               "label": "Image Alt Text",
               "description": "Alternative text for the base image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -105,6 +112,7 @@
               "label": "Trigger",
               "description": "How tooltips are revealed.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -133,6 +141,9 @@
               "label": "Pin Color",
               "description": "Color of the hotspot pin markers.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

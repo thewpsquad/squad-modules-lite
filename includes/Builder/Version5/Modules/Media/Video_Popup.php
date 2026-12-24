@@ -180,6 +180,168 @@ class Video_Popup extends Module {
 											},
 										),
 									),
+									// ── Play icon and its box ──────────────────────────────
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .video-popup .video-popup-icon svg",
+											'attr'                => $attrs['popup']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value        = (array) ( $params['attrValue'] ?? array() );
+												$declarations = '';
+
+												// The icon is an inline SVG, so its colour is a fill.
+												$color = self::sanitize_css_background( (string) ( $value['iconColor'] ?? '' ) );
+												if ( '' !== $color ) {
+													$declarations .= 'fill: ' . $color . ';';
+												}
+
+												$size = self::sanitize_css_length( (string) ( $value['iconSize'] ?? '' ) );
+												if ( '' !== $size ) {
+													$declarations .= 'width: ' . $size . ';';
+												}
+
+												$opacity = (string) ( $value['iconOpacity'] ?? '' );
+												if ( is_numeric( $opacity ) ) {
+													$declarations .= 'opacity: ' . (float) $opacity . ';';
+												}
+
+												return $declarations;
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .video-popup .video-popup-icon",
+											'attr'                => $attrs['popup']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value        = (array) ( $params['attrValue'] ?? array() );
+												$declarations = '';
+
+												$background = self::sanitize_css_background( (string) ( $value['iconBg'] ?? '' ) );
+												if ( '' !== $background ) {
+													$declarations .= 'background-color: ' . $background . ';';
+												}
+
+												$width = self::sanitize_css_length( (string) ( $value['iconWidth'] ?? '' ) );
+												if ( '' !== $width ) {
+													$declarations .= 'width: ' . $width . ';';
+												}
+
+												$height = self::sanitize_css_length( (string) ( $value['iconHeight'] ?? '' ) );
+												if ( '' !== $height ) {
+													$declarations .= 'height: ' . $height . ';';
+												}
+
+												$radius = self::sanitize_css_length( (string) ( $value['iconRadius'] ?? '' ) );
+												if ( '' !== $radius ) {
+													$declarations .= 'border-radius: ' . $radius . ';';
+												}
+
+												return $declarations;
+											},
+										),
+									),
+									// ── Box behind the trigger text ────────────────────────
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .video-popup .video-popup-text",
+											'attr'                => $attrs['popup']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = (array) ( $params['attrValue'] ?? array() );
+
+												// The box is opt-in; the classic builder only draws it
+												// when the switch is on, so an unset box stays bare text.
+												if ( 'on' !== (string) ( $value['useTextBox'] ?? 'off' ) ) {
+													return '';
+												}
+
+												$declarations = '';
+
+												$width = self::sanitize_css_length( (string) ( $value['textBoxWidth'] ?? '' ) );
+												if ( '' !== $width ) {
+													$declarations .= 'width: ' . $width . ';';
+												}
+
+												$height = self::sanitize_css_length( (string) ( $value['textBoxHeight'] ?? '' ) );
+												if ( '' !== $height ) {
+													$declarations .= 'height: ' . $height . ';';
+												}
+
+												$background = self::sanitize_css_background( (string) ( $value['textBoxBg'] ?? '' ) );
+												if ( '' !== $background ) {
+													$declarations .= 'background-color: ' . $background . ';';
+												}
+
+												$radius = self::sanitize_css_length( (string) ( $value['textBoxRadius'] ?? '' ) );
+												if ( '' !== $radius ) {
+													$declarations .= 'border-radius: ' . $radius . ';';
+												}
+
+												return $declarations;
+											},
+										),
+									),
+									// ── Overlay image ──────────────────────────────────────
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .video-popup-figure",
+											'attr'                => $attrs['popup']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value  = (array) ( $params['attrValue'] ?? array() );
+												$height = self::sanitize_css_length( (string) ( $value['imgHeight'] ?? '' ) );
+
+												return '' !== $height ? 'height: ' . $height . ';' : '';
+											},
+										),
+									),
+
+									/*
+									 * The opened video is appended to the document body, not inside
+									 * this module, so these two selectors reach outside the order
+									 * class — scoped by the same order number the trigger writes
+									 * into its modal id, which is what keeps one module's popup
+									 * colours off another's.
+									 */
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => sprintf(
+												'.squad-vp-modal-open.squad-vp-video-popup-%s .mfp-bg',
+												(string) ( $args['orderIndex'] ?? 0 )
+											),
+											'attr'                => $attrs['popup']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value      = (array) ( $params['attrValue'] ?? array() );
+												$background = self::sanitize_css_background( (string) ( $value['popupBg'] ?? '' ) );
+
+												// Magnific Popup sets both inline, so the override has to
+												// outrank it rather than merely follow it.
+												return '' !== $background
+													? 'opacity: 1 !important;background: ' . $background . ' !important;'
+													: '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => sprintf(
+												'.squad-vp-modal-open.squad-vp-video-popup-%s .mfp-iframe-holder .mfp-close',
+												(string) ( $args['orderIndex'] ?? 0 )
+											),
+											'attr'                => $attrs['popup']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = (array) ( $params['attrValue'] ?? array() );
+												$color = self::sanitize_css_background( (string) ( $value['closeIconColor'] ?? '' ) );
+
+												return '' !== $color ? 'color: ' . $color . ' !important;' : '';
+											},
+										),
+									),
 								),
 							),
 						)
@@ -259,8 +421,11 @@ class Video_Popup extends Module {
 
 			// An icon-only trigger has no visible text, so give the anchor an
 			// accessible name (parity with the Divi 4 module).
-			$trigger_label = trim( (string) ( $inner['text'] ?? '' ) );
-			$aria_label    = 'icon' === ( $inner['triggerElement'] ?? 'icon' )
+			$trigger_label = trim( (string) ( $inner['triggerAriaLabel'] ?? '' ) );
+			if ( '' === $trigger_label ) {
+				$trigger_label = trim( (string) ( $inner['text'] ?? '' ) );
+			}
+			$aria_label = 'icon' === ( $inner['triggerElement'] ?? 'icon' )
 				? sprintf( ' aria-label="%s"', esc_attr( '' !== $trigger_label ? $trigger_label : esc_html__( 'Play video', 'squad-modules-for-divi' ) ) )
 				: '';
 

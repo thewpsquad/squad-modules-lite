@@ -696,6 +696,7 @@ class Video_Popup extends Module {
 		if ( 'on' === $this->prop( 'use_overlay', 'off' ) ) {
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => 'image_overlay_background',
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .video-popup-figure:before",

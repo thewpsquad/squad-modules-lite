@@ -79,6 +79,44 @@ class Extensions implements Hookable {
 	public const EXTENSION_VERSION_KEY   = 'extension_version';
 
 	/**
+	 * Map of retired extension names to their current names.
+	 *
+	 * Enabled/disabled state is stored against the registry `name`, so renaming
+	 * an entry orphans whatever the user had chosen for it. Every rename must be
+	 * recorded here or the extension stops matching the registry on upgrade and
+	 * silently reverts to its default state.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @var array<string, string>
+	 */
+	public const LEGACY_EXTENSION_NAMES = array(
+		'Divi_Layout_Shortcode' => 'Library_Shortcode',
+	);
+
+	/**
+	 * Memory key recording which split-out entries have been backfilled.
+	 *
+	 * @since 5.0.0
+	 */
+	public const SPLIT_BACKFILL_KEY = 'split_extensions_backfilled';
+
+	/**
+	 * Entries carved out of an existing extension, keyed by their parent.
+	 *
+	 * A child listed here inherits the parent's stored state exactly once, so
+	 * sites already running the parent do not lose the behaviour when the child
+	 * starts gating it. See {@see self::backfill_split_extensions()}.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @var array<string, array<string>>
+	 */
+	public const SPLIT_EXTENSIONS = array(
+		'Login_Experience' => array( 'Forgot_Password', 'Reset_Password' ),
+	);
+
+	/**
 	 * Initialize the extensions manager
 	 */
 	public function __construct() {
@@ -190,6 +228,9 @@ class Extensions implements Hookable {
 			// Retrieve stored inactive extensions.
 			$this->inactive_extensions = (array) $this->memory->get( 'inactive_extensions', array() );
 
+			// Translate names retired by an earlier release before anything reads them.
+			$this->migrate_legacy_extension_names();
+
 			// Seed defaults only on first run. Keying on a one-time flag (not an empty
 			// list) means a user who disables every extension keeps that choice instead
 			// of having it silently reverted to all-defaults on the next request.
@@ -198,6 +239,9 @@ class Extensions implements Hookable {
 				$this->memory->set( 'active_extensions', $this->active_extensions );
 				$this->memory->set( 'active_extensions_initialized', true );
 			}
+
+			// Adopt entries that were split out of an already-active extension.
+			$this->backfill_split_extensions();
 
 			/**
 			 * Filter active extensions after loading
@@ -220,6 +264,149 @@ class Extensions implements Hookable {
 		} catch ( Throwable $e ) {
 			divi_squad()->log_error( $e, 'Failed to load extension data' );
 		}
+	}
+
+	/**
+	 * Rewrite retired extension names in the stored state
+	 *
+	 * A site upgrading from a release that used an older registry name still
+	 * holds that name in memory. Left alone, the renamed entry matches nothing
+	 * in the registry, so an extension the user enabled quietly stops loading
+	 * (and one they disabled comes back). Rewriting on read keeps their choice
+	 * intact. Idempotent — memory is only written when a legacy name is present.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return void
+	 */
+	private function migrate_legacy_extension_names(): void {
+		/**
+		 * Filter the map of retired extension names to their current names.
+		 *
+		 * @since 5.0.0
+		 *
+		 * @param array<string, string> $legacy_names Old name => new name.
+		 * @param self                  $extensions   Current extensions manager instance.
+		 */
+		$legacy_names = (array) apply_filters( 'divi_squad_legacy_extension_names', self::LEGACY_EXTENSION_NAMES, $this );
+
+		if ( 0 === count( $legacy_names ) ) {
+			return;
+		}
+
+		$active   = $this->rename_extension_names( $this->active_extensions, $legacy_names );
+		$inactive = $this->rename_extension_names( $this->inactive_extensions, $legacy_names );
+
+		if ( $active === $this->active_extensions && $inactive === $this->inactive_extensions ) {
+			return;
+		}
+
+		$this->active_extensions   = $active;
+		$this->inactive_extensions = $inactive;
+
+		$this->memory->set( self::ACTIVE_EXTENSIONS_KEY, $this->active_extensions );
+		$this->memory->set( self::INACTIVE_EXTENSIONS_KEY, $this->inactive_extensions );
+
+		/**
+		 * Fires after retired extension names are rewritten in memory.
+		 *
+		 * @since 5.0.0
+		 *
+		 * @param array<string> $active_extensions   Migrated active extension names.
+		 * @param array<string> $inactive_extensions Migrated inactive extension names.
+		 * @param self          $extensions          Extensions manager instance.
+		 */
+		do_action( 'divi_squad_legacy_extension_names_migrated', $this->active_extensions, $this->inactive_extensions, $this );
+	}
+
+	/**
+	 * Activate entries that were carved out of an already-active extension
+	 *
+	 * When behaviour that used to be part of one extension gains its own
+	 * registry entry, sites already running the parent would lose that
+	 * behaviour the moment the new entry starts gating it — the new name is in
+	 * nobody's active list, because it did not exist when they last saved. This
+	 * adopts the parent's state once, so the split is invisible to them, and
+	 * records a flag so a later deliberate opt-out is never undone.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return void
+	 */
+	private function backfill_split_extensions(): void {
+		/**
+		 * Filter the map of parent extension => entries split out of it.
+		 *
+		 * @since 5.0.0
+		 *
+		 * @param array<string, array<string>> $splits     Parent name => child names.
+		 * @param self                         $extensions Current extensions manager instance.
+		 */
+		$splits = (array) apply_filters( 'divi_squad_split_extensions', self::SPLIT_EXTENSIONS, $this );
+
+		$done    = (array) $this->memory->get( self::SPLIT_BACKFILL_KEY, array() );
+		$changed = false;
+
+		foreach ( $splits as $parent => $children ) {
+			foreach ( (array) $children as $child ) {
+				if ( in_array( $child, $done, true ) ) {
+					continue;
+				}
+
+				$done[] = $child;
+				$changed = true;
+
+				// Only inherit when the parent is actually on, and never
+				// override a choice the user has already recorded.
+				if ( ! in_array( $parent, $this->active_extensions, true ) ) {
+					continue;
+				}
+				if ( in_array( $child, $this->active_extensions, true ) ) {
+					continue;
+				}
+
+				$this->active_extensions[]  = $child;
+				$this->inactive_extensions = array_values(
+					array_diff( $this->inactive_extensions, array( $child ) )
+				);
+			}
+		}
+
+		if ( ! $changed ) {
+			return;
+		}
+
+		$this->memory->set( self::ACTIVE_EXTENSIONS_KEY, $this->active_extensions );
+		$this->memory->set( self::INACTIVE_EXTENSIONS_KEY, $this->inactive_extensions );
+		$this->memory->set( self::SPLIT_BACKFILL_KEY, $done );
+	}
+
+	/**
+	 * Replace retired names in a stored extension name list
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string>         $names        Stored extension names.
+	 * @param array<string, string> $legacy_names Old name => new name.
+	 *
+	 * @return array<string> Names with retired entries rewritten, duplicates dropped.
+	 */
+	private function rename_extension_names( array $names, array $legacy_names ): array {
+		$renamed = array();
+
+		foreach ( $names as $name ) {
+			if ( ! is_string( $name ) ) {
+				continue;
+			}
+
+			$name = $legacy_names[ $name ] ?? $name;
+
+			if ( ! in_array( $name, $renamed, true ) ) {
+				$renamed[] = $name;
+			}
+		}
+
+		return $renamed;
 	}
 
 	/**

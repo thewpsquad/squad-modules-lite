@@ -32,8 +32,29 @@
     "day_row": "css.*.dayRow"
   },
   "module": {
+    "show_divider": "bhLayout.innerContent.*.showDivider",
+    "divider_color": "bhLayout.innerContent.*.dividerColor",
+    "divider_style": "bhLayout.innerContent.*.dividerStyle",
+    "divider_weight": "bhLayout.innerContent.*.dividerWeight",
+    "divider_max_width": "bhLayout.innerContent.*.dividerMaxWidth",
+    "divider_border_radius": "bhLayout.innerContent.*.dividerBorderRadius",
     "title__enable": "bhTitle.innerContent.*.titleEnable",
     "title": "bhTitle.innerContent.*.title",
-    "title_tag": "bhTitle.innerContent.*.titleTag"
+    "title_tag": "bhTitle.innerContent.*.titleTag",
+    "day_elements_gap": "bhLayout.innerContent.*.dayElementsGap",
+    "wrapper_gap": "bhLayout.innerContent.*.wrapperGap",
+    "day_text_width": "bhLayout.innerContent.*.dayTextWidth",
+    "time_text_width": "bhLayout.innerContent.*.timeTextWidth",
+    "day_wrapper_text_orientation": "bhLayout.innerContent.*.dayWrapperTextOrientation",
+    "day_wrapper_margin": "dayWrapper.decoration.spacing.*.margin",
+    "day_wrapper_padding": "dayWrapper.decoration.spacing.*.padding",
+    "title_margin": "bhTitleWrapper.decoration.spacing.*.margin",
+    "title_padding": "bhTitleWrapper.decoration.spacing.*.padding"
+  },
+  "valueExpansionFunctionMap": {
+    "day_wrapper_margin": "convertSpacing",
+    "day_wrapper_padding": "convertSpacing",
+    "title_margin": "convertSpacing",
+    "title_padding": "convertSpacing"
   }
 }

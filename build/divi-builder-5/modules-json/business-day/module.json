@@ -54,6 +54,7 @@
               "label": "Day",
               "description": "The day name shown in the day element.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -73,6 +74,7 @@
               "label": "Use Start & End Time",
               "description": "Show separate start and end times instead of a single time.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -91,6 +93,7 @@
               "label": "Time",
               "description": "The time text shown in the day element.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -110,6 +113,7 @@
               "label": "Start Time",
               "description": "Start time (when start & end time is enabled).",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -129,6 +133,7 @@
               "label": "End Time",
               "description": "End time (when start & end time is enabled).",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -141,6 +146,41 @@
                 "name": "divi/text"
               }
             },
+            "wrapperTextOrientation": {
+              "groupSlug": "designWrapper",
+              "attrName": "dayContent.innerContent",
+              "subName": "wrapperTextOrientation",
+              "label": "Text Alignment",
+              "description": "This controls how the day and its hours are aligned within the row.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "left": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "right": {
+                      "label": "Right"
+                    },
+                    "justify": {
+                      "label": "Justified"
+                    }
+                  }
+                }
+              }
+            },
             "timeSeparator": {
               "groupSlug": "contentDay",
               "attrName": "dayContent.innerContent",
@@ -148,6 +188,7 @@
               "label": "Time Separator",
               "description": "Separator between start and end time.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -167,6 +208,7 @@
               "label": "Mark as Off Day",
               "description": "Mark this day as closed/off.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -185,6 +227,7 @@
               "label": "Off Day Label",
               "description": "Text shown when the day is marked off.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -208,7 +251,29 @@
               "time": "9:00 AM - 5:00 PM",
               "dualTime": "off",
               "offDay": "off",
-              "timeSeparator": "-"
+              "timeSeparator": "-",
+              "wrapperTextOrientation": "left"
+            }
+          }
+        }
+      }
+    },
+    "dayWrapper": {
+      "type": "object",
+      "selector": "{{selector}} .day-elements",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designWrapperSpacing",
+              "attrName": "dayWrapper.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
             }
           }
         }
@@ -238,6 +303,29 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Day & Time"
+          }
+        }
+      },
+      "designWrapper": {
+        "panel": "design",
+        "priority": 10,
+        "groupName": "dayContent",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Row"
+          }
+        }
+      },
+      "designWrapperSpacing": {
+        "panel": "design",
+        "priority": 15,
+        "groupName": "designWrapperSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Row Spacing"
           }
         }
       }

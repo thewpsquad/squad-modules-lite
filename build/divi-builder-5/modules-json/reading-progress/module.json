@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +68,7 @@
               "label": "Style",
               "description": "A full-width bar or a corner circular ring.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -91,6 +97,7 @@
               "label": "Position",
               "description": "Bars use top/bottom; circular rings use a corner.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -131,6 +138,7 @@
               "label": "Target Selector",
               "description": "Optional CSS selector for the content area to track. Empty tracks the whole page.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -149,6 +157,7 @@
               "label": "Hide On Complete",
               "description": "Fade the indicator out once reading reaches 100%.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -167,6 +176,7 @@
               "label": "Show Percent",
               "description": "Show the progress percentage (circular style only).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -185,6 +195,10 @@
               "label": "Bar Color",
               "description": "Fill color. Falls back to the theme accent when empty.",
               "features": {
+                "preset": [
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -203,6 +217,11 @@
               "label": "Use Gradient",
               "description": "Use a gradient fill (bar style only).",
               "features": {
+                "preset": [
+                  "html",
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -221,6 +240,10 @@
               "label": "Gradient End Color",
               "description": "End color of the gradient fill.",
               "features": {
+                "preset": [
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -239,6 +262,10 @@
               "label": "Bar Thickness",
               "description": "Bar thickness in pixels (bar style only).",
               "features": {
+                "preset": [
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

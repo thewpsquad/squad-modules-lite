@@ -46,10 +46,17 @@ class Fluent_Forms extends Collection {
 			return $forms;
 		}
 
-		// Get all Fluent Forms.
-		$result = $wpdb->get_results(
-			"SELECT id, title FROM {$wpdb->prefix}fluentform_forms"
-		);
+		/*
+		 * Fluent Forms keeps its forms in a table of its own rather than as posts, so there
+		 * is no WordPress API to ask here. Repeat reads are already prevented a layer up —
+		 * `Forms::get_forms_by()` holds the result per form type for the request — so this
+		 * is deliberately left uncached rather than gaining a cache of its own, which would
+		 * only add a second copy to keep in step. A longer-lived cache would be worse
+		 * still: Fluent Forms offers no hook to invalidate on, so a newly created form
+		 * would stay missing from the picker until the entry expired.
+		 */
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Fluent Forms exposes no API for this, the only interpolation is the site's own table prefix, and the caller caches the result for the request.
+		$result = $wpdb->get_results( "SELECT id, title FROM {$wpdb->prefix}fluentform_forms" );
 
 		if ( ! is_array( $result ) || 0 === count( $result ) ) {
 			return $forms;

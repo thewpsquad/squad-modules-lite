@@ -5,8 +5,9 @@ declare( strict_types=1 );
  * Abstract Form Styler Module (Divi 5 / Block API).
  *
  * Shared base for the native Divi 5 form-styler modules (Contact Form 7, WP Forms,
- * Gravity Forms, Ninja Forms, Fluent Forms, Forminator). Concrete modules only declare
- * their form type, plugin-active check, the embedded-form HTML, and their per-plugin CSS
+ * Gravity Forms, Ninja Forms, Fluent Forms, Forminator, Formidable, SureForms and Everest
+ * Forms). Concrete modules only declare their form type, plugin-active check, the
+ * embedded-form HTML, and their per-plugin CSS
  * selector map; this base provides the common render flow, form-id resolution, and the
  * style generation that drives full Divi 4 styling parity through Divi 5's style engine.
  *
@@ -33,6 +34,8 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 	return;
 }
 
+use DiviSquad\Core\Supports\Polyfills\Str;
+use ET\Builder\FrontEnd\BlockParser\BlockParserStore;
 use ET\Builder\FrontEnd\Module\Style;
 use ET\Builder\Packages\Module\Layout\Components\ModuleElements\ModuleElements;
 use ET\Builder\Packages\Module\Module as DiviModule;
@@ -40,6 +43,9 @@ use ET\Builder\Packages\Module\Options\Css\CssStyle;
 use ET\Builder\Packages\Module\Options\Element\ElementClassnames;
 use Throwable;
 use WP_Block;
+use WP_Block_Type_Registry;
+use function add_filter;
+use function do_action;
 use function esc_html__;
 use function et_core_is_fb_enabled;
 
@@ -86,25 +92,209 @@ abstract class Form_Styler extends Module {
 	/**
 	 * The style group attribute names (beyond `module`) this module emits.
 	 *
-	 * Each name corresponds to a `module.json` attribute whose `selector` targets the
-	 * embedded form's markup. Concrete modules may override to add/remove groups (e.g.
-	 * Gravity Forms adds `formTitle`/`formDescription`).
+	 * Read from the registered block rather than listed here. Each design group is already
+	 * declared in `module.json` with the selector it targets, and a list kept beside that
+	 * one only had to be forgotten once for a group to appear in the builder and do nothing
+	 * on the page. It was: this returned eight names while Gravity Forms declared thirty-one
+	 * groups, so twenty-two of them — section breaks, list fields, the required marker, the
+	 * page-step and progress-bar controls, every button but submit — emitted no CSS at all,
+	 * on every styler.
+	 *
+	 * Three attributes are not style groups: `module` renders separately with its own style
+	 * props, `forms` is the content group naming which form to embed, and `css` is handled
+	 * by `CssStyle::style()`.
 	 *
 	 * @since 3.4.0
 	 *
 	 * @return array<int, string>
 	 */
 	protected static function get_style_group_attr_names(): array {
-		return array(
-			'formWrapper',
-			'field',
-			'fieldLabel',
-			'fieldPlaceholder',
-			'checkboxRadio',
-			'submitButton',
-			'messageError',
-			'messageSuccess',
+		$block_name = static::get_block_name();
+		$block_type = '' !== $block_name ? WP_Block_Type_Registry::get_instance()->get_registered( $block_name ) : null;
+		$attributes = null !== $block_type ? (array) ( get_object_vars( $block_type )['attributes'] ?? array() ) : array();
+
+		$groups = array_values(
+			array_diff(
+				array_keys( $attributes ),
+				array(
+					// Rendered separately, with its own style props.
+					'module',
+					// Content, not a style group: which form to embed and what to show.
+					'forms',
+					// Handled by `CssStyle::style()`.
+					'css',
+				)
+			)
 		);
+
+		/**
+		 * Filter the style groups a form styler emits CSS for.
+		 *
+		 * @since 5.0.0
+		 *
+		 * @param array<int, string> $groups     Attribute names.
+		 * @param string             $block_name The module's block name.
+		 */
+		return (array) apply_filters( 'divi_squad_form_styler_style_groups', $groups, $block_name );
+	}
+
+	/**
+	 * Register the module, then the preset-conversion filter.
+	 *
+	 * Divi core adds `divi_conversion_presets_attrs_map` in each module's `load()`
+	 * ({@see \ET\Builder\Packages\ModuleLibrary\GravityForms\GravityFormsModule::load()}),
+	 * and does so before the plugin-active guard so a layout still converts on a site where
+	 * the styled form plugin is absent. Registration order does not matter here — the filter
+	 * fires during conversion, long after load — but the filter must be added unconditionally
+	 * for the same reason.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return void
+	 */
+	public function load(): void {
+		parent::load();
+
+		add_filter( 'divi_conversion_presets_attrs_map', array( static::class, 'preset_attrs_map' ), 10, 2 );
+	}
+
+	/**
+	 * Custom CSS fields declared by this module's metadata.
+	 *
+	 * Mirrors Divi core, which reads them straight back off the registered block type
+	 * rather than restating them in PHP.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function custom_css(): array {
+		$block_name = static::get_block_name();
+
+		if ( '' === $block_name ) {
+			return array();
+		}
+
+		$block_type = WP_Block_Type_Registry::get_instance()->get_registered( $block_name );
+
+		if ( null === $block_type ) {
+			return array();
+		}
+
+		// `customCssFields` is added to the block type by Divi's registration, so it is not
+		// declared on WP_Block_Type. Read it off the object's own properties rather than
+		// accessing an undeclared one.
+		$fields = get_object_vars( $block_type )['customCssFields'] ?? array();
+
+		return is_array( $fields ) ? $fields : array();
+	}
+
+	/**
+	 * Attribute names in this module that render a button element.
+	 *
+	 * Each one carries a `decoration.button` group, which is what produces the duplicated
+	 * preset subtree {@see self::preset_attrs_map()} removes. Gravity Forms overrides this
+	 * with its four extra buttons; every other styler has only the submit button.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return array<int, string>
+	 */
+	protected static function get_button_attr_names(): array {
+		return array( 'submitButton' );
+	}
+
+	/**
+	 * Drop preset-map entries the PHP parser duplicates for button elements.
+	 *
+	 * Divi's PHP preset parser expands an explicitly nested `divi/button` component a second
+	 * time under `{element}.decoration.button.*`, while the TypeScript parser keeps only the
+	 * element's own background/border/font/sizing/spacing groups. Left in, the two disagree
+	 * and a converted preset applies button styling twice. Divi core strips exactly this
+	 * subtree, plus one generic line-height artifact, for every button element on its own
+	 * Gravity Forms module; the form stylers declare the same `decoration.button` groups and
+	 * so inherit the same artifact.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $attrs_map   Preset attrs map.
+	 * @param string               $module_name Module the map is being built for.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function preset_attrs_map( array $attrs_map, string $module_name ): array {
+		$block_name = static::get_block_name();
+
+		if ( '' === $block_name || $block_name !== $module_name ) {
+			return $attrs_map;
+		}
+
+		foreach ( array_keys( $attrs_map ) as $key ) {
+			if ( ! is_string( $key ) || '' === $key ) {
+				continue;
+			}
+
+			foreach ( static::get_button_attr_names() as $button_attr_name ) {
+				$is_nested_button_entry = Str::starts_with( $key, "{$button_attr_name}.decoration.button." );
+				$is_generic_line_height = "{$button_attr_name}.decoration.font.font__lineHeight" === $key;
+
+				if ( $is_nested_button_entry || $is_generic_line_height ) {
+					unset( $attrs_map[ $key ] );
+					break;
+				}
+			}
+		}
+
+		return $attrs_map;
+	}
+
+	/**
+	 * Render the embedded form for the Visual Builder preview.
+	 *
+	 * The builder cannot produce this markup itself — it comes from the form plugin's own
+	 * PHP — so `edit.tsx` asks the server for it through the form styler preview route.
+	 * Divi core does the same for every module in this position, e.g.
+	 * {@see \ET\Builder\Packages\ModuleLibrary\GravityForms\GravityFormsController::render_form_preview()}.
+	 *
+	 * Returns an empty string rather than throwing when the plugin is inactive or the form
+	 * is unresolvable, so the builder falls back to its placeholder.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string               $picker_value The stored form picker value.
+	 * @param array<string, mixed> $inner        Optional form-group inner-content values.
+	 *
+	 * @return string Rendered form markup, or empty string.
+	 */
+	public static function render_preview( string $picker_value, array $inner = array() ): string {
+		try {
+			if ( ! static::is_form_plugin_active() ) {
+				return '';
+			}
+
+			$form_id = static::resolve_form_id( $picker_value );
+
+			if ( '' === $form_id ) {
+				return '';
+			}
+
+			// The preview arrives over REST, not through the block render, so nothing has
+			// passed these attributes through {@see Module::render_module()} and their
+			// dynamic-content tokens are still raw. Resolving here keeps the preview showing
+			// what the frontend will. The picker value is deliberately left alone: it is a
+			// form id, not display copy, and the route sanitizes it before we ever see it.
+			$html = static::get_form_html( $form_id, static::resolve_dynamic_attrs( $inner ) );
+
+			// Keep the frontend's asset behaviour: a form rendered here still needs the
+			// styled plugin's stylesheet, and the builder loads it off the same action.
+			do_action( 'divi_squad_form_styler_rendered', static::get_form_type(), $form_id );
+
+			return $html;
+		} catch ( Throwable $e ) {
+			divi_squad()->log_error( $e, sprintf( 'Failed to render %s form preview', static::get_form_type() ) );
+
+			return '';
+		}
 	}
 
 	/**
@@ -232,6 +422,12 @@ abstract class Form_Styler extends Module {
 			$styles[] = $elements->style( array( 'attrName' => $attr_name ) );
 		}
 
+		// A styler's own declarations, for anything Divi has no decoration for — see
+		// `Gravity_Forms`, which writes the form plugin's grid-gap custom properties.
+		foreach ( static::get_additional_styles( $args ) as $additional ) {
+			$styles[] = $additional;
+		}
+
 		// Module - Custom CSS.
 		$styles[] = CssStyle::style(
 			array(
@@ -252,18 +448,152 @@ abstract class Form_Styler extends Module {
 	}
 
 	/**
+	 * Style declarations a styler adds beyond its declared groups.
+	 *
+	 * The groups above cover everything Divi has a decoration for — background, border,
+	 * font, spacing, box-shadow. A form plugin that drives its own layout from CSS custom
+	 * properties needs something Divi cannot express that way, and this is where a styler
+	 * says so. Empty for most of them.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args The style arguments Divi passed.
+	 *
+	 * @return array<int, mixed> Extra style entries, in the shape `$elements->style()` returns.
+	 */
+	protected static function get_additional_styles( array $args ): array {
+		return static::get_checkbox_radio_styles( $args );
+	}
+
+	/**
+	 * The colour a checkbox or radio is drawn in.
+	 *
+	 * Browsers paint these two controls themselves and ignore most of what CSS says about them.
+	 * `accent-color` is the one property they honour, and Divi has no decoration that emits it —
+	 * so every styler offered the classic builder's Checkbox and Radio colour and none of them
+	 * could apply it.
+	 *
+	 * This lives in the base because the selector needs no knowledge of the form plugin's
+	 * markup: a checkbox is `input[type="checkbox"]` in all eleven, which is how the classic
+	 * builder's own base finds them too.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args The style arguments Divi passed.
+	 *
+	 * @return array<int, mixed> One declaration, or none when no colour is set.
+	 */
+	protected static function get_checkbox_radio_styles( array $args ): array {
+		$attrs   = (array) ( $args['attrs'] ?? array() );
+		$content = $attrs['checkboxRadio']['innerContent'] ?? array();
+
+		if ( array() === (array) $content ) {
+			return array();
+		}
+
+		$elements = $args['elements'];
+
+		return array(
+			$elements->style(
+				array(
+					'attrName'   => 'checkboxRadio',
+					'styleProps' => array(
+						'advancedStyles' => array(
+							array(
+								'componentName' => 'divi/common',
+								'props'         => array(
+									'selector'            => "{$args['orderClass']} input[type=\"checkbox\"], {$args['orderClass']} input[type=\"radio\"]",
+									'attr'                => $content,
+									'declarationFunction' => static function ( $params ) {
+										$value  = (array) ( $params['attrValue'] ?? array() );
+										$colour = static::sanitize_accent_colour( (string) ( $value['accentColor'] ?? '' ) );
+
+										return '' === $colour ? '' : "accent-color:{$colour};";
+									},
+								),
+							),
+						),
+					),
+				)
+			),
+		);
+	}
+
+	/**
+	 * A colour, or an empty string.
+	 *
+	 * Checked for one of the shapes a colour field legitimately produces rather than scrubbed of
+	 * the characters that would break out of a declaration — scrubbing leaves
+	 * `red; position: fixed` as something that still looks almost like a colour.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value The stored value.
+	 *
+	 * @return string
+	 */
+	protected static function sanitize_accent_colour( string $value ): string {
+		$raw = trim( $value );
+
+		if ( '' === $raw || 1 === preg_match( '/[;{}:]/', $raw ) ) {
+			return '';
+		}
+
+		$shapes = array(
+			'/^#[0-9a-fA-F]{3,8}$/',
+			'/^(rgb|rgba|hsl|hsla)\([0-9.,%\s\/]+\)$/i',
+			'/^[a-zA-Z]+$/',
+		);
+
+		foreach ( $shapes as $shape ) {
+			if ( 1 === preg_match( $shape, $raw ) ) {
+				return $raw;
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Forward Divi's default printed style attributes, which the stylers do read.
+	 *
+	 * The base drops the fifth argument because almost no module wants it; these do — the
+	 * styler passes it to Divi's style registration so its defaults are not printed twice.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $attrs                       Block attributes, tokens unresolved.
+	 * @param string               $content                     Inner (child) block content.
+	 * @param WP_Block             $block                       Parsed block instance.
+	 * @param ModuleElements       $elements                    Divi 5 ModuleElements helper.
+	 * @param array<string, mixed> $default_printed_style_attrs Divi's default printed style attributes.
+	 *
+	 * @return string Rendered HTML.
+	 */
+	public static function render_module( array $attrs, string $content, WP_Block $block, $elements, array $default_printed_style_attrs = array() ): string {
+		return static::render_callback(
+			self::resolve_dynamic_attrs( $attrs ),
+			$content,
+			$block,
+			$elements,
+			$default_printed_style_attrs
+		);
+	}
+
+	/**
 	 * Render callback for a form-styler module.
 	 *
 	 * @since 3.4.0
 	 *
-	 * @param array<string, mixed> $attrs    Block attributes.
-	 * @param string               $content  Inner content.
-	 * @param WP_Block             $block    Parsed block instance.
-	 * @param ModuleElements       $elements ModuleElements instance.
+	 * @param array<string, mixed> $attrs                       Block attributes.
+	 * @param string               $content                     Inner content.
+	 * @param WP_Block             $block                       Parsed block instance.
+	 * @param ModuleElements       $elements                    ModuleElements instance.
+	 * @param array<string, mixed> $default_printed_style_attrs Divi's default printed style attributes.
 	 *
 	 * @return string Rendered HTML.
 	 */
-	public static function render_callback( array $attrs, string $content, WP_Block $block, $elements ): string {
+	public static function render_callback( array $attrs, string $content, WP_Block $block, $elements, array $default_printed_style_attrs = array() ): string {
 		try {
 			$is_vb = function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled();
 
@@ -293,6 +623,20 @@ abstract class Form_Styler extends Module {
 			$inner    = array_merge( $inner, is_array( $advanced ) ? $advanced : array() );
 
 			$form_html = static::get_form_html( $form_id, $inner );
+
+			/**
+			 * Fires when a form-styler module has rendered a form.
+			 *
+			 * The styled plugin's own stylesheet is enqueued off this, because a form embedded
+			 * from inside a render callback is invisible to the content scans form plugins use
+			 * to decide what to load.
+			 *
+			 * @since 5.0.0
+			 *
+			 * @param string $form_type Squad forms-element type key, e.g. `cf7`.
+			 * @param string $form_id   The rendered form's raw id.
+			 */
+			do_action( 'divi_squad_form_styler_rendered', static::get_form_type(), $form_id );
 
 			if ( '' === $form_html ) {
 				return $is_vb
@@ -334,28 +678,42 @@ abstract class Form_Styler extends Module {
 				$form_html
 			);
 
+			$parent = BlockParserStore::get_parent( $block->parsed_block['id'], $block->parsed_block['storeInstance'] );
+
 			return DiviModule::render(
 				array(
 					// FE only.
-					'orderIndex'          => $block->parsed_block['orderIndex'],
-					'storeInstance'       => $block->parsed_block['storeInstance'],
+					'orderIndex'               => $block->parsed_block['orderIndex'],
+					'storeInstance'            => $block->parsed_block['storeInstance'],
 
 					// VB equivalent.
-					'attrs'               => $attrs,
-					'elements'            => $elements,
-					'id'                  => $block->parsed_block['id'],
-					'name'                => $block->block_type->name,
-					'moduleCategory'      => $block->block_type->category,
-					'classnamesFunction'  => array( static::class, 'module_classnames' ),
-					'stylesComponent'     => array( static::class, 'module_styles' ),
-					'scriptDataComponent' => array( static::class, 'module_script_data' ),
-					'children'            => $style_components . $form_html,
+					'attrs'                    => $attrs,
+					'elements'                 => $elements,
+					'defaultPrintedStyleAttrs' => $default_printed_style_attrs,
+					'id'                       => $block->parsed_block['id'],
+					'name'                     => $block->block_type->name,
+					'moduleCategory'           => $block->block_type->category,
+					'classnamesFunction'       => array( static::class, 'module_classnames' ),
+					'stylesComponent'          => array( static::class, 'module_styles' ),
+					'scriptDataComponent'      => array( static::class, 'module_script_data' ),
+					'parentAttrs'              => $parent->attrs ?? array(),
+					'parentId'                 => $parent->id ?? '',
+					'parentName'               => $parent->blockName ?? '', // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- WP_Block_Parser_Block uses camelCase.
+					'children'                 => $style_components . $form_html,
 				)
 			);
 		} catch ( Throwable $e ) {
 			divi_squad()->log_error( $e, sprintf( 'Failed to render Divi 5 %s form styler module', static::get_form_type() ) );
 
-			return '';
+			/*
+			 * Returning an empty string on the frontend keeps a broken form from taking the
+			 * page down, but doing the same in the builder hid the failure completely — the
+			 * module simply vanished with the reason buried in the error log. Surface it
+			 * where someone is looking at it.
+			 */
+			return ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() )
+				? static::render_notice( esc_html__( 'This form could not be rendered. See the Squad error log for details.', 'squad-modules-for-divi' ) )
+				: '';
 		}
 	}
 

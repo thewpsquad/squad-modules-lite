@@ -17,7 +17,8 @@
           "time": "9:00 AM - 5:00 PM",
           "dualTime": "off",
           "offDay": "off",
-          "timeSeparator": "-"
+          "timeSeparator": "-",
+          "wrapperTextOrientation": "left"
         }
       }
     }

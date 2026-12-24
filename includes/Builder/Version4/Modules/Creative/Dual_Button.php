@@ -880,6 +880,7 @@ class Dual_Button extends Module {
 			// button background with default, responsive, hover.
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => $element_bg,
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .elements .squad-button.$element",
@@ -1179,6 +1180,7 @@ class Dual_Button extends Module {
 		// wrapper background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'wrapper_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .elements",
@@ -1320,6 +1322,7 @@ class Dual_Button extends Module {
 			// separator background with default, responsive, hover.
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => 'separator_background',
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .elements .squad-separator",

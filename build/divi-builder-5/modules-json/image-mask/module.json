@@ -17,16 +17,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -67,6 +72,7 @@
               "label": "Image",
               "description": "Upload an image to display at the top.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -86,6 +92,7 @@
               "label": "Image Alt Text",
               "description": "Define the HTML ALT text for your image here.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -105,6 +112,7 @@
               "label": "Image Width",
               "description": "Here you can choose image width.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -141,6 +149,7 @@
               "label": "Image Height",
               "description": "Here you can choose image height.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -177,6 +186,7 @@
               "label": "Image Horizontal Position",
               "description": "Here you can choose image horizontal position.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -201,6 +211,7 @@
               "label": "Image Vertical Position",
               "description": "Here you can choose image vertical position.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -249,6 +260,7 @@
               "label": "Use Custom Mask Shape",
               "description": "Enable to use a custom uploaded SVG/image as the mask shape.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -267,6 +279,7 @@
               "label": "Custom Mask Shape",
               "description": "Upload a custom image/SVG to use as the mask shape.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -286,6 +299,7 @@
               "label": "Mask Shape",
               "description": "Here you can choose mask shape for the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -428,6 +442,7 @@
               "label": "Secondary Mask Shape",
               "description": "Enable this option to add a secondary mask shape to the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -446,6 +461,7 @@
               "label": "Rotate Mask Shape",
               "description": "Here you can choose mask shape rotation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -473,6 +489,7 @@
               "label": "Mask Shape Width",
               "description": "Here you can choose mask shape width.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -498,6 +515,7 @@
               "label": "Mask Shape Height",
               "description": "Here you can choose mask shape height.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -523,6 +541,7 @@
               "label": "Flip Mask Shape",
               "description": "Flip the mask horizontally or vertically to change the shape and its direction.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -578,6 +597,7 @@
               "label": "Enable Border Layer",
               "description": "Enable a border layer behind the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -596,6 +616,7 @@
               "label": "Background Type",
               "description": "Choose between solid color or gradient for the border layer.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -624,6 +645,7 @@
               "label": "Background Color",
               "description": "Choose a solid background color for the border layer.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -640,6 +662,7 @@
               "label": "Gradient Start Color",
               "description": "Choose the starting color for the gradient.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -656,6 +679,7 @@
               "label": "Gradient End Color",
               "description": "Choose the ending color for the gradient.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -696,6 +720,7 @@
               "label": "Enable Decoration Layer 1",
               "description": "Enable a decorative element for layer 1.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -714,6 +739,7 @@
               "label": "Decoration Element 1",
               "description": "Choose a decorative element for layer 1.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -745,6 +771,7 @@
               "label": "Place Decoration Element 1 Above Image",
               "description": "Place decoration element 1 above the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -763,6 +790,7 @@
               "label": "Decoration 1 Color",
               "description": "Choose a color for decoration element 1.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -779,6 +807,7 @@
               "label": "Decoration 1 Horizontal Position",
               "description": "Adjust the horizontal position of decoration 1.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -806,6 +835,7 @@
               "label": "Decoration 1 Vertical Position",
               "description": "Adjust the vertical position of decoration 1.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -833,6 +863,7 @@
               "label": "Decoration 1 Scale",
               "description": "Adjust the scale of decoration 1.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -858,6 +889,7 @@
               "label": "Decoration 1 Rotation",
               "description": "Adjust the rotation of decoration 1.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -912,6 +944,7 @@
               "label": "Enable Decoration Layer 2",
               "description": "Enable a decorative element for layer 2.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -930,6 +963,7 @@
               "label": "Decoration Element 2",
               "description": "Choose a decorative element for layer 2.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -961,6 +995,7 @@
               "label": "Place Decoration Element 2 Above Image",
               "description": "Place decoration element 2 above the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -979,6 +1014,7 @@
               "label": "Decoration 2 Color",
               "description": "Choose a color for decoration element 2.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -995,6 +1031,7 @@
               "label": "Decoration 2 Horizontal Position",
               "description": "Adjust the horizontal position of decoration 2.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -1022,6 +1059,7 @@
               "label": "Decoration 2 Vertical Position",
               "description": "Adjust the vertical position of decoration 2.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -1049,6 +1087,7 @@
               "label": "Decoration 2 Scale",
               "description": "Adjust the scale of decoration 2.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -1074,6 +1113,7 @@
               "label": "Decoration 2 Rotation",
               "description": "Adjust the rotation of decoration 2.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -1128,6 +1168,7 @@
               "label": "Use Custom ViewBox",
               "description": "Enable to customize the SVG viewBox.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -1146,6 +1187,7 @@
               "label": "ViewBox Min-X",
               "description": "Adjust the minimum X coordinate of the SVG viewBox.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -1171,6 +1213,7 @@
               "label": "ViewBox Min-Y",
               "description": "Adjust the minimum Y coordinate of the SVG viewBox.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -1196,6 +1239,7 @@
               "label": "ViewBox Width",
               "description": "Adjust the width of the SVG viewBox.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -1221,6 +1265,7 @@
               "label": "ViewBox Height",
               "description": "Adjust the height of the SVG viewBox.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

@@ -17,16 +17,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -62,6 +67,7 @@
               "label": "Images",
               "description": "Choose the images that you would like to appear in the image gallery.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -80,6 +86,7 @@
               "label": "Orientation",
               "description": "Choose the orientation of the gallery thumbnails.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -108,6 +115,7 @@
               "label": "Image Order",
               "description": "Select an ordering method for the gallery. This controls which gallery items appear first in the list.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -136,6 +144,7 @@
               "label": "Image Quantity",
               "description": "Select how much images are shown in the gallery, by default show all.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -164,6 +173,7 @@
               "label": "Image Count",
               "description": "Define the number of images that should be displayed per page.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -189,6 +199,7 @@
               "label": "Image Columns Count",
               "description": "Define the number of columns that should be displayed per page.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -214,6 +225,7 @@
               "label": "Images Gap",
               "description": "Here you can choose gap between images.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "hover": false
               },
@@ -242,6 +254,7 @@
               "label": "Open in Lightbox",
               "description": "Here you can choose whether or not the image should open in Lightbox.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -286,6 +299,9 @@
               "label": "Overlay Icon Color",
               "description": "Here you can define a custom color for the zoom icon.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -304,6 +320,9 @@
               "label": "Overlay Background Color",
               "description": "Here you can define a custom color for the overlay.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -322,6 +341,9 @@
               "label": "Overlay Icon",
               "description": "Here you can define a custom icon for the overlay.",
               "features": {
+                "preset": [
+                  "html"
+                ],
                 "sticky": false,
                 "responsive": false,
                 "hover": false

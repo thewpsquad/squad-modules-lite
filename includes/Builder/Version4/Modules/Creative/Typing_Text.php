@@ -970,6 +970,7 @@ class Typing_Text extends Module {
 		// the prefix background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'prefix_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .text-elements .text-item.prefix-element",
@@ -1056,6 +1057,7 @@ class Typing_Text extends Module {
 		// the typed text background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'typed_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .text-elements .text-item.typing-element",
@@ -1226,6 +1228,7 @@ class Typing_Text extends Module {
 		// the suffix background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'suffix_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .text-elements .text-item.suffix-element",
@@ -1308,6 +1311,7 @@ class Typing_Text extends Module {
 		// wrapper background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'wrapper_background',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .text-elements",

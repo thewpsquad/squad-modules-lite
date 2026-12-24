@@ -45,5 +45,15 @@
         }
       }
     }
+  },
+  "list": {
+    "innerContent": {
+      "desktop": {
+        "value": {
+          "nestedIndent": "16px",
+          "linkSpacing": "8px"
+        }
+      }
+    }
   }
 }

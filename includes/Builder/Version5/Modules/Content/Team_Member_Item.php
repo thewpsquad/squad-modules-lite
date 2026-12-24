@@ -152,7 +152,7 @@ class Team_Member_Item extends Module {
 			$name      = (string) ( $item['name'] ?? '' );
 			$position  = (string) ( $item['position'] ?? '' );
 			$bio       = (string) ( $item['bio'] ?? '' );
-			$image     = (string) ( $item['image'] ?? '' );
+			$image     = self::resolve_upload_url( $item['image'] ?? '' );
 			$alignment = (string) ( $item['alignment'] ?? 'center' );
 			$alignment = in_array( $alignment, array( 'left', 'center', 'right' ), true ) ? $alignment : 'center';
 

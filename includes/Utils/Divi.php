@@ -16,6 +16,7 @@ declare( strict_types=1 );
 
 namespace DiviSquad\Utils;
 
+use ET\Builder\Packages\IconLibrary\IconFont\Utils as IconFontUtils;
 use Throwable;
 use WP_Theme;
 use function add_filter;
@@ -244,24 +245,49 @@ class Divi {
 	 *
 	 * Ensures proper font icon support by conditionally adding required CSS files.
 	 *
-	 * @since  1.0.0
+	 * Takes either icon shape. Divi 4 stores a picker value as the packed string
+	 * `'&#xe003;||divi||400'`; Divi 5 stores the same thing as
+	 * `array( 'unicode' => …, 'type' => …, 'weight' => … )`. Passing the array form to
+	 * `et_pb_maybe_fa_font_icon()` — which only understands the string — would coerce it to
+	 * the literal `'Array'`, so no Divi 5 module would ever load the Font Awesome subset.
+	 * Divi 5 answers the same question with `IconFontUtils::is_fa_icon()`.
 	 *
-	 * @param string $icon_data The icon value.
+	 * @since  1.0.0
+	 * @since  5.0.0 Accepts the Divi 5 array shape.
+	 *
+	 * @param string|array<string, mixed> $icon_data The icon value, in either shape.
 	 *
 	 * @return void
 	 *
 	 * @uses   add_filter() Hooks into asset list filters to add necessary icon assets.
 	 */
-	public static function inject_fa_icons( string $icon_data ): void {
+	public static function inject_fa_icons( $icon_data ): void {
 		if ( 'on' === self::use_dynamic_icons() ) {
 			add_filter( 'et_global_assets_list', array( static::class, 'global_assets_list' ) );
 			add_filter( 'et_late_global_assets_list', array( static::class, 'global_assets_list' ) );
 
-			if ( function_exists( 'et_pb_maybe_fa_font_icon' ) && et_pb_maybe_fa_font_icon( $icon_data ) ) {
+			if ( self::is_fa_icon( $icon_data ) ) {
 				add_filter( 'et_global_assets_list', array( static::class, 'global_fa_assets_list' ) );
 				add_filter( 'et_late_global_assets_list', array( static::class, 'global_fa_assets_list' ) );
 			}
 		}
+	}
+
+	/**
+	 * Whether an icon value names a Font Awesome glyph, in either builder's shape.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string|array<string, mixed> $icon_data The icon value, in either shape.
+	 *
+	 * @return bool
+	 */
+	protected static function is_fa_icon( $icon_data ): bool {
+		if ( is_array( $icon_data ) ) {
+			return class_exists( IconFontUtils::class ) && IconFontUtils::is_fa_icon( $icon_data );
+		}
+
+		return function_exists( 'et_pb_maybe_fa_font_icon' ) && et_pb_maybe_fa_font_icon( (string) $icon_data );
 	}
 
 	/**

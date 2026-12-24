@@ -13,6 +13,8 @@
     "innerContent": {
       "desktop": {
         "value": {
+          "separatorIconType": "icon",
+          "separatorCustomWidth": "off",
           "leftButtonText": "Click Here",
           "leftButtonIcon": "&#x4e;||divi||400",
           "leftButtonUrl": "#",

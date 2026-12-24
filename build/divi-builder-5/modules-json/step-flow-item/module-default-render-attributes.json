@@ -13,6 +13,7 @@
     "innerContent": {
       "desktop": {
         "value": {
+          "markerSize": "40px",
           "title": "Step Title",
           "label": "",
           "description": "Describe this step.",

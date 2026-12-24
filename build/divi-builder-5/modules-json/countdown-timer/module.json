@@ -17,10 +17,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +31,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +67,7 @@
               "label": "Countdown Type",
               "description": "Fixed counts down to a date; evergreen restarts per visitor.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -91,6 +96,7 @@
               "label": "Target Date",
               "description": "The date and time to count down to (Y-m-d H:i:s).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -109,6 +115,7 @@
               "label": "Evergreen Duration",
               "description": "Countdown length per visitor (seconds).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -134,6 +141,7 @@
               "label": "Timezone",
               "description": "Whether to use the site timezone or the visitor browser timezone.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -162,6 +170,7 @@
               "label": "On Expiry",
               "description": "What happens when the countdown reaches zero.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -193,6 +202,7 @@
               "label": "Expiry Message",
               "description": "Message shown when the countdown ends.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -211,6 +221,7 @@
               "label": "Redirect URL",
               "description": "URL to send visitors to when the countdown ends.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -229,6 +240,7 @@
               "label": "Show Days",
               "description": "Display the days unit.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -247,6 +259,7 @@
               "label": "Show Hours",
               "description": "Display the hours unit.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -265,6 +278,7 @@
               "label": "Show Minutes",
               "description": "Display the minutes unit.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -283,6 +297,7 @@
               "label": "Show Seconds",
               "description": "Display the seconds unit.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -301,6 +316,7 @@
               "label": "Separator",
               "description": "Character shown between units.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -332,6 +348,7 @@
               "label": "Days Label",
               "description": "Label shown under the days unit.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -350,6 +367,7 @@
               "label": "Hours Label",
               "description": "Label shown under the hours unit.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -368,6 +386,7 @@
               "label": "Minutes Label",
               "description": "Label shown under the minutes unit.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -386,6 +405,7 @@
               "label": "Seconds Label",
               "description": "Label shown under the seconds unit.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -439,6 +459,9 @@
               "label": "Number Color",
               "description": "Color of the countdown numbers.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -455,6 +478,9 @@
               "label": "Label Color",
               "description": "Color of the unit labels.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -471,6 +497,9 @@
               "label": "Separator Color",
               "description": "Color of the separator characters.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

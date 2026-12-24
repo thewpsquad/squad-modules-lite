@@ -23,10 +23,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +38,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +74,7 @@
               "label": "Column Headers",
               "description": "One column header per line.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -87,6 +93,7 @@
               "label": "Responsive Mode",
               "description": "How the table adapts on small screens.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -115,6 +122,7 @@
               "label": "Highlight Column",
               "description": "Column to emphasize (0 = none, 1 = first column).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -140,6 +148,7 @@
               "label": "Sticky Header",
               "description": "Keep the header row visible while scrolling.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -158,6 +167,7 @@
               "label": "Striped Rows",
               "description": "Alternate background color for even rows.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -176,6 +186,7 @@
               "label": "Sortable",
               "description": "Allow visitors to sort columns by clicking the header.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -194,6 +205,7 @@
               "label": "Ribbon Text",
               "description": "Optional badge shown on the table. Leave empty to hide.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -212,6 +224,9 @@
               "label": "Header Background",
               "description": "Background color of the header row.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -228,6 +243,9 @@
               "label": "Header Text Color",
               "description": "Text color of the header row.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -244,6 +262,9 @@
               "label": "Cell Text Color",
               "description": "Text color of the body cells.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

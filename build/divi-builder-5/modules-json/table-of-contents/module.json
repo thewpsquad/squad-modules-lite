@@ -17,10 +17,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +31,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +67,7 @@
               "label": "Show Title",
               "description": "Show a title above the table of contents.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -81,6 +86,7 @@
               "label": "Title",
               "description": "The heading shown above the list.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -99,6 +105,7 @@
               "label": "Title Tag",
               "description": "HTML tag used for the title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -139,6 +146,7 @@
               "label": "Include H1",
               "description": "Include this heading level in the table of contents.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -157,6 +165,7 @@
               "label": "Include H2",
               "description": "Include this heading level in the table of contents.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -175,6 +184,7 @@
               "label": "Include H3",
               "description": "Include this heading level in the table of contents.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -193,6 +203,7 @@
               "label": "Include H4",
               "description": "Include this heading level in the table of contents.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -211,6 +222,7 @@
               "label": "Include H5",
               "description": "Include this heading level in the table of contents.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -229,6 +241,7 @@
               "label": "Include H6",
               "description": "Include this heading level in the table of contents.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -247,6 +260,7 @@
               "label": "Content Selector",
               "description": "A CSS selector for the element to scan. Leave empty to auto-detect the post content.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -265,6 +279,7 @@
               "label": "Minimum Headings",
               "description": "Hide the module unless at least this many headings are found.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -290,6 +305,7 @@
               "label": "List Style",
               "description": "Marker style for the list.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -321,6 +337,7 @@
               "label": "Smooth Scroll",
               "description": "Animate scrolling to the target heading.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -339,6 +356,7 @@
               "label": "Scroll Offset",
               "description": "Pixels to offset for a fixed header.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -364,6 +382,7 @@
               "label": "Scroll Spy",
               "description": "Highlight the active heading while scrolling.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -382,6 +401,7 @@
               "label": "Collapsible",
               "description": "Let visitors collapse/expand the list via the title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -400,6 +420,7 @@
               "label": "Collapsed by Default",
               "description": "Start collapsed on page load.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -418,6 +439,7 @@
               "label": "Sticky",
               "description": "Keep the module pinned while scrolling.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -436,6 +458,7 @@
               "label": "Sticky Offset",
               "description": "Top offset (px) when sticky.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -499,6 +522,9 @@
               "label": "Active Link Color",
               "description": "Color of the active (scroll-spy) link.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -515,6 +541,9 @@
               "label": "Marker Color",
               "description": "Color of the bullets/numbers.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -533,6 +562,87 @@
             "value": {
               "activeLinkColor": "",
               "markerColor": ""
+            }
+          }
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "selector": "{{selector}} .squad-toc",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "nestedIndent": {
+              "groupSlug": "designList",
+              "attrName": "list.innerContent",
+              "subName": "nestedIndent",
+              "label": "Nested Indent",
+              "description": "Left indent per nested level.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 80,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "linkSpacing": {
+              "groupSlug": "designList",
+              "attrName": "list.innerContent",
+              "subName": "linkSpacing",
+              "label": "Link Spacing",
+              "description": "Vertical gap between links.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 40,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            }
+          }
+        }
+      },
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": {
+              "nestedIndent": "16px",
+              "linkSpacing": "8px"
             }
           }
         }
@@ -574,6 +684,18 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Behavior"
+          }
+        }
+      },
+      "designList": {
+        "panel": "design",
+        "priority": 5,
+        "groupName": "list",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "List"
           }
         }
       },

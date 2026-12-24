@@ -17,16 +17,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -67,6 +72,7 @@
               "label": "Drop Cap Letter",
               "description": "The leading letter (or word) shown as the drop cap.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -86,6 +92,7 @@
               "label": "Body Content",
               "description": "The paragraph content shown after the drop cap.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -107,6 +114,27 @@
             "value": {
               "dropCapLetter": "A",
               "bodyContent": "Add your drop cap paragraph here. The first letter is styled as a large drop cap to draw the reader in."
+            }
+          }
+        }
+      }
+    },
+    "dropCapLetter": {
+      "type": "object",
+      "selector": "{{selector}} .drop-cap-letter",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designDropCapLetter",
+              "attrName": "dropCapLetter.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
             }
           }
         }
@@ -136,6 +164,17 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Text"
+          }
+        }
+      },
+      "designDropCapLetter": {
+        "panel": "design",
+        "priority": 10,
+        "groupName": "designDropCapLetter",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Drop Cap Letter"
           }
         }
       }

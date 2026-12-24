@@ -21,6 +21,7 @@ use function absint;
 use function add_action;
 use function add_filter;
 use function add_query_arg;
+use function apply_filters;
 use function do_action;
 use function get_option;
 use function get_permalink;
@@ -59,6 +60,21 @@ class Login_Experience extends Base_Extension {
 		'confirmaction',
 		'checkemail',
 		'confirm_admin_email',
+	);
+
+	/**
+	 * Maps a state to the extension that must be active for Squad to own it.
+	 *
+	 * States absent from this map (login, register) are the extension's own
+	 * core and are governed by Login_Experience itself.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @var array<string, string>
+	 */
+	private const STATE_EXTENSIONS = array(
+		'lost_password'  => 'Forgot_Password',
+		'reset_password' => 'Reset_Password',
 	);
 
 	/** Maps wp-login.php action value → extension state key. */
@@ -231,11 +247,54 @@ class Login_Experience extends Base_Extension {
 	}
 
 	/**
+	 * Whether Squad should own a given auth state.
+	 *
+	 * The lost-password and reset-password flows each have their own registry
+	 * entry, so a site can hand either one back to wp-login.php while keeping
+	 * the custom login and register pages. States with no mapped extension are
+	 * always owned.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $state One of: login, register, lost_password, reset_password.
+	 */
+	public function is_state_enabled( string $state ): bool {
+		$extension = self::STATE_EXTENSIONS[ $state ] ?? null;
+
+		if ( null === $extension ) {
+			$enabled = true;
+		} else {
+			try {
+				$enabled = divi_squad()->extensions->is_extension_active( $extension );
+			} catch ( Throwable $e ) {
+				// Manager unavailable — keep owning the state rather than
+				// dropping visitors onto wp-login.php unexpectedly.
+				$enabled = true;
+			}
+		}
+
+		/**
+		 * Filter whether Login Experience owns a given auth state.
+		 *
+		 * @since 5.0.0
+		 *
+		 * @param bool             $enabled  Whether the state is handled by Squad.
+		 * @param string           $state    The auth state being checked.
+		 * @param Login_Experience $instance The Login Experience extension object.
+		 */
+		return (bool) apply_filters( 'divi_squad_login_experience_state_enabled', $enabled, $state, $this );
+	}
+
+	/**
 	 * Helper — return page permalink only if the page is published.
 	 *
 	 * @param string $state One of: login, register, lost_password, reset_password.
 	 */
 	private function get_published_page_url( string $state ): ?string {
+		if ( ! $this->is_state_enabled( $state ) ) {
+			return null;
+		}
+
 		$id = $this->get_page_id( $state );
 		if ( null === $id ) {
 			return null;
@@ -314,7 +373,7 @@ class Login_Experience extends Base_Extension {
 			}
 
 			$state = self::ACTION_MAP[ $action ] ?? null;
-			if ( null === $state ) {
+			if ( null === $state || ! $this->is_state_enabled( $state ) ) {
 				return;
 			}
 

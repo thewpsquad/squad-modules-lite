@@ -144,6 +144,62 @@ class Number_Counter extends Module {
 											},
 										),
 									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .squad-counter__icon",
+											'attr'                => $attrs['counterSettings']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = (array) ( $params['attrValue'] ?? array() );
+												$size  = self::sanitize_css_length( (string) ( $value['mediaSize'] ?? '' ) );
+
+												// An icon is a glyph and an image is a box, so the same
+												// setting has to reach both font-size and the box metrics.
+												return '' !== $size
+													? 'font-size: ' . $size . ';width: ' . $size . ';height: ' . $size . ';'
+													: '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .squad-counter__icon img",
+											'attr'                => $attrs['counterSettings']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = (array) ( $params['attrValue'] ?? array() );
+												$size  = self::sanitize_css_length( (string) ( $value['mediaSize'] ?? '' ) );
+
+												return '' !== $size ? 'width: ' . $size . ';height: ' . $size . ';' : '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .squad-counter",
+											'attr'                => $attrs['counterSettings']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value        = (array) ( $params['attrValue'] ?? array() );
+												$declarations = '';
+
+												// The stylesheet lays the media out with this custom
+												// property, so the gap is set once and works for all
+												// three media positions.
+												$spacing = self::sanitize_css_length( (string) ( $value['mediaSpacing'] ?? '' ) );
+												if ( '' !== $spacing ) {
+													$declarations .= '--squad-counter-media-gap: ' . $spacing . ';';
+												}
+
+												$alignment = (string) ( $value['contentAlignment'] ?? '' );
+												if ( in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true ) ) {
+													$declarations .= 'text-align: ' . $alignment . ';';
+												}
+
+												return $declarations;
+											},
+										),
+									),
 								),
 							),
 						)
@@ -190,7 +246,11 @@ class Number_Counter extends Module {
 			} elseif ( 'image' === $use_media ) {
 				$image = self::resolve_upload_url( $inner['image'] ?? '' );
 				if ( '' !== $image ) {
-					$media_html = sprintf( '<img class="squad-counter__icon" src="%1$s" alt="" />', esc_url( $image ) );
+					$media_html = sprintf(
+						'<img class="squad-counter__icon" src="%1$s" alt="%2$s" />',
+						esc_url( $image ),
+						esc_attr( (string) ( $inner['imageAlt'] ?? '' ) )
+					);
 				}
 			}
 

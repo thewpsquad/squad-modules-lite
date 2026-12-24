@@ -50,6 +50,7 @@
               "label": "Image",
               "description": "Upload or select the slide image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -68,6 +69,7 @@
               "label": "Image Alt Text",
               "description": "Alternative text for the slide image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -86,6 +88,7 @@
               "label": "Show Caption",
               "description": "Display a caption on the slide.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -104,6 +107,7 @@
               "label": "Caption",
               "description": "Caption text displayed on the slide.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -123,6 +127,7 @@
               "label": "Show Button",
               "description": "Display a CTA button on the slide.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -141,6 +146,7 @@
               "label": "Button Text",
               "description": "The button label.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -160,6 +166,7 @@
               "label": "Button URL",
               "description": "The destination URL for the button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -179,6 +186,7 @@
               "label": "Button Target",
               "description": "Open link in same or new tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -207,6 +215,7 @@
               "label": "Show Overlay",
               "description": "Show a color overlay on the slide image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

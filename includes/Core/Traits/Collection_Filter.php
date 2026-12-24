@@ -36,10 +36,13 @@ trait Collection_Filter {
 	 *
 	 * @since 3.4.5
 	 *
-	 * @param array<string, mixed> $collection The collection to filter.
-	 * @param callable             $callback   Function to filter items.
+	 * Key-agnostic on purpose: the registries that use this are lists, while other callers pass
+	 * maps, and `array_filter()` preserves whichever keys it was given.
 	 *
-	 * @return array<string, mixed> Filtered collection.
+	 * @param array<array-key, mixed> $collection The collection to filter.
+	 * @param callable                $callback   Function to filter items.
+	 *
+	 * @return array<array-key, mixed> Filtered collection.
 	 */
 	protected function filter_collection( array $collection, callable $callback ): array {
 		$filtered = array();

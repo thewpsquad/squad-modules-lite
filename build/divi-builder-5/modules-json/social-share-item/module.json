@@ -50,6 +50,7 @@
               "label": "Network",
               "description": "Which social network this button shares to.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -102,6 +103,7 @@
               "label": "Custom Label",
               "description": "Override the default network label (shown when Button Style is Icon + Text).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -120,6 +122,10 @@
               "label": "Use Custom Colors",
               "description": "Override the brand colors for this button.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -138,6 +144,9 @@
               "label": "Icon Color",
               "description": "Custom icon/label color for this button.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -156,6 +165,9 @@
               "label": "Background Color",
               "description": "Custom background color for this button.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

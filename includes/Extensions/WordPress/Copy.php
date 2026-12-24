@@ -481,7 +481,17 @@ class Copy extends Base_Extension {
 								continue;
 							}
 
-							$values[] = $wpdb->prepare( '(%d, %s, %s)', $new_post_id, $meta_key, $meta_value[0] );
+							/*
+							 * `get_post_meta()` with no key returns every row grouped by key, so a
+							 * key that appears more than once — a repeater field, a gallery, any
+							 * meta WordPress stores as several rows rather than one serialised
+							 * value — arrives as a list. Copying only the first entry silently
+							 * dropped the rest, so a duplicated post came back with one item where
+							 * the original had several.
+							 */
+							foreach ( (array) $meta_value as $single_value ) {
+								$values[] = $wpdb->prepare( '(%d, %s, %s)', $new_post_id, $meta_key, $single_value );
+							}
 						}
 
 						// Only run the INSERT when at least one tuple survived the

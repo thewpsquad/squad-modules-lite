@@ -17,16 +17,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -62,6 +67,7 @@
               "label": "Layout",
               "description": "Choose the author box layout.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -90,6 +96,7 @@
               "label": "Author User ID",
               "description": "Enter a user ID to pin a specific author. Leave empty to use the current post author.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -111,6 +118,7 @@
               "label": "Show Avatar",
               "description": "Toggle the author avatar display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -129,6 +137,7 @@
               "label": "Avatar Size",
               "description": "Set the avatar image size in pixels.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -154,6 +163,7 @@
               "label": "Show Name",
               "description": "Toggle the author name display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -172,6 +182,7 @@
               "label": "Name HTML Tag",
               "description": "Choose the HTML tag for the author name.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -218,6 +229,7 @@
               "label": "Show Bio",
               "description": "Toggle the author bio display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -236,6 +248,7 @@
               "label": "Show Posts Link",
               "description": "Toggle the \"View all posts\" link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -254,6 +267,7 @@
               "label": "Posts Link Text",
               "description": "Text for the author posts link.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -275,6 +289,7 @@
               "label": "Posts Link Target",
               "description": "Choose whether the posts link opens in the same or a new tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -303,6 +318,7 @@
               "label": "Show Website Link",
               "description": "Toggle the author website link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -321,6 +337,7 @@
               "label": "Website Link Text",
               "description": "Text for the author website link.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -342,6 +359,7 @@
               "label": "Website Link Target",
               "description": "Choose whether the website link opens in the same or a new tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

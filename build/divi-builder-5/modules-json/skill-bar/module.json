@@ -23,10 +23,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +38,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +74,7 @@
               "label": "Title",
               "description": "Optional heading shown above the bars.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -87,6 +93,7 @@
               "label": "Title Heading Level",
               "description": "HTML heading tag for the title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -127,6 +134,7 @@
               "label": "Spacing Between Bars",
               "description": "Vertical gap between bars (e.g. 20px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -145,6 +153,7 @@
               "label": "Title Spacing Bottom",
               "description": "Gap below the title (e.g. 10px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

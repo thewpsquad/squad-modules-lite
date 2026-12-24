@@ -146,6 +146,40 @@ class Table_Of_Contents extends Module {
 											},
 										),
 									),
+									array(
+
+										/*
+										 * Nested levels only. The outermost list keeps the padding the
+										 * stylesheet gives it, so the value reads as an indent "per
+										 * level" the way the classic builder's field describes it.
+										 */
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .squad-toc__body ul ul, {$args['orderClass']} .squad-toc__body ol ol",
+											'attr'                => $attrs['list']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = $params['attrValue'] ?? array();
+
+												$indent = self::sanitize_css_length( (string) ( $value['nestedIndent'] ?? '' ) );
+
+												return '' !== $indent ? 'padding-left: ' . $indent . ';' : '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .squad-toc__item",
+											'attr'                => $attrs['list']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = $params['attrValue'] ?? array();
+
+												$spacing = self::sanitize_css_length( (string) ( $value['linkSpacing'] ?? '' ) );
+
+												return '' !== $spacing ? 'margin-bottom: ' . $spacing . ';' : '';
+											},
+										),
+									),
 								),
 							),
 						)

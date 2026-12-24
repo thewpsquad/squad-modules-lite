@@ -13,6 +13,7 @@
     "innerContent": {
       "desktop": {
         "value": {
+          "useTextBox": "off",
           "useOverlay": "off",
           "triggerElement": "icon",
           "icon": "1",

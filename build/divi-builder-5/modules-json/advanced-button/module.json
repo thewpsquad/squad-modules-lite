@@ -17,10 +17,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +31,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +67,7 @@
               "label": "Button Text",
               "description": "The primary label displayed on the button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -82,6 +87,7 @@
               "label": "Sub Text",
               "description": "Optional second line of text below the button label.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -101,6 +107,7 @@
               "label": "Hover Effect",
               "description": "CSS-only visual effect applied when the button is hovered.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -138,6 +145,7 @@
               "label": "Button URL",
               "description": "The destination URL when the button is clicked. Leave empty for a non-link button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -157,6 +165,7 @@
               "label": "Open in New Tab",
               "description": "Open the link in a new browser tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -185,6 +194,7 @@
               "label": "Add Nofollow",
               "description": "Append rel=\"nofollow\" to the link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -213,6 +223,7 @@
               "label": "Use Icon",
               "description": "Show an icon alongside the button text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -241,6 +252,7 @@
               "label": "Choose an Icon",
               "description": "Pick the icon to display alongside the button.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -257,6 +269,7 @@
               "label": "Icon Placement",
               "description": "Where the icon is placed relative to the button text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -291,6 +304,7 @@
               "label": "Reveal Icon on Hover",
               "description": "Hide the icon until the button is hovered.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -319,6 +333,10 @@
               "label": "Content Alignment",
               "description": "Horizontal alignment of the button within its container.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -380,6 +398,9 @@
               "label": "Icon Color",
               "description": "Color of the button icon.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -396,6 +417,9 @@
               "label": "Icon Size",
               "description": "Size of the button icon.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -423,6 +447,9 @@
               "label": "Icon Spacing",
               "description": "Gap between the icon and button text.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

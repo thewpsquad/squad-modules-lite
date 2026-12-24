@@ -189,7 +189,7 @@ class Testimonial_Item extends Module {
 			$author    = (string) ( $item['author'] ?? '' );
 			$role      = (string) ( $item['role'] ?? '' );
 			$company   = (string) ( $item['company'] ?? '' );
-			$avatar    = (string) ( $item['avatar'] ?? '' );
+			$avatar    = self::resolve_upload_url( $item['avatar'] ?? '' );
 			$alignment = (string) ( $item['alignment'] ?? 'left' );
 			$alignment = in_array( $alignment, array( 'left', 'center', 'right' ), true ) ? $alignment : 'left';
 

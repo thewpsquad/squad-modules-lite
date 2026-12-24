@@ -1,4 +1,10 @@
 == Upgrade Notice ==
+= 5.0.0 =
+A major release. The MetForm styler has been removed — it could not style an Elementor-rendered form, and had stopped registering against current MetForm. Three new form stylers (Everest Forms, Happyforms, weForms), Divi 5 caught up with the classic builder across seventeen modules, and the Visual Builder now shows what a saved page shows: every form styler's Design tab did nothing on the canvas before this, and two modules could not be edited there at all.
+
+= 4.6.2 =
+Restores the Divi 5 Visual Builder: all modules register again, their styles load, and the form stylers gained the field-grid, footer, select-field and per-field validation message controls alongside the other form fixes. Recommended for anyone using Divi 5.
+
 = 4.6.1 =
 Fixes two modules that could fail outright: Hover Box errored instead of rendering in the classic builder, and the Gravity Forms styler could stop the Divi 5 builder from loading a form. Also fixes Post Grid crashing pages when another plugin hooked its filters, and post elements rendering twice when Post Grid and Post Carousel were both enabled.
 

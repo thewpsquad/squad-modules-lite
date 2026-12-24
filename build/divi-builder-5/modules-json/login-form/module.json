@@ -17,16 +17,20 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +72,9 @@
               "description": "Choose the form layout.",
               "render": true,
               "priority": 10,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/select",
@@ -93,6 +100,7 @@
               "label": "Show Logo",
               "description": "Display the site logo above the form.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -111,6 +119,7 @@
               "label": "Show Title",
               "description": "Display a title above the form.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -129,6 +138,7 @@
               "label": "Title",
               "description": "The heading text displayed above the form.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -148,6 +158,7 @@
               "label": "Show Subtitle",
               "description": "Display a subtitle below the title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -166,6 +177,7 @@
               "label": "Subtitle",
               "description": "Optional subtitle text below the title.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -185,6 +197,7 @@
               "label": "Username Label",
               "description": "Label for the username / email field.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -204,6 +217,7 @@
               "label": "Password Label",
               "description": "Label for the password field.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -223,6 +237,7 @@
               "label": "Username Placeholder",
               "description": "Placeholder text for the username field.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -242,6 +257,7 @@
               "label": "Password Placeholder",
               "description": "Placeholder text for the password field.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -261,6 +277,7 @@
               "label": "Show Remember Me",
               "description": "Display the remember me checkbox.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -279,6 +296,7 @@
               "label": "Remember Me Label",
               "description": "Label for the remember me checkbox.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -298,6 +316,7 @@
               "label": "Show Forgot Password Link",
               "description": "Display a link to the lost password form.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -316,6 +335,7 @@
               "label": "Forgot Link Text",
               "description": "Text for the forgot password link.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -335,6 +355,7 @@
               "label": "Show Register Link",
               "description": "Display a link to the registration form.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -353,6 +374,7 @@
               "label": "Register Link Text",
               "description": "Text for the register link.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -372,6 +394,7 @@
               "label": "Button Text",
               "description": "Text for the login submit button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -391,6 +414,7 @@
               "label": "After Login URL",
               "description": "Redirect URL after successful login. Leave empty for default (Dashboard).",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },

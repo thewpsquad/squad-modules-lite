@@ -35,6 +35,98 @@ use function esc_html__;
 class Ninja_Forms extends Form_Styler {
 
 	/**
+	 * The field and textarea heights.
+	 *
+	 * Divi styles these fields natively, which covers everything except how tall they are —
+	 * there is no decoration that sets a height on a native field element. The classic builder
+	 * writes `height` and `line-height` on the single-line fields and `height` on the textarea,
+	 * and this does the same, on the classes Ninja Forms renders.
+	 *
+	 * The base's own declarations come first, so the checkbox and radio colour it emits for
+	 * every styler is not lost.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args The style arguments Divi passed.
+	 *
+	 * @return array<int, mixed>
+	 */
+	protected static function get_additional_styles( array $args ): array {
+		$styles  = parent::get_additional_styles( $args );
+		$attrs   = (array) ( $args['attrs'] ?? array() );
+		$content = $attrs['field']['innerContent'] ?? array();
+
+		if ( array() === (array) $content ) {
+			return $styles;
+		}
+
+		$elements = $args['elements'];
+		$order    = $args['orderClass'];
+
+		return array_merge(
+			$styles,
+			array(
+				$elements->style(
+					array(
+						'attrName'   => 'field',
+						'styleProps' => array(
+							'advancedStyles' => array(
+								array(
+									'componentName' => 'divi/common',
+									'props'         => array(
+										'selector'            => "{$order} .nf-field-element input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"button\"]), {$order} .nf-field-element select",
+										'attr'                => $content,
+										'declarationFunction' => static function ( $params ) {
+											$value  = (array) ( $params['attrValue'] ?? array() );
+											$height = self::squad_field_height( (string) ( $value['fieldHeight'] ?? '' ) );
+
+											// `line-height` too, as the classic builder does: a
+											// taller input leaves its text at the top otherwise.
+											return '' === $height ? '' : "height:{$height};line-height:{$height};";
+										},
+									),
+								),
+								array(
+									'componentName' => 'divi/common',
+									'props'         => array(
+										'selector'            => "{$order} .nf-field-element textarea",
+										'attr'                => $content,
+										'declarationFunction' => static function ( $params ) {
+											$value  = (array) ( $params['attrValue'] ?? array() );
+											$height = self::squad_field_height( (string) ( $value['textareaHeight'] ?? '' ) );
+
+											return '' === $height ? '' : "height:{$height};";
+										},
+									),
+								),
+							),
+						),
+					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * A height as a CSS length, treating a bare number as pixels.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value The stored value.
+	 *
+	 * @return string
+	 */
+	protected static function squad_field_height( string $value ): string {
+		$raw = trim( $value );
+
+		if ( 1 === preg_match( '/^\d+(\.\d+)?$/', $raw ) ) {
+			return "{$raw}px";
+		}
+
+		return self::sanitize_css_length( $raw );
+	}
+
+	/**
 	 * Relative path to the generated module.json metadata folder.
 	 *
 	 * @since 3.4.0

@@ -50,6 +50,7 @@
               "label": "Cells",
               "description": "One cell value per line. Maps to the parent columns in order.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -68,6 +69,7 @@
               "label": "Highlight Row",
               "description": "Visually emphasize this row.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

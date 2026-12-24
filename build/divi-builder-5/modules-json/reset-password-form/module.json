@@ -17,16 +17,20 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +72,9 @@
               "description": "Choose the form layout.",
               "render": true,
               "priority": 10,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/select",
@@ -90,6 +97,7 @@
               "label": "Show Logo",
               "description": "Display the site logo above the form.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -108,6 +116,7 @@
               "label": "Title",
               "description": "Heading text displayed above the form.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -127,6 +136,7 @@
               "label": "New Password Label",
               "description": "Label for the new password field.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -146,6 +156,7 @@
               "label": "Confirm Password Label",
               "description": "Label for the confirm password field.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -165,6 +176,7 @@
               "label": "Show Strength Meter",
               "description": "Display a password strength indicator.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -183,6 +195,7 @@
               "label": "Button Text",
               "description": "Text for the save password submit button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },

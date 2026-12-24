@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +68,7 @@
               "label": "Chart Type",
               "description": "The type of chart to render.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -80,50 +86,52 @@
                     "line": {
                       "label": "Line"
                     },
+                    "area": {
+                      "label": "Area"
+                    },
+                    "radar": {
+                      "label": "Radar"
+                    },
                     "pie": {
                       "label": "Pie"
                     },
                     "doughnut": {
                       "label": "Doughnut"
+                    },
+                    "polarArea": {
+                      "label": "Polar Area"
+                    },
+                    "scatter": {
+                      "label": "Scatter"
+                    },
+                    "bubble": {
+                      "label": "Bubble"
                     }
                   }
                 }
               }
             },
-            "labels": {
+            "data": {
               "groupSlug": "contentChart",
               "attrName": "chartsSettings.innerContent",
-              "subName": "labels",
-              "label": "Labels",
-              "description": "One label per line (the chart categories/axis).",
+              "subName": "data",
+              "label": "Data",
+              "description": "Edit chart categories and values. The first column is the category; every column after it is a series (for pie, doughnut and polar area, the value; for scatter and bubble, X, Y and size).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
               },
               "render": true,
-              "priority": 20,
+              "priority": 15,
               "component": {
                 "type": "field",
-                "name": "divi/textarea"
-              }
-            },
-            "datasets": {
-              "groupSlug": "contentChart",
-              "attrName": "chartsSettings.innerContent",
-              "subName": "datasets",
-              "label": "Datasets",
-              "description": "One dataset per line as \"Name: v1,v2,v3\".",
-              "features": {
-                "responsive": false,
-                "hover": false,
-                "sticky": false
-              },
-              "render": true,
-              "priority": 30,
-              "component": {
-                "type": "field",
-                "name": "divi/textarea"
+                "name": "divi/table-editor",
+                "props": {
+                  "allowVerticalScroll": false,
+                  "minColumns": 2
+                }
               }
             },
             "colors": {
@@ -131,14 +139,53 @@
               "attrName": "chartsSettings.innerContent",
               "subName": "colors",
               "label": "Custom Colors",
-              "description": "Optional. One color per line; falls back to the default palette when empty.",
+              "description": "Optional. One color per line; falls back to the default palette when empty. A colour set on a table row or column wins over this.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
               },
               "render": true,
               "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/textarea"
+              }
+            },
+            "labels": {
+              "groupSlug": "contentLegacyData",
+              "attrName": "chartsSettings.innerContent",
+              "subName": "labels",
+              "label": "Labels",
+              "description": "One label per line. Kept from before the Data table existed; the table wins once it holds anything.",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/textarea"
+              }
+            },
+            "datasets": {
+              "groupSlug": "contentLegacyData",
+              "attrName": "chartsSettings.innerContent",
+              "subName": "datasets",
+              "label": "Datasets",
+              "description": "One dataset per line as \"Name: v1,v2,v3\". Kept from before the Data table existed; the table wins once it holds anything.",
+              "features": {
+                "preset": "content",
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
               "component": {
                 "type": "field",
                 "name": "divi/textarea"
@@ -151,6 +198,7 @@
               "label": "Chart Title",
               "description": "Optional title shown above the chart.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -169,6 +217,7 @@
               "label": "Show Legend",
               "description": "Display the chart legend.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -187,6 +236,7 @@
               "label": "Show Grid",
               "description": "Display the grid lines (bar/line charts).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -205,6 +255,7 @@
               "label": "Begin At Zero",
               "description": "Force the value axis to start at zero (bar/line charts).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -223,6 +274,7 @@
               "label": "Animate On Scroll",
               "description": "Defer the chart animation until it scrolls into view.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -241,6 +293,7 @@
               "label": "Chart Height",
               "description": "Height of the chart canvas in pixels.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -266,6 +319,7 @@
               "label": "Border Width",
               "description": "Width of the dataset borders.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -292,8 +346,8 @@
           "desktop": {
             "value": {
               "chartType": "bar",
-              "labels": "Q1\nQ2\nQ3\nQ4",
-              "datasets": "Sales: 12,19,3,5",
+              "labels": "",
+              "datasets": "",
               "colors": "",
               "showLegend": "on",
               "showGrid": "on",
@@ -331,6 +385,18 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Options"
+          }
+        }
+      },
+      "contentLegacyData": {
+        "panel": "content",
+        "priority": 30,
+        "groupName": "chartsSettings",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Data (Legacy Text)"
           }
         }
       }

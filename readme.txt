@@ -5,40 +5,40 @@ Tags: divi, divi 5, divi builder, divi modules, divi addons
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 4.6.2
+Stable tag: 5.0.0
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
-65 free Divi modules + 8 extensions — the largest free Divi library, all native in the Divi 5 Visual Builder and Divi 4. Nothing to migrate.
+67 free Divi modules + 8 extensions — the largest free Divi library, all native in the Divi 5 Visual Builder and Divi 4. Nothing to migrate.
 
 == Description ==
 
-**Squad Modules Lite** is the most complete free Divi module pack built for **Divi 5**. It adds **65 free modules and 8 extensions** — all 65 run *natively* inside the Divi 5 Visual Builder (Block API), and all 65 also run in the classic Divi 4 builder. Install once, build in either version — your existing pages keep working and new ones get the full Divi 5 experience.
+**Squad Modules Lite** is the most complete free Divi module pack built for **Divi 5**. It adds **67 free modules and 8 extensions** — all 67 run *natively* inside the Divi 5 Visual Builder (Block API), and all 67 also run in the classic Divi 4 builder. Install once, build in either version — your existing pages keep working and new ones get the full Divi 5 experience.
 
 [View all modules →](https://squadmodules.com/modules?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink) | [Upgrade to Pro](https://squadmodules.com/pricing?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink)
 
-Trusted by Divi builders worldwide and actively maintained — with frequent security patches, new modules, and fast compatibility updates for new Divi releases. The free library now spans 65 modules — more than any other free Divi pack — and every one of them runs in both the Divi 5 Visual Builder and the classic Divi 4 builder.
+Trusted by Divi builders worldwide and actively maintained — with frequent security patches, new modules, and fast compatibility updates for new Divi releases. The free library now spans 67 modules — more than any other free Divi pack — and every one of them runs in both the Divi 5 Visual Builder and the classic Divi 4 builder.
 
 **Why Squad Modules?**
 
-- **Truly Divi 5 native — all 65 modules** — every single module is a first-class Block API citizen with full Visual Builder support, live preview, and design controls. Not a handful of modules, not "static modules only" — the entire library runs natively in Divi 5.
-- **The largest free module library** — 65 free modules across 6 categories, more than any other free Divi module pack, with no feature paywalls on the free set.
+- **Truly Divi 5 native — all 67 modules** — every single module is a first-class Block API citizen with full Visual Builder support, live preview, and design controls. Not a handful of modules, not "static modules only" — the entire library runs natively in Divi 5.
+- **The largest free module library** — 67 free modules across 6 categories, more than any other free Divi module pack, with no feature paywalls on the free set.
 - **Free where other packs charge** — Countdown Timer, Timeline, Data / Comparison Table, Charts, Floating Chat Button, Reading Progress Bar, Image Hotspots, Image Accordion, Step Flow, Text Effects, and Comparison List are Pro-only in most Divi add-ons. Squad ships all eleven free, with no paywall.
-- **Divi 4 supported, zero migration** — all 65 modules also run in the classic Divi 4 builder. Pages built in Divi 4 stay in Divi 4; new Divi 5 pages use the native modules. No migration, no broken layouts, no conversion step.
+- **Divi 4 supported, zero migration** — all 67 modules also run in the classic Divi 4 builder. Pages built in Divi 4 stay in Divi 4; new Divi 5 pages use the native modules. No migration, no broken layouts, no conversion step.
 - **8 free extensions** — site-wide helpers that aren't modules: post duplication, Divi Library shortcodes, login-page branding, font/SVG/JSON uploads, and more.
 - **Per-module asset loading — zero bloat** — CSS and JavaScript load per module, only on the pages where a module is actually used. Disable a module and it adds **zero CSS and zero JavaScript** to your site. No single global bundle loaded on every page — Squad loads only what a page uses, so Core Web Vitals stay clean.
 - **Accessibility-minded** — interactive modules ship keyboard navigation, ARIA roles, and focus management (Advanced Tabs, Image Accordion, Image Hotspots, Before/After Slider, and more), so your layouts stay usable for keyboard and screen-reader visitors.
-- **Form stylers for 9 plugins** — natively style Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Forminator, Formidable, MetForm, and SureForms — no custom CSS.
+- **Form stylers for 11 plugins** — natively style Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Fluent Forms, Forminator, Formidable, SureForms, Everest Forms, Happyforms and weForms — no custom CSS.
 - **Maintained and secure** — frequent security patches, Divi compatibility updates, and new modules. WPML-ready and translation-ready out of the box.
 
 **How Squad Modules compares to other free Divi module packs:**
 
-- **More modules, no paywall** — most free Divi packs ship around 20 modules and gate the popular ones (countdown, charts, timeline, chat button) behind Pro. Squad ships **65 free**, with none of them paywalled.
-- **Every module native in Divi 5** — most packs advertise "Divi 5 support" for a subset of static modules. Squad runs **all 65 natively** in the Divi 5 Visual Builder via the Block API, with full live preview and design controls.
+- **More modules, no paywall** — most free Divi packs ship around 20 modules and gate the popular ones (countdown, charts, timeline, chat button) behind Pro. Squad ships **67 free**, with none of them paywalled.
+- **Every module native in Divi 5** — most packs advertise "Divi 5 support" for a subset of static modules. Squad runs **all 67 natively** in the Divi 5 Visual Builder via the Block API, with full live preview and design controls.
 - **Loads only what a page uses** — most packs load one global bundle on every page. Squad loads assets **per module, on demand**, so pages stay light.
-- **Divi 4 too, nothing to migrate** — all 65 modules also run in the classic Divi 4 builder; existing pages keep working.
+- **Divi 4 too, nothing to migrate** — all 67 modules also run in the classic Divi 4 builder; existing pages keep working.
 
-**Switching from another pack?** Squad covers the most-used modules from popular free add-ons — team member, testimonial, pricing table, icon box, advanced tabs, flip box, before/after slider, dividers, typing text, gradient text, business hours, image carousel, Lottie, post grid, and the 9 form stylers — plus the modules those packs charge for: countdown timer, timeline, data/comparison table, charts, floating chat button, reading progress bar, image hotspots, image accordion, step flow, text effects, and comparison list.
+**Switching from another pack?** Squad covers the most-used modules from popular free add-ons — team member, testimonial, pricing table, icon box, advanced tabs, flip box, before/after slider, dividers, typing text, gradient text, business hours, image carousel, Lottie, post grid, and the 11 form stylers — plus the modules those packs charge for: countdown timer, timeline, data/comparison table, charts, floating chat button, reading progress bar, image hotspots, image accordion, step flow, text effects, and comparison list.
 
 ---
 
@@ -106,7 +106,7 @@ Trusted by Divi builders worldwide and actively maintained — with frequent sec
 - **Step Flow** — numbered process/how-it-works steps with icon, image, or number markers, vertical or horizontal orientation, connector styling, and scroll-triggered reveal; repeatable child steps.
 - **Comparison List** — feature checklist with three per-row states (included, excluded, neutral), each state's icon set from a Divi icon picker plus color, responsive columns, row dividers and zebra rows, and free-form nested content per row; repeatable child rows. Completes the comparison trio with Pricing Table and Data Table.
 
-**Form Styler Modules (9)**
+**Form Styler Modules (11)**
 
 Style every popular form plugin natively from the Divi builder — colors, fonts, spacing, borders, and focus states — with no custom CSS required.
 
@@ -117,8 +117,10 @@ Style every popular form plugin natively from the Divi builder — colors, fonts
 - Fluent Forms
 - Forminator
 - Formidable Forms
-- MetForm
 - SureForms
+- Everest Forms
+- Happyforms
+- weForms
 
 **Auth Modules (4)**
 
@@ -146,7 +148,7 @@ Replace the default WordPress login screens with fully branded, Divi-styled page
 
 **Upgrade to Squad Modules Pro**
 
-Already shipping with 65 free modules — Pro adds **30+ premium modules and extensions** for advanced layouts and dynamic content, all with the same native Divi 5 + Divi 4 support. Flagship Pro modules include:
+Already shipping with 67 free modules — Pro adds **30+ premium modules and extensions** for advanced layouts and dynamic content, all with the same native Divi 5 + Divi 4 support. Flagship Pro modules include:
 
 - **Advanced List** — build rich, fully-styled structured lists from any content, with repeatable items.
 - **Advanced Blurb** — feature blocks with advanced icon, image, and badge styling (regular + fullwidth).
@@ -217,7 +219,7 @@ Other free plugins by the same author, all on WordPress.org.
 Version 4.5.0 is a quality release. It fixes a long list of controls that appeared to work but had no effect: Logo Grid and Logo Carousel settings (columns, gap, logo sizing, hover effects) never reached the front end in Divi 5, the Inline Content module produced no output at all in Divi 4, and heading-level controls in several modules changed the text size without changing the heading tag. Divi 4 parent modules also render nested child modules correctly again under the latest Divi. Some pages will look slightly different where a previously-dead control now applies — that is the fix. No migration is needed; existing pages keep working.
 
 **Is Squad Modules Lite free?**
-Yes, completely free with no feature limits on the 65 included modules. [Squad Modules Pro](https://squadmodules.com/pricing?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink) adds 30+ premium modules.
+Yes, completely free with no feature limits on the 67 included modules. [Squad Modules Pro](https://squadmodules.com/pricing?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink) adds 30+ premium modules.
 
 **Do I need the Divi theme or Divi Builder to use this plugin?**
 Yes. Squad Modules extends Divi, so you need the Divi theme, the Extra theme, or the Divi Builder plugin (4.14 or higher, including Divi 5) installed and active. It does not work as a standalone page builder.
@@ -226,7 +228,7 @@ Yes. Squad Modules extends Divi, so you need the Divi theme, the Extra theme, or
 No. Only the modules and extensions you enable load assets on the front end — everything you disable adds zero CSS or JavaScript. Assets are scoped per module, so a page only loads what it actually uses. You can toggle anything off from the dashboard to keep your site lean.
 
 **How is Squad Modules different from other free Divi module packs?**
-Two things: scale and Divi 5 readiness. Squad Modules ships 65 free modules — the largest free Divi module library — and *every* one of them runs natively in the Divi 5 Visual Builder via the Block API, not just a subset of "static" modules. You also keep full Divi 4 support in the same plugin, with nothing to migrate.
+Two things: scale and Divi 5 readiness. Squad Modules ships 67 free modules — the largest free Divi module library — and *every* one of them runs natively in the Divi 5 Visual Builder via the Block API, not just a subset of "static" modules. You also keep full Divi 4 support in the same plugin, with nothing to migrate.
 
 **Can I switch from another Divi modules plugin without rebuilding my pages?**
 Squad Modules installs alongside your current setup, so you can adopt its modules gradually. Pages built with another plugin's modules are unaffected. We recommend backing up before any major change, then rebuilding sections with Squad modules at your own pace.
@@ -234,8 +236,8 @@ Squad Modules installs alongside your current setup, so you can adopt its module
 **Does it work with Divi 5 and the new Visual Builder?**
 Yes. Every module runs as a native Divi 5 Block API module with full Visual Builder support — live preview, design controls, and frontend output. Divi 4 builder support is also fully maintained.
 
-**Are all 65 modules available in both Divi 4 and Divi 5?**
-Yes. All 65 modules run natively in the Divi 5 Visual Builder and all 65 also run in the classic Divi 4 builder. Post Carousel was the last Divi 5-exclusive module; it gained Divi 4 support in 4.6.0.
+**Are all 67 modules available in both Divi 4 and Divi 5?**
+Yes. All 67 modules run natively in the Divi 5 Visual Builder and all 67 also run in the classic Divi 4 builder. Post Carousel was the last Divi 5-exclusive module; it gained Divi 4 support in 4.6.0.
 
 **Do I need to migrate anything when switching from Divi 4 to Divi 5?**
 No. The same plugin handles both builders. Pages built in Divi 4 keep working in Divi 4; new pages built in Divi 5 use the native Divi 5 modules. Nothing to migrate or convert.
@@ -265,13 +267,16 @@ Free: [WordPress.org support forum](https://wordpress.org/support/plugin/squad-m
 1. Flip Box (Divi 5) — cards that flip on hover with image, title, subtitle, body, and CTA; rotate, slide, zoom, fade, open, and diagonal animation types.
 2. Before / After Slider — drag-handle image comparison with horizontal and vertical orientations.
 3. Post Grid — filterable blog grid with 16 element types, ACF support, numbered pagination, and AJAX load more.
-4. Form Stylers — native Divi design controls for Contact Form 7, WPForms, Gravity Forms, Ninja Forms, and 5 more form plugins.
+4. Form Stylers — native Divi design controls for Contact Form 7, WPForms, Gravity Forms, Ninja Forms, and 7 more form plugins.
 5. Image Carousel — touch-friendly image carousel with captions, autoplay, loop, and lightbox.
 6. Lottie Animation — JSON animations with play/pause/loop controls embedded directly in the Divi builder.
 7. Typing Text — animated typewriter headline with custom word list, speed, cursor style, and colors.
 8. Login Experience — fully branded wp-login.php replacement built with Divi modules (Login Form, Register Form, Lost Password, Reset Password).
 
 == Upgrade Notice ==
+= 5.0.0 =
+A major release. The MetForm styler has been removed — it could not style an Elementor-rendered form, and had stopped registering against current MetForm. Three new form stylers (Everest Forms, Happyforms, weForms), Divi 5 caught up with the classic builder across seventeen modules, and the Visual Builder now shows what a saved page shows: every form styler's Design tab did nothing on the canvas before this, and two modules could not be edited there at all.
+
 = 4.6.2 =
 Restores the Divi 5 Visual Builder: all modules register again, their styles load, and the form stylers gained the field-grid, footer, select-field and per-field validation message controls alongside the other form fixes. Recommended for anyone using Divi 5.
 
@@ -280,30 +285,6 @@ Fixes two modules that could fail outright: Hover Box errored instead of renderi
 
 = 4.6.0 =
 Feature release: Post Carousel now works in the classic Divi builder as well as the Divi 5 Visual Builder — it was previously Divi 5 only, which is why enabling it appeared to do nothing. Also fixes heading tags being silently changed when a Divi 4 layout is converted to Divi 5, and restores the uninstall cleanup, which had never actually shipped. No migration; existing pages keep working.
-
-= 4.5.0 =
-Quality release: fixes a long list of controls that looked like they worked but did nothing. Divi 5 modules now deliver their design CSS through Divi's own style pipeline, which also revives Logo Grid and Logo Carousel settings (columns, gap, logo sizing, hover effects) that had never applied on the front end. Divi 4 gets a working Inline Content module, correct heading-level controls, and many repaired settings. Some pages will look slightly different where a previously-dead control now takes effect — that is the fix. No migration required.
-
-= 4.4.1 =
-Maintenance release: fixes a possible blank-screen fatal in wp-admin, adds security hardening (URL escaping, safe new-tab links), confirms Divi 5.9.0 compatibility, and improves multisite uninstall cleanup. Recommended for all users.
-
-= 4.4.0 =
-Feature release: 4 new free modules — Image Accordion, Step Flow, Text Effects, and Comparison List — each native in both the Divi 5 Visual Builder and the classic Divi 4 builder. This completes Wave 3 and brings the free library to 65 modules, the largest of any free Divi pack. Pure CSS, per-page assets, no added JavaScript. No migration; existing pages keep working.
-
-= 4.3.1 =
-Patch: all 61 modules now show the correct icon in the Divi 5 Visual Builder, several VB settings panels are fixed, and a packaging issue is resolved. No migration; existing pages keep working.
-
-= 4.3.0 =
-Feature release: 7 new free modules — Countdown Timer, Timeline, Data / Comparison Table, Charts, Floating Chat Button, Reading Progress Bar, and Image Hotspots — features other Divi packs charge for, each native in both the Divi 5 Visual Builder and the classic Divi 4 builder. The free library now has 61 modules. Chart.js loads only on pages with a Charts module. No migration; existing pages keep working.
-
-= 4.2.0 =
-Feature release: 5 new free modules — Team Member, Testimonial, Pricing Table, Icon Box, and Advanced Tabs — each native in both the Divi 5 Visual Builder and the classic Divi 4 builder. The free library now has 54 modules, the largest of any free Divi pack. No migration; existing pages keep working.
-
-= 4.1.1 =
-Security and bug-fix patch: resolves XSS and CSS injection vulnerabilities in multiple Divi 4 and Divi 5 modules, fixes output-buffer leaks in auth form modules, corrects wrong CSS selectors and inverted form conditions, and improves Visual Builder previews for 9 Divi 5 modules.
-
-= 4.1.0 =
-Feature release: a rebuilt React admin dashboard (live stats, module/extension management, dark mode) and 15 new modules including Social Share, Table of Contents, Number Counter, Advanced Button, Hover Box, Animated Heading, Image Carousel, and Logo Grid. The admin page slug changed from "divi_squad_dashboard" to "divi_squad"; old bookmarks are redirected automatically. Divi 4 and Divi 5 builder support continue unchanged.
 
 == External Services ==
 
@@ -325,6 +306,47 @@ to WhatsApp, not your server.
 Terms: https://freemius.com/terms — Privacy: https://freemius.com/privacy
 
 == Changelog ==
+= 5.0.0 (22-08-2026) =
+
+**Breaking:**
+- The MetForm form styler has been removed. MetForm builds its forms for Elementor, so a MetForm form in a Divi page is an Elementor document with its own per-form CSS that the styler could not win against, and its fields are Elementor widgets rather than form fields. The module had also stopped registering against current MetForm. It was off by default, so this only affects sites that turned it on.
+
+**New:**
+- Form stylers for **Everest Forms**, **Happyforms** and **weForms**, in both builders — bringing the library to 67 modules and 11 form stylers.
+- Every module now carries an icon drawn for it, and the eleven form stylers show their plugin's own brand mark.
+- Post Grid and Post Carousel show real posts while you edit, and let you pick categories and tags from a list instead of typing comma-separated IDs.
+- The form stylers show the real form in the Visual Builder, drawn by the same code that renders it on the page.
+- Charts are authored in a data table rather than three text boxes that had to agree with each other.
+- Divi 5 modules gained four option groups Divi provides for its own modules — Interactions, Scroll Effects, Sticky and Transform — plus the module-level Link option on 39 modules.
+- Divi 5 caught up with the classic builder across seventeen modules. Advanced Divider, Flip Box, Typing Text, Dual Button, Post Grid's Load More, Business Hours, Post Reading Time and the form stylers all gained settings that existed in Divi 4 and had no counterpart, including per-side element styling, text fill and clipping, icon layout, divider lines, and hover-revealed and image button icons.
+- Every form styler can colour and size its checkboxes and radios, and seven more can style the message shown against a field that failed validation.
+- The Checkbox and Radio size setting now actually resizes the control.
+- The Forgot Password and Reset Password switches on the Extensions page now do something.
+
+**Bug fixes:**
+- Every form styler's Design tab did nothing in the Visual Builder. A module renders its CSS twice — once for a saved page, once for the builder's canvas — and the canvas rendered only the module's own group, so of Gravity Forms' 33 design groups the builder drew one. Colours, typography, spacing, buttons and messages were visible only after saving. Seventeen further modules had the same split, and the reverse case left thirteen modules' settings off the page entirely.
+- Advanced Button and Hover Box could not be used in the Visual Builder at all: both were replaced by Divi's error panel, so neither could be placed, selected or edited, while a saved page rendered them correctly.
+- A module's own links ignored every typography and colour setting. A shared reset marked seven properties `!important` on every link inside a module, which beats specificity, so on the 13 modules using it any setting for a link-based element did nothing.
+- Twenty-two of the Gravity Forms styler's thirty-one design sections produced no CSS at all, and several others were overruled by the plugin's own default styling or painted elements belonging to another section.
+- Forms styled by this plugin reached visitors unstyled, because the form plugin's own stylesheet was loaded only while the Visual Builder was open.
+- Converting a page from the classic builder dropped settings the modules already had, and turned icons, spacings, ratings, colours and flip directions into shapes Divi 5 does not read.
+- Dynamic content — a post title in a button, an author name in a heading — printed its raw placeholder instead of the value, on the page and in the builder.
+- Images, Lottie files, videos and icons chosen in a Divi 5 module could render as the literal word "Array".
+- Applying a saved preset to a Divi 5 module could overwrite text, links and images on the module you applied it to, and a preset saved from a form styler applied its button styling twice.
+- Post Grid and Post Carousel filtered by one tag when several were chosen and showed every post when set to the current category; Post Grid's Load More button never appeared at all.
+- The Divi 5 Star Rating always wrote an `<h2>`, breaking heading order, and the Number Counter gave its image an empty alt attribute with no way to set one.
+- Duplicating a post kept only the first value of any meta field stored across several rows.
+- Uploading an SVG consisting only of a DOCTYPE declaration reached the XML parser as an empty string.
+- Ninety-nine design settings across twenty-nine modules were filed as content rather than design, so presets and Copy Module Styles carried the wrong things.
+- Eight classic-builder modules and four Visual Builder previews drew something other than their content, and a form styler that hit an error vanished from the builder with no explanation.
+
+**Internal:**
+- The JavaScript side of the build is now checked in CI: ESLint, Stylelint, the type check and Jest all run, none of which ran before. Stylelint went from 958 errors to zero and ESLint from 320 problems to zero.
+- The type check had been passing while examining no code at all, and fifteen JavaScript test suites had been failing to compile rather than failing to pass.
+- Five suites now render the modules rather than reading their metadata, and the design suites ask the browser which rule won rather than trusting the emitted CSS.
+- Fifty development dependencies are gone from the install, and the toolchain no longer straddles two major versions of Babel.
+- The compatibility layer kept for the class names retired in 3.3.3 has been removed.
+
 = 4.6.2 (15-08-2026) =
 
 **New:**
@@ -380,171 +402,5 @@ Terms: https://freemius.com/terms — Privacy: https://freemius.com/privacy
 - Coding standards now check the module code. A pattern intended to skip `node_modules` was also skipping every Divi module, leaving 189 of 327 PHP files unchecked; the 522 issues that surfaced are fixed, including two double-escaped values in the login and lost-password forms.
 - Divi modules can now be built inside the test suite, so field definitions are actually executed rather than only inspected. This immediately caught the button-field defect above.
 
-= 4.5.0 (08-08-2026) =
 
-**Bug fixes:**
-- Divi 4 parent modules now render their child shortcodes correctly under the latest Divi, fixing timelines and other nested modules that showed raw `[disq_*]` text on the front end and in preview.
-- Inline Content: the Divi 4 item module had no settings and produced no output, so the whole module was blank. It now renders all five content types (text, icon, image, button, divider) and matches the Divi 5 output exactly.
-- Logo Grid and Logo Carousel: column count, gap, logo sizing and every hover effect (grayscale, opacity, zoom) never reached the page in Divi 5. They now apply.
-- Image Mask: the Divi 5 decoration layers rendered with no fill colour.
-- Social Share: every share button linked to an empty target, "Icon + Text" never showed labels, and a second module on the page inherited the first one's link.
-- Heading level controls in Social Share, Step Flow and Team Member changed the text size but never the heading tag, producing a document outline the author did not choose.
-- Post Grid: the Advanced Custom Field element bypassed ACF's own value formatting; the Comments "Before Text" setting was permanently empty; pagination labels containing `&` were double-escaped.
-- Dual Button: the alignment control did nothing in vertical layout.
-- Star Rating: the default star size was ignored, and the review schema markup was malformed.
-- Author Box: choosing the SPAN tag silently rendered an H4; avatar alt text was double-escaped.
-- Divider, Business Hours, Flip Box: heading tag settings could resolve to an empty value and remove the element entirely.
-- Timeline Item and Logo Carousel Item: border and radius settings never appeared in the builder.
-- Lottie, Business Hours, Post Reading Time, Image Mask: several settings targeted elements the modules never output, so they had no effect.
-- Google Maps (Divi 5): the module script was not enqueued and errors were silent.
-- Contact Form 7, Fluent Forms, Formidable, Forminator, Gravity Forms, Ninja Forms, MetForm, SureForms, WPForms: a module added without a form selected produced a PHP warning; the Field Label typography control had no effect; Ninja Forms fired the wrong hook.
-
-**Security:**
-- Gradient Text and Glitch Text now validate the wrapper tag and effect name against a strict allowlist instead of trusting the stored value.
-- Flip Box buttons that open in a new tab include `rel="noopener"`.
-- REST endpoints no longer return raw exception messages.
-- Extensions that are disabled can no longer load because of a faulty guard.
-
-**Improvements:**
-- Divi 5 modules now register their per-instance CSS through Divi's native style pipeline instead of writing an inline `<style>` tag per module, so the CSS takes part in Divi's critical-CSS and deduplication.
-- Design settings that are marked responsive now work on tablet and phone, where previously only the desktop value was ever used.
-- New v4 plugin icon and icon set.
-- Accessibility: decorative icons are hidden from screen readers, icon-only video triggers have labels, and empty avatar wrappers are no longer emitted.
-
-= 4.4.1 (14-07-2026) =
-
-**Security:**
-- Breadcrumbs schema output now escapes the home URL with `esc_url()`.
-- Visual Builder button previews add `rel="noopener noreferrer"` to links that open in a new tab.
-- Hardened admin-script JSON parsing against malformed data.
-
-**Bug fixes:**
-- Fixed a fatal error that could leave WordPress admin pages blank when another plugin passed a non-string value through the admin footer text filter (a strict return-type mismatch on PHP 8).
-
-**Improvements:**
-- Confirmed compatibility with Divi 5.9.0.
-- Network-aware uninstall now removes plugin data across all sites when the plugin is uninstalled on a multisite network.
-
-= 4.4.0 (03-07-2026) =
-
-**New Modules — (Wave 3: breadth fill, native in both builders):**
-- **Image Accordion** — horizontal and vertical expanding image panels, hover or click triggers, responsive collapse, and free-form nested-module content per panel; repeatable child items.
-- **Step Flow** — numbered process steps with icon / image / number markers, vertical or horizontal orientation, connector styling, and scroll-triggered reveal; repeatable child steps.
-- **Text Effects** — trendy typography effects: image-mask (image-fill) text, text stroke / outline, and animated gradient fill; reuses the existing gradient/glitch text-effect infrastructure.
-- **Comparison List** — feature checklist with three per-row states (included / excluded / neutral), each state's icon set via a Divi icon-picker plus colour; responsive columns, row divider and zebra rows, and nested content per row; repeatable child rows. Completes the "comparison" trio with the shipped Pricing Table and Data Table.
-
-**Improvements:**
-- The free module library grows to 65 modules — 64 run in both Divi 5 and Divi 4 (Post Carousel remains Divi 5-only), completing Wave 3 of the free-module roadmap.
-- Every new module loads its assets per-page (no global bloat) and is pure CSS with no added frontend JavaScript.
-- Extended WPML String Translation config to cover every module's translatable attributes, backfilling 18 modules (Wave 3 plus the Wave 2 set) that were missing entries.
-
-= 4.3.1 (30-06-2026) =
-
-**Improvements:**
-- All 61 modules now display their correct icon in the Divi 5 Visual Builder module palette.
-- Improved stability and consistency of all modules in the Divi 5 Visual Builder.
-
-**Bug fixes:**
-- Fixed several Divi 5 module settings panels that could show blank or incorrect controls in the Visual Builder.
-- Fixed module decoration settings (fonts, background, design) for modules where they were not applying correctly in Divi 5.
-- Fixed a packaging issue where required plugin files could be missing from the downloaded zip in some environments.
-- Hardened all PHP files against edge-case loading issues on non-standard WordPress setups.
-
-= 4.3.0 (24-06-2026) =
-
-**New Modules — (modules other Divi packs charge for):**
-- **Countdown Timer** — evergreen and fixed-date modes, on-expiry actions (hide/redirect/show message), timezone-aware, no external JS.
-- **Timeline** — vertical and horizontal orientation, alternating/one-side layouts, scroll-triggered reveal, icon/image/number markers; repeatable child items.
-- **Data / Comparison Table** — responsive (stack/scroll), highlight column/row, sticky header, optional client-side sort, ribbon and CSV-style paste; repeatable child rows.
-- **Charts** — Bar / Line / Pie / Doughnut in one module (Chart.js), multi-dataset, animate-on-scroll, accessible canvas. Chart.js loads only when a chart is present.
-- **Floating Chat Button** — WhatsApp / Telegram / Messenger / phone / email / custom deep links, online-hours scheduling, prefilled messages; GDPR-friendly, no third-party script; repeatable child channels.
-- **Reading Progress Bar** — top/bottom bar or corner ring, per-content-area target, color/gradient, hide-on-complete. Tiny footprint.
-- **Image Hotspots** — unlimited percentage-positioned pins with tooltips, dot/icon/number markers, hover or click trigger, keyboard-accessible; repeatable child pins.
-
-**Improvements:**
-- The free module library grows to 61 modules — 60 run in both Divi 5 and Divi 4 (Post Carousel remains Divi 5-only).
-- Adds Chart.js as a per-page vendor dependency, enqueued only when a Charts module renders.
-- Extended WPML String Translation config for every new module's translatable attributes.
-
-= 4.2.0 (20-06-2026) =
-
-**New Modules:**
-- **Team Member** — team/staff cards with photo, role, bio, social links and schema.org `Person` markup; repeatable child items.
-- **Testimonial** — customer reviews with avatar, rating, name/role and schema.org `Review` markup; repeatable child items.
-- **Pricing Table** — responsive pricing plans with featured-column highlight, ribbon, tick/cross feature lists, CTA button and per-plan accent + button text colours; repeatable child items.
-- **Icon Box** — blurb-style box pairing an icon, image or Lottie animation with a title, content, optional badge and a clickable box link, with top/left/right layouts.
-- **Advanced Tabs** — tabbed content with horizontal / vertical layouts, mobile-accordion mode, icon tabs, URL-hash deep-linking and full keyboard/ARIA support; repeatable child Tab items.
-
-**Improvements:**
-- The free module library grows to 54 modules — the largest of any free Divi pack — with 53 running in both Divi 5 and Divi 4 (Post Carousel remains Divi 5-only).
-- Extended WPML String Translation config for every new module's translatable attributes.
-
-= 4.1.1 (19-06-2026) =
-
-**Security:**
-- Fixed XSS in Typing Text (D4) — `text_element_tag` prop was used as a raw HTML tag name without allowlist validation; `wp_kses_post()` on a plain string like `script` does not strip it.
-- Fixed CSS injection in Image Gallery (D4) — `esc_attr()` on CSS custom-property values does not strip `;`; replaced with `absint()` and `sanitize_css_length()`.
-- Fixed CSS injection in Image Mask (D5) — decoration layer fill color written into a `<style>` block via `esc_attr()` instead of `sanitize_css_background()`.
-- Fixed CSS injection in Post Grid (D5) — gap CSS custom property value not length-validated before insertion.
-- Fixed CSS injection in Video Popup, Image Mask (D4) — color and transform values interpolated into `set_style()` declarations without sanitization.
-- Fixed CSS injection in Gradient Text, Skill Bar, Divider (D5) — missing semicolons in declarations and wrong escape function in class attributes.
-- Fixed XSS across 9 D4 modules (Scrolling Text, Dual Button, Drop Cap Text, Advanced Button, Table of Contents, Text Highlighter, Drop Cap Text, Lottie, Glitch Text) — prop values used in HTML output without proper escaping.
-
-**Bug fixes:**
-- Fixed output-buffer leaks in all 4 Auth form modules (D4) — catch blocks returned without calling `ob_get_clean()`, leaking the open buffer on exceptions.
-- Fixed Forminator form condition (D4) — inverted `'' !== $form_html` meant the form never rendered; corrected to `'' === $form_html`.
-- Fixed Post Reading Time wrong toggle slug and broken CSS selector (D4).
-- Fixed Flip Box front button border applying to wrong slide (D4) and missing leading dots in several CSS selectors.
-- Fixed Video Popup icon opacity selector and wrong `use_overlay` default (D4).
-- Fixed Star Rating display type default and wrong font transition group (D4).
-- Fixed Post Grid Child `prop()` fallback typo `' off'` → `'off'` (D4).
-- Fixed ob_start leak in Post Grid and Ninja Forms catch blocks (D4).
-- Added missing `aria-hidden` on decorative elements in Breadcrumbs and Hover Box (D4).
-- Added missing image alt field to Number Counter (D4).
-- Added missing root CSS classes and fixed VB preview styles for 24 Divi 5 modules.
-- Fixed Skill Bar spacing selector and Post Grid load-more button style (D5).
-
-**Refactor:**
-- Consolidated `sanitize_css_background()` and `sanitize_css_length()` into the D4 and D5 abstract base classes — removed 43 identical private static copies across module files (-6,087 lines).
-
-= 4.1.0 (09-06-2026) =
-
-**New Modules:**
-- **Social Share** — share buttons for popular networks, fully server-rendered and CSS-only.
-- **Table of Contents** — auto-generated, anchor-linked contents from page headings.
-- **Number Counter** — animated count-up numbers with prefix/suffix and styling controls.
-- **Advanced Button** — richer button with dual icons, hover styles, and states.
-- **Text Highlighter** — animated highlight/underline effects for emphasis text.
-- **Inline Content** — mix text, icons, images, buttons, and dividers in a single flowing line.
-- **Hover Box** — reveal content on hover with CSS-only transitions.
-- **Animated Heading** — headlines with rotating/animated phrases.
-- **Floating Images** — decorative images with parallax-style floating motion.
-- **Image Reveal** — images that reveal on scroll or hover.
-- **Advanced Video** — styled video player with custom poster and overlay controls.
-- **Image Carousel** — touch-friendly image carousel with autoplay, loop, and effects.
-- **Logo Grid** — responsive grid/marquee of brand logos.
-- **Skill Bar** — animated progress/skill bars with labels and percentages.
-- **Author Box** — author bio block with avatar, social links, and layouts.
-
-**Admin Dashboard Redesign:**
-- Rebuilt the admin area as a modern React single-page app (Tailwind + shadcn) with a light/dark theme.
-- Live dashboard stats and a modules-by-category library breakdown.
-- Modules and Extensions management with search, category filters, bulk actions, and an unsaved-changes save bar.
-- What's New changelog timeline, real Freemius affiliate program terms and application status, and an Account screen with license activation and an anonymous-usage-sharing toggle.
-- Brand-aligned Freemius account, pricing, and affiliation pages.
-
-**Changes:**
-- Renamed the admin page slug from `divi_squad_dashboard` to `divi_squad`. Existing links and bookmarks to the old slug (including Freemius sub-pages) are permanently redirected to the new slug automatically.
-
-**Improvements:**
-- Reorganized the Divi 4 and Divi 5 builder source into a shared structure, consolidating cross-version Supports/Module helpers and the build shell.
-- Standardized PHP interface and class naming, and added per-module brand icons for the Divi 4 builder.
-- Generated an inline module-icon registry at build time for the admin app.
-- Expanded automated test coverage for the core and builder layers.
-
-**Bug Fixes:**
-- Fixed two fatal errors in the Inline Content module caused by method overrides incompatible with `ET_Builder_Element` (`render_button`, `render_image`).
-- Fixed the Modules/Extensions batch enable/disable save path and URL-unsafe category routes in the REST API.
-- Corrected the admin REST namespace, dashboard live-data mapping, and several admin styling regressions against wp-admin core CSS.
-
-[Read the full changelog →](https://squadmodules.com/changelog-lite/)
+Older releases are listed in `changelog.txt`, which ships with the plugin and is the full record.

@@ -128,8 +128,50 @@ class Post_Reading_Time extends Module {
 						array(
 							'attrName'   => 'module',
 							'styleProps' => array(
-								'disabledOn' => array(
+								'disabledOn'     => array(
 									'disabledModuleVisibility' => $settings['disabledModuleVisibility'] ?? null,
+								),
+								'advancedStyles' => array(
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .time-text-wrapper .time-text-container",
+											'attr'                => $attrs['content']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value     = (array) ( $params['attrValue'] ?? array() );
+												$alignment = (string) ( $value['timeHorizontalAlignment'] ?? '' );
+
+												return in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true )
+													? 'text-align: ' . $alignment . ';'
+													: '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											// Every text piece but the last, so the gap sits between
+											// them rather than trailing after the line.
+											'selector'            => "{$args['orderClass']} .time-text-wrapper .time-text-container .time-text-item:not(:last-child)",
+											'attr'                => $attrs['content']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = (array) ( $params['attrValue'] ?? array() );
+												$gap   = self::sanitize_css_length( (string) ( $value['timeTextGap'] ?? '' ) );
+
+												return '' !== $gap ? 'margin-right: ' . $gap . ';' : '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .time-text-wrapper .time-text-divider-element:before",
+											'attr'                => $attrs['content']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												return self::divider_declarations( $params['attrValue'] ?? array() );
+											},
+										),
+									),
 								),
 							),
 						)
@@ -193,11 +235,12 @@ class Post_Reading_Time extends Module {
 			$tag = self::sanitize_tag( (string) ( $inner['timeTextTag'] ?? 'div' ) );
 
 			$html = sprintf(
-				'<div class="time-text-wrapper et_pb_with_background"><%4$s class="time-text-container">%1$s%2$s%3$s</%4$s></div>',
+				'<div class="time-text-wrapper et_pb_with_background"><%4$s class="time-text-container">%1$s%2$s%3$s</%4$s>%5$s</div>',
 				$prefix,
 				$time_element,
 				$suffix,
-				$tag
+				$tag,
+				self::render_divider( $inner )
 			);
 
 			return DiviModule::render(
@@ -222,6 +265,136 @@ class Post_Reading_Time extends Module {
 		}
 	}
 
+	/**
+	 * The divider line, when it is asked for.
+	 *
+	 * The module's stylesheet has always drawn this — `.time-text-divider-element` takes the
+	 * shared divider mixin, which positions it and draws the line on a `::before`. What was
+	 * missing was the element itself: nothing in the Divi 5 render emitted it, so the styles had
+	 * nothing to apply to and the classic builder's seven divider settings had nowhere to go.
+	 *
+	 * The position is a class rather than a declaration, because that is what the mixin reads:
+	 * it offers `top` and `center` and treats anything else as the default.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $inner The module's content attributes.
+	 *
+	 * @return string The markup, or an empty string when the divider is switched off.
+	 */
+	protected static function render_divider( array $inner ): string {
+		if ( 'on' !== ( $inner['showDivider'] ?? 'off' ) ) {
+			return '';
+		}
+
+		$position = (string) ( $inner['dividerPosition'] ?? 'bottom' );
+		$position = in_array( $position, array( 'top', 'center', 'bottom' ), true ) ? $position : 'bottom';
+
+		return sprintf(
+			'<span class="time-text-item time-text-divider-element %s"></span>',
+			esc_attr( $position )
+		);
+	}
+
+	/**
+	 * How the divider line looks.
+	 *
+	 * The line is drawn on the element's `::before`, which is where the classic builder writes
+	 * these too — a border on the element itself would sit around the whole thing rather than
+	 * being the line.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param mixed $value The module's content attributes.
+	 *
+	 * @return string The declarations, or an empty string.
+	 */
+	protected static function divider_declarations( $value ): string {
+		$inner = (array) $value;
+
+		if ( 'on' !== ( $inner['showDivider'] ?? 'off' ) ) {
+			return '';
+		}
+
+		$declarations = '';
+		$colour       = self::divider_colour( (string) ( $inner['dividerColor'] ?? '' ) );
+
+		if ( '' !== $colour ) {
+			$declarations .= "border-top-color:{$colour};";
+		}
+
+		$style = (string) ( $inner['dividerStyle'] ?? '' );
+
+		if ( in_array( $style, array( 'solid', 'dashed', 'dotted', 'double', 'groove', 'ridge', 'inset', 'outset' ), true ) ) {
+			$declarations .= "border-top-style:{$style};";
+		}
+
+		$weight = self::divider_length( (string) ( $inner['dividerWeight'] ?? '' ) );
+
+		if ( '' !== $weight ) {
+			// Height as well as border width, as the classic builder does: the element is the
+			// line, so a thicker border with a 1px box clips it.
+			$declarations .= "border-top-width:{$weight};height:{$weight};";
+		}
+
+		$max_width = self::divider_length( (string) ( $inner['dividerMaxWidth'] ?? '' ) );
+
+		if ( '' !== $max_width ) {
+			$declarations .= "max-width:{$max_width};";
+		}
+
+		$radius = self::divider_length( (string) ( $inner['dividerBorderRadius'] ?? '' ) );
+
+		if ( '' !== $radius ) {
+			$declarations .= "border-radius:{$radius};";
+		}
+
+		return $declarations;
+	}
+
+	/**
+	 * A length, treating a bare number as pixels.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value The stored value.
+	 *
+	 * @return string
+	 */
+	protected static function divider_length( string $value ): string {
+		$raw = trim( $value );
+
+		if ( 1 === preg_match( '/^\d+(\.\d+)?$/', $raw ) ) {
+			return "{$raw}px";
+		}
+
+		return self::sanitize_css_length( $raw );
+	}
+
+	/**
+	 * A colour, or an empty string.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value The stored value.
+	 *
+	 * @return string
+	 */
+	protected static function divider_colour( string $value ): string {
+		$raw = trim( $value );
+
+		if ( '' === $raw || 1 === preg_match( '/[;{}:]/', $raw ) ) {
+			return '';
+		}
+
+		foreach ( array( '/^#[0-9a-fA-F]{3,8}$/', '/^(rgb|rgba|hsl|hsla)\([0-9.,%\s\/]+\)$/i', '/^[a-zA-Z]+$/' ) as $shape ) {
+			if ( 1 === preg_match( $shape, $raw ) ) {
+				return $raw;
+			}
+		}
+
+		return '';
+	}
 	/**
 	 * Render an optional prefix/suffix text element (empty when no text set).
 	 *

@@ -132,6 +132,14 @@ class Skill_Bar extends Module {
 							),
 						)
 					),
+
+					/*
+					 * Every other design group this module declares. Read from the registered
+					 * block rather than restated here, so the fields in the panel and the CSS
+					 * on the page cannot drift apart again.
+					 */
+					...static::squad_get_group_styles( $elements ),
+
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],

@@ -54,6 +54,8 @@
     "sticky": "tocSettings.innerContent.*.sticky",
     "sticky_offset": "tocSettings.innerContent.*.stickyOffset",
     "active_link_color": "colors.innerContent.*.activeLinkColor",
-    "marker_color": "colors.innerContent.*.markerColor"
+    "marker_color": "colors.innerContent.*.markerColor",
+    "nested_indent": "list.innerContent.*.nestedIndent",
+    "link_spacing": "list.innerContent.*.linkSpacing"
   }
 }

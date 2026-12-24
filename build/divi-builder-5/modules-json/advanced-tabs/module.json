@@ -23,10 +23,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +38,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +74,7 @@
               "label": "Layout",
               "description": "Tab navigation orientation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -97,6 +103,7 @@
               "label": "Tab Alignment",
               "description": "Horizontal alignment of the tab navigation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -128,6 +135,7 @@
               "label": "Active Tab",
               "description": "Which tab is open by default (1-based).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -153,6 +161,7 @@
               "label": "Mobile Accordion",
               "description": "Collapse tabs into an accordion on small screens.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -171,6 +180,7 @@
               "label": "Enable URL Hash",
               "description": "Sync the active tab with the URL hash for deep-linking.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -188,6 +198,9 @@
               "subName": "tabTextColor",
               "label": "Tab Text Color",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -203,6 +216,9 @@
               "subName": "activeBgColor",
               "label": "Active Tab Background",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -218,6 +234,9 @@
               "subName": "activeTextColor",
               "label": "Active Tab Text Color",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

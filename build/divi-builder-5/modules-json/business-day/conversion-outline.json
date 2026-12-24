@@ -28,6 +28,13 @@
     "end_time": "dayContent.innerContent.*.endTime",
     "time_separator": "dayContent.innerContent.*.timeSeparator",
     "off_day__enable": "dayContent.innerContent.*.offDay",
-    "off_day_label": "dayContent.innerContent.*.offDayLabel"
+    "off_day_label": "dayContent.innerContent.*.offDayLabel",
+    "wrapper_text_orientation": "dayContent.innerContent.*.wrapperTextOrientation",
+    "wrapper_margin": "dayWrapper.decoration.spacing.*.margin",
+    "wrapper_padding": "dayWrapper.decoration.spacing.*.padding"
+  },
+  "valueExpansionFunctionMap": {
+    "wrapper_margin": "convertSpacing",
+    "wrapper_padding": "convertSpacing"
   }
 }

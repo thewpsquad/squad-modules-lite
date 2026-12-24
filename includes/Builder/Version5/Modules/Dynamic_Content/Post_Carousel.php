@@ -129,7 +129,32 @@ class Post_Carousel extends Module {
 							),
 						)
 					),
-					$elements->style( array( 'attrName' => 'slideItem' ) ),
+					$elements->style(
+						array(
+							'attrName'   => 'slideItem',
+							'styleProps' => array(
+								'advancedStyles' => array(
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .swiper-slide",
+											'attr'                => $attrs['query']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value     = (array) ( $params['attrValue'] ?? array() );
+												$alignment = (string) ( $value['postTextOrientation'] ?? '' );
+
+												return in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true )
+													? "text-align:{$alignment};"
+													: '';
+											},
+										),
+									),
+								),
+							),
+						)
+					),
+					$elements->style( array( 'attrName' => 'postElements' ) ),
+					$elements->style( array( 'attrName' => 'postElement' ) ),
 					$elements->style( array( 'attrName' => 'arrows' ) ),
 					$elements->style( array( 'attrName' => 'dots' ) ),
 					CssStyle::style(

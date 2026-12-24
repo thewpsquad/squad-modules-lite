@@ -52,6 +52,7 @@
               "label": "Position X (%)",
               "description": "Horizontal position of the pin as a percent of the image width.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -77,6 +78,7 @@
               "label": "Position Y (%)",
               "description": "Vertical position of the pin as a percent of the image height.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -102,6 +104,7 @@
               "label": "Marker Type",
               "description": "What to show inside the hotspot pin.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -133,6 +136,7 @@
               "label": "Marker Icon",
               "description": "Icon shown when Marker Type is Icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -151,6 +155,7 @@
               "label": "Marker Number",
               "description": "Number shown when Marker Type is Number.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -169,6 +174,7 @@
               "label": "Tooltip Title",
               "description": "The heading shown inside the tooltip.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -187,6 +193,7 @@
               "label": "Tooltip Content",
               "description": "The body text shown inside the tooltip.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -205,6 +212,7 @@
               "label": "Tooltip Position",
               "description": "Where the tooltip appears relative to the pin.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

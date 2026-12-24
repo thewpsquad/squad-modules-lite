@@ -52,6 +52,7 @@
               "label": "Quote",
               "description": "The testimonial text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -70,6 +71,7 @@
               "label": "Author Name",
               "description": "The person giving the testimonial.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -88,6 +90,7 @@
               "label": "Role / Title",
               "description": "The author role or job title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -106,6 +109,7 @@
               "label": "Company",
               "description": "Optional company name.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -124,6 +128,7 @@
               "label": "Avatar",
               "description": "Upload an avatar for the author.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -142,6 +147,7 @@
               "label": "Content Alignment",
               "description": "Align the card content.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -173,6 +179,7 @@
               "label": "Show Rating",
               "description": "Display the star rating.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -201,6 +208,7 @@
               "label": "Rating",
               "description": "Number of stars (0–5).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -241,6 +249,7 @@
               "label": "Star Color",
               "description": "Color of the filled stars.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

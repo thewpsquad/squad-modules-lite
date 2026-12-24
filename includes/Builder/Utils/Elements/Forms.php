@@ -52,8 +52,10 @@ class Forms {
 		'gravity_forms' => Forms\Collections\Gravity_Forms::class,
 		'forminator'    => Forms\Collections\Forminator::class,
 		'formidable'    => Forms\Collections\Formidable::class,
-		'metform'       => Forms\Collections\Met_Form::class,
 		'sureforms'     => Forms\Collections\Sure_Forms::class,
+		'everest_forms' => Forms\Collections\Everest_Forms::class,
+		'happyforms'    => Forms\Collections\Happyforms::class,
+		'weforms'       => Forms\Collections\We_Forms::class,
 	);
 
 	/**

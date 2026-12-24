@@ -51,6 +51,10 @@
     "image": "counterSettings.innerContent.*.image",
     "media_position": "counterSettings.innerContent.*.mediaPosition",
     "number_color": "colors.innerContent.*.numberColor",
-    "icon_color": "colors.innerContent.*.iconColor"
+    "icon_color": "colors.innerContent.*.iconColor",
+    "image_alt": "counterSettings.innerContent.*.imageAlt",
+    "media_size": "counterSettings.innerContent.*.mediaSize",
+    "media_spacing": "counterSettings.innerContent.*.mediaSpacing",
+    "content_alignment": "counterSettings.innerContent.*.contentAlignment"
   }
 }

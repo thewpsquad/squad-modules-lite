@@ -158,7 +158,7 @@ class Text_Effects extends Module {
 	 */
 	private static function build_style( array $inner, string $style_type ): string {
 		if ( 'image_mask' === $style_type ) {
-			$mask_image = (string) ( $inner['maskImage'] ?? '' );
+			$mask_image = self::resolve_upload_url( $inner['maskImage'] ?? '' );
 			if ( '' === $mask_image ) {
 				return '';
 			}

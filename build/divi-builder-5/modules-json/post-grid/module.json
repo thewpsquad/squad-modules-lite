@@ -23,16 +23,20 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +72,7 @@
               "label": "Display By",
               "description": "Choose which posts to display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -97,8 +102,9 @@
               "attrName": "query.innerContent",
               "subName": "listPostIncludeCategories",
               "label": "Categories",
-              "description": "Comma-separated category IDs to include.",
+              "description": "Choose the categories to include. \"All Categories\" applies no filter; \"Current Category\" follows the page being viewed.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -107,7 +113,10 @@
               "priority": 20,
               "component": {
                 "type": "field",
-                "name": "divi/text"
+                "name": "divi/squad-select-terms-category",
+                "props": {
+                  "defaultValue": "all"
+                }
               }
             },
             "listPostIncludeTags": {
@@ -115,8 +124,9 @@
               "attrName": "query.innerContent",
               "subName": "listPostIncludeTags",
               "label": "Tags",
-              "description": "Comma-separated tag IDs to include.",
+              "description": "Choose the tags to include.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -125,7 +135,7 @@
               "priority": 30,
               "component": {
                 "type": "field",
-                "name": "divi/text"
+                "name": "divi/squad-select-terms-post-tag"
               }
             },
             "listPostCount": {
@@ -135,6 +145,7 @@
               "label": "Post Count",
               "description": "Number of posts to show.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -160,6 +171,7 @@
               "label": "Order By",
               "description": "Order posts by.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -203,6 +215,7 @@
               "label": "Order",
               "description": "Ascending or descending.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -231,6 +244,7 @@
               "label": "Offset",
               "description": "Number of posts to skip.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -256,6 +270,7 @@
               "label": "Ignore Sticky Posts",
               "description": "Exclude sticky posts from the top.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -274,6 +289,7 @@
               "label": "Exclude Post IDs",
               "description": "Comma-separated post IDs to exclude from the results.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -292,6 +308,7 @@
               "label": "Posts For Current Page",
               "description": "Inherit the current page query (related posts on singles, author/term/search/date archives). Overrides Display By.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -310,6 +327,7 @@
               "label": "Columns",
               "description": "Number of grid columns.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -335,6 +353,7 @@
               "label": "Item Gap",
               "description": "Space between grid items.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -359,6 +378,7 @@
               "label": "Enable Pagination",
               "description": "Show numbered pagination below the grid.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -377,6 +397,7 @@
               "label": "Previous Text",
               "description": "Label for the previous-page link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -395,6 +416,7 @@
               "label": "Next Text",
               "description": "Label for the next-page link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -413,6 +435,7 @@
               "label": "Show Page Numbers",
               "description": "Show numbered page links between previous/next.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -431,6 +454,7 @@
               "label": "Icon Only",
               "description": "Hide the previous/next text and show only the icons.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -449,6 +473,7 @@
               "label": "Previous Icon",
               "description": "Icon for the previous-page link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -467,6 +492,7 @@
               "label": "Next Icon",
               "description": "Icon for the next-page link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -485,6 +511,7 @@
               "label": "Enable Load More",
               "description": "Append the next set of posts via AJAX with a button.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -503,6 +530,7 @@
               "label": "Button Text",
               "description": "Label for the load-more button.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -521,6 +549,7 @@
               "label": "Button Icon",
               "description": "Optional icon shown on the load-more button.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -539,6 +568,7 @@
               "label": "Icon Placement",
               "description": "Position the icon before or after the button text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -560,6 +590,414 @@
                 }
               }
             },
+            "loadMoreIconColor": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreIconColor",
+              "label": "Load More Icon Colour",
+              "description": "Colour of the icon on the Load More button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 300,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "loadMoreIconSize": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreIconSize",
+              "label": "Load More Icon Size",
+              "description": "Size of the icon on the Load More button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 301,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            },
+            "loadMoreIconGap": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreIconGap",
+              "label": "Load More Icon Gap",
+              "description": "Space between the icon and the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 302,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "loadMoreIconOnHover": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreIconOnHover",
+              "label": "Load More Show Icon On Hover",
+              "description": "Keep the icon out of sight until the button is hovered, then reveal it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 303,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "loadMoreIconHoverMoveIcon": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreIconHoverMoveIcon",
+              "label": "Load More Move Icon On Hover Only",
+              "description": "Reveal the icon without the text moving with it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 304,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "loadMoreCustomWidth": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreCustomWidth",
+              "label": "Load More Custom Width",
+              "description": "Give the button a width of its own instead of fitting its text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 305,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "loadMoreWidth": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreWidth",
+              "label": "Load More Width",
+              "description": "How wide the button is when it has a width of its own.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 306,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "loadMoreElementsAlignment": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreElementsAlignment",
+              "label": "Load More Contents Alignment",
+              "description": "How the icon and text sit within the button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 307,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    },
+                    "space-between": {
+                      "label": "Apart"
+                    }
+                  }
+                }
+              }
+            },
+            "loadMoreHorizontalAlignment": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreHorizontalAlignment",
+              "label": "Load More Alignment",
+              "description": "Where the button sits across the grid.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 308,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "loadMoreSpinnerColor": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreSpinnerColor",
+              "label": "Spinner Colour",
+              "description": "Colour of the spinner shown while the next set loads.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 309,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "loadMoreSpinnerTrackColor": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreSpinnerTrackColor",
+              "label": "Spinner Track Colour",
+              "description": "Colour of the part of the spinner that is not moving.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 310,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "loadMoreSpinnerSize": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreSpinnerSize",
+              "label": "Spinner Size",
+              "description": "How large the spinner is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 311,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "loadMoreIconType": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreIconType",
+              "label": "Load More Icon or Image",
+              "description": "Whether the button shows an icon, an image, or neither.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 312,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "icon": {
+                      "label": "Icon"
+                    },
+                    "image": {
+                      "label": "Image"
+                    },
+                    "none": {
+                      "label": "None"
+                    }
+                  }
+                }
+              }
+            },
+            "loadMoreImage": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreImage",
+              "label": "Load More Image",
+              "description": "The image to show in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 313,
+              "component": {
+                "type": "field",
+                "name": "divi/upload"
+              }
+            },
+            "loadMoreImageWidth": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreImageWidth",
+              "label": "Load More Image Width",
+              "description": "How wide that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 314,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "loadMoreImageHeight": {
+              "groupSlug": "designLoadMore",
+              "attrName": "query.innerContent",
+              "subName": "loadMoreImageHeight",
+              "label": "Load More Image Height",
+              "description": "How tall that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 315,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
             "loadMoreSpinnerShow": {
               "groupSlug": "contentLoadMore",
               "attrName": "query.innerContent",
@@ -567,6 +1005,7 @@
               "label": "Show Loading Spinner",
               "description": "Show a spinner on the button while the next set loads.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -576,6 +1015,185 @@
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
+              }
+            },
+            "postTextOrientation": {
+              "groupSlug": "designPostItem",
+              "attrName": "query.innerContent",
+              "subName": "postTextOrientation",
+              "label": "Post Text Alignment",
+              "description": "How the text inside every post is aligned.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "left": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "right": {
+                      "label": "Right"
+                    },
+                    "justify": {
+                      "label": "Justified"
+                    }
+                  }
+                }
+              }
+            },
+            "paginationHorizontalAlignment": {
+              "groupSlug": "designPagination",
+              "attrName": "query.innerContent",
+              "subName": "paginationHorizontalAlignment",
+              "label": "Pagination Alignment",
+              "description": "How the pagination row is aligned.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "paginationElementsGap": {
+              "groupSlug": "designPagination",
+              "attrName": "query.innerContent",
+              "subName": "paginationElementsGap",
+              "label": "Gap Between Pagination Items",
+              "description": "The space between the pagination links.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "paginationIconColor": {
+              "groupSlug": "designPagination",
+              "attrName": "query.innerContent",
+              "subName": "paginationIconColor",
+              "label": "Entries Icon Color",
+              "description": "The colour of the previous and next arrows.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "paginationIconSize": {
+              "groupSlug": "designPagination",
+              "attrName": "query.innerContent",
+              "subName": "paginationIconSize",
+              "label": "Entries Icon Size",
+              "description": "The size of the previous and next arrows.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "paginationIconTextGap": {
+              "groupSlug": "designPagination",
+              "attrName": "query.innerContent",
+              "subName": "paginationIconTextGap",
+              "label": "Gap Between Icon and Text",
+              "description": "The space between an arrow and its label.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
               }
             }
           }
@@ -642,9 +1260,135 @@
         }
       }
     },
+    "postElements": {
+      "type": "object",
+      "selector": "{{selector}} .squad-post-container .post .post-elements",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPostElements",
+              "attrName": "postElements.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "postElement": {
+      "type": "object",
+      "selector": "{{selector}} .squad-post-container .post .squad-post-element",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPostElement",
+              "attrName": "postElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "paginationWrapper": {
+      "type": "object",
+      "selector": "{{selector}} .squad-pagination",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPaginationWrapper",
+              "attrName": "paginationWrapper.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "paginationItem": {
+      "type": "object",
+      "selector": "{{selector}} .squad-pagination .pagination-numbers .page-numbers, {{selector}} .squad-pagination .pagination-entries",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPaginationItem",
+              "attrName": "paginationItem.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "paginationActiveItem": {
+      "type": "object",
+      "selector": "{{selector}} .squad-pagination .pagination-numbers .page-numbers.current",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPaginationActive",
+              "attrName": "paginationActiveItem.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "paginationIcon": {
+      "type": "object",
+      "selector": "{{selector}} .squad-pagination .pagination-entries span.et-pb-icon",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPaginationIcon",
+              "attrName": "paginationIcon.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
     "loadMoreButton": {
       "type": "object",
-      "selector": "{{selector}} .squad-load-more-button",
+      "selector": "body {{selector}}.disq_post_grid.disq_post_grid .squad-load-more-button",
       "settings": {
         "decoration": {
           "background": {
@@ -763,6 +1507,84 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Load More"
+          }
+        }
+      },
+      "designPagination": {
+        "panel": "design",
+        "priority": 30,
+        "groupName": "query",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Pagination"
+          }
+        }
+      },
+      "designPostElements": {
+        "panel": "design",
+        "priority": 31,
+        "groupName": "designPostElements",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Post Elements Spacing"
+          }
+        }
+      },
+      "designPostElement": {
+        "panel": "design",
+        "priority": 32,
+        "groupName": "designPostElement",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Post Element Spacing"
+          }
+        }
+      },
+      "designPaginationWrapper": {
+        "panel": "design",
+        "priority": 33,
+        "groupName": "designPaginationWrapper",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Pagination Spacing"
+          }
+        }
+      },
+      "designPaginationItem": {
+        "panel": "design",
+        "priority": 34,
+        "groupName": "designPaginationItem",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Pagination Item Spacing"
+          }
+        }
+      },
+      "designPaginationActive": {
+        "panel": "design",
+        "priority": 35,
+        "groupName": "designPaginationActive",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Active Page Spacing"
+          }
+        }
+      },
+      "designPaginationIcon": {
+        "panel": "design",
+        "priority": 36,
+        "groupName": "designPaginationIcon",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Pagination Icon Spacing"
           }
         }
       },

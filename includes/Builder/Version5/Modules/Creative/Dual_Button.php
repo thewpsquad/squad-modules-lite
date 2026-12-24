@@ -111,12 +111,16 @@ class Dual_Button extends Module {
 						array(
 							'attrName'   => 'module',
 							'styleProps' => array(
-								'disabledOn' => array(
+								'disabledOn'     => array(
 									'disabledModuleVisibility' => $settings['disabledModuleVisibility'] ?? null,
 								),
+								'advancedStyles' => self::squad_layout_styles( $args, $attrs ),
 							),
 						)
 					),
+					$elements->style( array( 'attrName' => 'buttonsWrapper' ) ),
+					$elements->style( array( 'attrName' => 'separatorElement' ) ),
+					$elements->style( array( 'attrName' => 'separatorIconElement' ) ),
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],
@@ -128,6 +132,65 @@ class Dual_Button extends Module {
 		);
 	}
 
+	/**
+	 * A button's icon, or an image in its place.
+	 *
+	 * The classic builder lets each button show either, chosen by its icon type. Divi 5 rendered
+	 * only the icon, so the image and its dimensions had nothing to apply to — while the
+	 * separator between the two buttons has supported both since it shipped.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $inner   The module's content values.
+	 * @param string               $camel   `leftButton` or `rightButton`.
+	 * @param string               $element `left_button` or `right_button`, the rendered class.
+	 *
+	 * @return string The markup, or an empty string when neither is set.
+	 */
+	private static function render_button_media( array $inner, string $camel, string $element ): string {
+		$type = (string) ( $inner[ "{$camel}IconType" ] ?? 'icon' );
+
+		// The classic builder can keep the icon out of sight until the button is hovered; this
+		// class is what the reveal rules hang on.
+		$wrapper = 'on' === ( $inner[ "{$camel}IconOnHover" ] ?? '' )
+			? 'squad-icon-wrapper show-on-hover'
+			: 'squad-icon-wrapper';
+
+		if ( 'image' === $type ) {
+			$raw = $inner[ "{$camel}Image" ] ?? '';
+			$src = self::resolve_upload_url( $raw );
+
+			if ( '' === $src ) {
+				return '';
+			}
+
+			$alt = is_array( $raw ) ? ( $raw['alt'] ?? $raw['titleText'] ?? '' ) : '';
+
+			return sprintf(
+				'<span class="%4$s"><span class="icon-element"><img src="%1$s" alt="%2$s" class="squad-%3$s-image et_pb_image_wrap" /></span></span>',
+				esc_url( $src ),
+				esc_attr( $alt ),
+				esc_attr( $element ),
+				esc_attr( $wrapper )
+			);
+		}
+
+		if ( 'none' === $type ) {
+			return '';
+		}
+
+		$icon = $inner[ "{$camel}Icon" ] ?? '';
+		$char = self::resolve_icon( is_array( $icon ) ? $icon : array() );
+
+		return '' === $char
+			? ''
+			: sprintf(
+				'<span class="%3$s"><span class="icon-element"><span class="et-pb-icon squad-%1$s-icon">%2$s</span></span></span>',
+				esc_attr( $element ),
+				esc_html( $char ),
+				esc_attr( $wrapper )
+			);
+	}
 	/**
 	 * Render a single button element markup.
 	 *
@@ -149,15 +212,7 @@ class Dual_Button extends Module {
 			return '';
 		}
 
-		$icon_char    = self::resolve_icon( is_array( $icon ) ? $icon : array() );
-		$icon_element = '';
-		if ( '' !== $icon_char ) {
-			$icon_element = sprintf(
-				'<span class="squad-icon-wrapper"><span class="icon-element"><span class="et-pb-icon squad-%1$s-icon">%2$s</span></span></span>',
-				esc_attr( $element ),
-				esc_html( $icon_char )
-			);
-		}
+		$icon_element = self::render_button_media( $inner, $camel, $element );
 
 		return sprintf(
 			'<a class="squad-button button-element %1$s et_pb_with_background" href="%2$s" target="%3$s"><span class="button-text">%4$s</span>%5$s</a>',
@@ -182,6 +237,21 @@ class Dual_Button extends Module {
 		$is_icon = ( $inner['separatorIconEnable'] ?? 'off' ) === 'on';
 
 		if ( $is_icon ) {
+			// The separator can be drawn from an image instead of a glyph; the classic
+			// builder switches between the two on this field.
+			if ( 'image' === (string) ( $inner['separatorIconType'] ?? 'icon' ) ) {
+				$image = self::resolve_upload_url( $inner['separatorImage'] ?? '' );
+				if ( '' === $image ) {
+					return '';
+				}
+
+				return sprintf(
+					'<span class="squad-separator separator-element et_pb_with_background"><span class="squad-icon-wrapper"><span class="icon-element"><img class="squad-separator-image" src="%1$s" alt="%2$s" /></span></span></span>',
+					esc_url( $image ),
+					esc_attr( (string) ( $inner['separatorImageAlt'] ?? '' ) )
+				);
+			}
+
 			$icon_char = self::resolve_icon( $inner['separatorIcon'] ?? array() );
 			if ( '' === $icon_char ) {
 				return '';
@@ -206,6 +276,347 @@ class Dual_Button extends Module {
 		return sprintf(
 			'<span class="squad-separator separator-element et_pb_with_background">%1$s</span>',
 			$inner_html
+		);
+	}
+
+	/**
+	 * The wrapper and separator rules the classic builder exposes.
+	 *
+	 * Divi's decoration groups cover the module box and the three spacing groups cover the
+	 * row, the separator and its icon; what is left is how the pair is aligned, how the row
+	 * flows, and how the separator's icon or image is coloured and sized.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args  Style arguments, for the order class.
+	 * @param array<string, mixed> $attrs Block attributes.
+	 *
+	 * @return array<int, array<string, mixed>> Advanced style definitions.
+	 */
+	protected static function squad_layout_styles( array $args, array $attrs ): array {
+		$order_class = (string) ( $args['orderClass'] ?? '' );
+		$attr        = $attrs['content']['innerContent'] ?? array();
+		$elements    = "{$order_class} .elements";
+		$separator   = "{$elements} .squad-separator";
+
+		/**
+		 * Build one `divi/common` entry from a declaration builder.
+		 *
+		 * @param string   $selector    CSS selector the declaration applies to.
+		 * @param callable $declaration Receives the resolved attribute value, returns CSS.
+		 *
+		 * @return array<string, mixed>
+		 */
+		$rule = static function ( string $selector, callable $declaration ) use ( $attr ): array {
+			return array(
+				'componentName' => 'divi/common',
+				'props'         => array(
+					'selector'            => $selector,
+					'attr'                => $attr,
+					'declarationFunction' => static function ( $params ) use ( $declaration ) {
+						return $declaration( (array) ( $params['attrValue'] ?? array() ) );
+					},
+				),
+			);
+		};
+
+		$alignments = array( 'flex-start', 'center', 'flex-end' );
+
+		return array(
+			$rule(
+				$order_class,
+				static function ( array $value ) use ( $alignments ): string {
+					$alignment = (string) ( $value['wrapperHorizontalAlignment'] ?? '' );
+
+					return in_array( $alignment, $alignments, true ) ? 'justify-content: ' . $alignment . ';' : '';
+				}
+			),
+			$rule(
+				$elements,
+				static function ( array $value ) use ( $alignments ): string {
+					$declarations = '';
+
+					$alignment = (string) ( $value['buttonsHorizontalAlignment'] ?? '' );
+					if ( in_array( $alignment, $alignments, true ) ) {
+						$declarations .= 'justify-content: ' . $alignment . ';';
+					}
+
+					$layout = (string) ( $value['wrapperElementsLayout'] ?? '' );
+					if ( in_array( $layout, array( 'row', 'row-reverse', 'column', 'column-reverse' ), true ) ) {
+						$declarations .= 'flex-direction: ' . $layout . ';';
+					}
+
+					$gap = self::sanitize_css_length( (string) ( $value['wrapperElementsGap'] ?? '' ) );
+					if ( '' !== $gap ) {
+						$declarations .= 'gap: ' . $gap . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				$separator,
+				static function ( array $value ) use ( $alignments ): string {
+					// Both of these only apply once the separator has been given a width of
+					// its own; without that it sizes to its content and neither has an effect.
+					if ( 'on' !== (string) ( $value['separatorCustomWidth'] ?? 'off' ) ) {
+						return '';
+					}
+
+					$declarations = '';
+
+					$width = self::sanitize_css_length( (string) ( $value['separatorWidth'] ?? '' ) );
+					if ( '' !== $width ) {
+						$declarations .= 'width: ' . $width . ';';
+					}
+
+					$alignment = (string) ( $value['separatorItemAlignment'] ?? '' );
+					if ( in_array( $alignment, $alignments, true ) ) {
+						$declarations .= 'justify-content: ' . $alignment . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$separator} .et-pb-icon.squad-separator-icon",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$color = self::sanitize_css_background( (string) ( $value['separatorIconColor'] ?? '' ) );
+					if ( '' !== $color ) {
+						$declarations .= 'color: ' . $color . ';';
+					}
+
+					$size = self::sanitize_css_length( (string) ( $value['separatorIconSize'] ?? '' ) );
+					if ( '' !== $size ) {
+						$declarations .= 'font-size: ' . $size . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$separator} img.squad-separator-image",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$width = self::sanitize_css_length( (string) ( $value['separatorImageWidth'] ?? '' ) );
+					if ( '' !== $width ) {
+						$declarations .= 'width: ' . $width . ';';
+					}
+
+					$height = self::sanitize_css_length( (string) ( $value['separatorImageHeight'] ?? '' ) );
+					if ( '' !== $height ) {
+						$declarations .= 'height: ' . $height . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$elements} .squad-button.left_button",
+				static function ( array $value ) use ( $alignments ): string {
+					$declarations = '';
+
+					$placement = (string) ( $value['leftButtonIconPlacement'] ?? '' );
+					if ( in_array( $placement, array( 'row', 'row-reverse' ), true ) ) {
+						$declarations .= 'flex-direction: ' . $placement . ';';
+					}
+
+					$gap = self::sanitize_css_length( (string) ( $value['leftButtonIconGap'] ?? '' ) );
+					if ( '' !== $gap ) {
+						$declarations .= 'gap: ' . $gap . ';';
+					}
+
+					$alignment = (string) ( $value['leftButtonElementsAlignment'] ?? '' );
+					if ( in_array( $alignment, array_merge( $alignments, array( 'space-between' ) ), true ) ) {
+						$declarations .= 'justify-content: ' . $alignment . ';';
+					}
+
+					// A width only applies when asked for; otherwise the button fits its text,
+					// which is what it does with no declaration at all.
+					if ( 'on' === ( $value['leftButtonCustomWidth'] ?? '' ) ) {
+						$width = self::sanitize_css_length( (string) ( $value['leftButtonWidth'] ?? '' ) );
+						if ( '' !== $width ) {
+							$declarations .= 'width: ' . $width . ';';
+						}
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$elements} .squad-button.left_button .et-pb-icon",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$color = self::sanitize_css_background( (string) ( $value['leftButtonIconColor'] ?? '' ) );
+					if ( '' !== $color ) {
+						$declarations .= 'color: ' . $color . ';';
+					}
+
+					$size = self::sanitize_css_length( (string) ( $value['leftButtonIconSize'] ?? '' ) );
+					if ( '' !== $size ) {
+						$declarations .= 'font-size: ' . $size . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$elements} .squad-button.right_button",
+				static function ( array $value ) use ( $alignments ): string {
+					$declarations = '';
+
+					$placement = (string) ( $value['rightButtonIconPlacement'] ?? '' );
+					if ( in_array( $placement, array( 'row', 'row-reverse' ), true ) ) {
+						$declarations .= 'flex-direction: ' . $placement . ';';
+					}
+
+					$gap = self::sanitize_css_length( (string) ( $value['rightButtonIconGap'] ?? '' ) );
+					if ( '' !== $gap ) {
+						$declarations .= 'gap: ' . $gap . ';';
+					}
+
+					$alignment = (string) ( $value['rightButtonElementsAlignment'] ?? '' );
+					if ( in_array( $alignment, array_merge( $alignments, array( 'space-between' ) ), true ) ) {
+						$declarations .= 'justify-content: ' . $alignment . ';';
+					}
+
+					// A width only applies when asked for; otherwise the button fits its text,
+					// which is what it does with no declaration at all.
+					if ( 'on' === ( $value['rightButtonCustomWidth'] ?? '' ) ) {
+						$width = self::sanitize_css_length( (string) ( $value['rightButtonWidth'] ?? '' ) );
+						if ( '' !== $width ) {
+							$declarations .= 'width: ' . $width . ';';
+						}
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$elements} .squad-button.right_button .et-pb-icon",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$color = self::sanitize_css_background( (string) ( $value['rightButtonIconColor'] ?? '' ) );
+					if ( '' !== $color ) {
+						$declarations .= 'color: ' . $color . ';';
+					}
+
+					$size = self::sanitize_css_length( (string) ( $value['rightButtonIconSize'] ?? '' ) );
+					if ( '' !== $size ) {
+						$declarations .= 'font-size: ' . $size . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$elements} .squad-button.left_button img.squad-left_button-image",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$width = self::sanitize_css_length( (string) ( $value['leftButtonImageWidth'] ?? '' ) );
+					if ( '' !== $width ) {
+						$declarations .= 'width: ' . $width . ';';
+					}
+
+					$height = self::sanitize_css_length( (string) ( $value['leftButtonImageHeight'] ?? '' ) );
+					if ( '' !== $height ) {
+						$declarations .= 'height: ' . $height . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$elements} .squad-button.right_button img.squad-right_button-image",
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$width = self::sanitize_css_length( (string) ( $value['rightButtonImageWidth'] ?? '' ) );
+					if ( '' !== $width ) {
+						$declarations .= 'width: ' . $width . ';';
+					}
+
+					$height = self::sanitize_css_length( (string) ( $value['rightButtonImageHeight'] ?? '' ) );
+					if ( '' !== $height ) {
+						$declarations .= 'height: ' . $height . ';';
+					}
+
+					return $declarations;
+				}
+			),
+
+			// The icon at rest, held out of the layout so the button is no wider while it is
+			// hidden, and where it lands once the button is hovered.
+			$rule(
+				"{$elements} .squad-button.left_button .show-on-hover",
+				static function ( array $value ): string {
+					if ( 'on' !== ( $value['leftButtonIconOnHover'] ?? '' ) ) {
+						return '';
+					}
+
+					// How far the icon travels is its own size, and an image's size is a width
+					// rather than a font size — the classic builder reads whichever the icon
+					// type points at. Sixteen pixels is this module's own default, not the
+					// forty the other two assume.
+					$is_image  = 'image' === (string) ( $value['leftButtonIconType'] ?? 'icon' );
+					$size      = $is_image ? ( $value['leftButtonImageWidth'] ?? '' ) : ( $value['leftButtonIconSize'] ?? '' );
+					$move_icon = (string) ( $value['leftButtonIconHoverMoveIcon'] ?? '' );
+
+					return self::icon_reveal_declarations(
+						(string) ( $value['leftButtonIconPlacement'] ?? 'row' ),
+						(string) $size,
+						'on' === $move_icon,
+						16
+					);
+				}
+			),
+			$rule(
+				"{$elements} .squad-button.left_button:hover .show-on-hover",
+				static function ( array $value ): string {
+					return 'on' === ( $value['leftButtonIconOnHover'] ?? '' )
+						? self::icon_reveal_hover_declarations()
+						: '';
+				}
+			),
+			// The icon at rest, held out of the layout so the button is no wider while it is
+			// hidden, and where it lands once the button is hovered.
+			$rule(
+				"{$elements} .squad-button.right_button .show-on-hover",
+				static function ( array $value ): string {
+					if ( 'on' !== ( $value['rightButtonIconOnHover'] ?? '' ) ) {
+						return '';
+					}
+
+					// How far the icon travels is its own size, and an image's size is a width
+					// rather than a font size — the classic builder reads whichever the icon
+					// type points at. Sixteen pixels is this module's own default, not the
+					// forty the other two assume.
+					$is_image  = 'image' === (string) ( $value['rightButtonIconType'] ?? 'icon' );
+					$size      = $is_image ? ( $value['rightButtonImageWidth'] ?? '' ) : ( $value['rightButtonIconSize'] ?? '' );
+					$move_icon = (string) ( $value['rightButtonIconHoverMoveIcon'] ?? '' );
+
+					return self::icon_reveal_declarations(
+						(string) ( $value['rightButtonIconPlacement'] ?? 'row' ),
+						(string) $size,
+						'on' === $move_icon,
+						16
+					);
+				}
+			),
+			$rule(
+				"{$elements} .squad-button.right_button:hover .show-on-hover",
+				static function ( array $value ): string {
+					return 'on' === ( $value['rightButtonIconOnHover'] ?? '' )
+						? self::icon_reveal_hover_declarations()
+						: '';
+				}
+			),
 		);
 	}
 

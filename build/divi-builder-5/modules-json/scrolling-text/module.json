@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Scrolling Text",
               "description": "The text will appear in with your scrolling text.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -87,6 +93,7 @@
               "label": "Text Tag",
               "description": "Choose a tag to display with your texts.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -136,6 +143,7 @@
               "label": "Scrolling Direction",
               "description": "Choose Scrolling Text Direction.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -164,6 +172,7 @@
               "label": "Enable Scrolling Text Outline",
               "description": "Enable Scrolling Text Outline for better look.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -182,6 +191,7 @@
               "label": "Pause on Hover",
               "description": "You can pause Scrolling on Hover by enabling this option.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -200,6 +210,7 @@
               "label": "Repeat Scrolling Text",
               "description": "You will need more repeats to create the infinite scrolling effect.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -218,6 +229,7 @@
               "label": "Scrolling Text Speed (ms)",
               "description": "Choose the speed for your scrolling text in milliseconds.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

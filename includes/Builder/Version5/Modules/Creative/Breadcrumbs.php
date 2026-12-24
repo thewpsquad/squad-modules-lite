@@ -246,8 +246,26 @@ class Breadcrumbs extends Module {
 			$delimiter = '&#x39;';
 		}
 
-		// Divi icon fallback support.
-		Divi::inject_fa_icons( '&#x39;||divi||400' );
+		/*
+		 * The icon that sits ahead of the whole trail. Divi 4 renders it as
+		 * `<span class="before-icon et-pb-icon">` and leaves it out when unset, so an empty
+		 * glyph must produce no element rather than an empty span the stylesheet still
+		 * gives a right margin to.
+		 */
+		$before_icon_attr = $separator['beforeIcon'] ?? array();
+		$before_icon      = self::process_icon( $before_icon_attr );
+		$before_html      = '' !== $before_icon
+			? sprintf(
+				'<span class="before-icon et-pb-icon" aria-hidden="true">%1$s</span>',
+				esc_html( $before_icon )
+			)
+			: '';
+
+		// Divi icon fallback support, for whichever icons this instance actually uses.
+		Divi::inject_fa_icons( array() !== $icon_attr ? $icon_attr : '&#x39;||divi||400' );
+		if ( array() !== $before_icon_attr ) {
+			Divi::inject_fa_icons( $before_icon_attr );
+		}
 
 		// Generate the breadcrumb trail from the current context.
 		$breadcrumbs_utility = new Breadcrumbs_Utility();
@@ -258,8 +276,9 @@ class Breadcrumbs extends Module {
 		);
 
 		return sprintf(
-			'<div class="breadcrumbs"> %1$s</div>',
-			$breadcrumbs
+			'<div class="breadcrumbs">%2$s %1$s</div>',
+			$breadcrumbs,
+			$before_html
 		);
 	}
 
@@ -284,6 +303,10 @@ class Breadcrumbs extends Module {
 		try {
 			$processed = IconFontUtils::process_font_icon( $icon );
 		} catch ( Throwable $e ) {
+			// The caller falls back to the default separator, so the trail still renders —
+			// but a discarded throw leaves no way to find out why the chosen icon vanished.
+			divi_squad()->log_error( $e, 'Failed to decode the breadcrumb separator icon' );
+
 			return '';
 		}
 

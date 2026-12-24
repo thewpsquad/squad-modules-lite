@@ -4,7 +4,7 @@
   "d4Shortcode": "disq_form_styler_fluent_forms",
   "title": "Fluent Forms",
   "titles": "Fluent Forms",
-  "moduleIcon": "squad-modules/form-styler",
+  "moduleIcon": "squad-modules/fluent-forms",
   "moduleClassName": "disq_form_styler_fluent_forms",
   "category": "module",
   "folder": "squad-modules",
@@ -22,16 +22,20 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,7 +73,8 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": "content"
               },
               "render": true,
               "priority": 10,
@@ -84,27 +89,6 @@
           }
         },
         "advanced": {
-          "formAjax": {
-            "groupType": "group-item",
-            "item": {
-              "groupSlug": "contentForm",
-              "attrName": "forms.advanced",
-              "subName": "formAjax",
-              "label": "Enable AJAX Submission",
-              "description": "Submit the form without reloading the page.",
-              "features": {
-                "responsive": false,
-                "hover": false,
-                "sticky": false
-              },
-              "render": true,
-              "priority": 10,
-              "component": {
-                "type": "field",
-                "name": "divi/toggle"
-              }
-            }
-          },
           "showValidationMessagesPreview": {
             "groupType": "group-item",
             "item": {
@@ -116,7 +100,10 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": [
+                  "html"
+                ]
               },
               "render": true,
               "priority": 20,
@@ -137,7 +124,10 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": [
+                  "html"
+                ]
               },
               "render": true,
               "priority": 30,
@@ -385,6 +375,32 @@
       "type": "object",
       "selector": "{{selector}} .ff-el-form-check input[type=\"checkbox\"], {{selector}} .ff-el-form-check input[type=\"radio\"]",
       "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "accentColor": {
+              "groupSlug": "designCheckboxRadio",
+              "attrName": "checkboxRadio.innerContent",
+              "subName": "accentColor",
+              "label": "Checkbox and Radio Colour",
+              "description": "The colour a checkbox or radio is drawn in when it is ticked. Browsers paint these controls themselves, so this is the one colour they take.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            }
+          }
+        },
         "decoration": {
           "border": {
             "groupType": "group-item",
@@ -415,9 +431,18 @@
         }
       }
     },
+    "checkboxRadioInput": {
+      "type": "object",
+      "selector": "{{selector}} input[type=\"checkbox\"], {{selector}} input[type=\"radio\"]",
+      "settings": {
+        "decoration": {
+          "sizing": {}
+        }
+      }
+    },
     "submitButton": {
       "type": "object",
-      "selector": "{{selector}} .ff-btn-submit",
+      "selector": "body {{selector}}.disq_form_styler_fluent_forms.disq_form_styler_fluent_forms .ff-btn-submit",
       "elementType": "button",
       "settings": {
         "advanced": {},
@@ -429,6 +454,79 @@
           "font": {},
           "sizing": {},
           "spacing": {}
+        }
+      }
+    },
+    "fieldValidationMessage": {
+      "type": "object",
+      "selector": "{{selector}} .fluentform .error.text-danger",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.font",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFieldValidationMessage",
+              "attrName": "fieldValidationMessage.decoration.spacing",
+              "priority": 50,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
         }
       }
     },
@@ -691,6 +789,17 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Error Message"
+          }
+        }
+      },
+      "designFieldValidationMessage": {
+        "panel": "design",
+        "priority": 195,
+        "groupName": "designFieldValidationMessage",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Field Validation Message"
           }
         }
       },

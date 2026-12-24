@@ -52,6 +52,7 @@
               "label": "Title",
               "description": "The heading shown on the timeline card.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -70,6 +71,7 @@
               "label": "Date / Label",
               "description": "Optional date or label shown above the title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -88,6 +90,7 @@
               "label": "Content",
               "description": "The body text shown on the timeline card.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -106,6 +109,7 @@
               "label": "Marker Type",
               "description": "What to show inside the timeline marker.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -140,6 +144,7 @@
               "label": "Marker Icon",
               "description": "Icon shown when Marker Type is Icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -158,6 +163,7 @@
               "label": "Marker Image",
               "description": "Image shown when Marker Type is Image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -176,6 +182,7 @@
               "label": "Image Alt Text",
               "description": "Alternative text for the marker image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -194,6 +201,7 @@
               "label": "Marker Number",
               "description": "Number shown when Marker Type is Number.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -212,6 +220,7 @@
               "label": "Item Link URL",
               "description": "URL to navigate to when the card is clicked. Leave empty for no link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -230,6 +239,7 @@
               "label": "Link Target",
               "description": "Open link in same or new tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

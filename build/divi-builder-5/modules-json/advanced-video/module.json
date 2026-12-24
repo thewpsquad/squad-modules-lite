@@ -17,10 +17,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +31,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +67,7 @@
               "label": "Video Source",
               "description": "Where the video comes from.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -97,6 +102,7 @@
               "label": "Video URL",
               "description": "YouTube, Vimeo, or Dailymotion URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -115,6 +121,7 @@
               "label": "Video MP4 File",
               "description": "Upload or link an .mp4 file (self-hosted).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -133,6 +140,7 @@
               "label": "Display Mode",
               "description": "Embed inline or open in a lightbox.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -161,6 +169,7 @@
               "label": "Aspect Ratio",
               "description": "Frame aspect ratio.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -195,6 +204,7 @@
               "label": "Use Poster Overlay",
               "description": "Show a poster image with a play button.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -213,6 +223,7 @@
               "label": "Poster Image",
               "description": "Image shown before play.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -231,6 +242,7 @@
               "label": "Poster Alt Text",
               "description": "Alternative text for the poster.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -249,6 +261,7 @@
               "label": "Play Icon",
               "description": "Play button glyph.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -280,6 +293,7 @@
               "label": "Autoplay",
               "description": "Autoplay forces mute (browser policy).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -298,6 +312,7 @@
               "label": "Muted",
               "description": "Start muted.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -316,6 +331,7 @@
               "label": "Loop",
               "description": "Loop playback.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -334,6 +350,7 @@
               "label": "Show Controls",
               "description": "Show player controls.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -352,6 +369,7 @@
               "label": "Start Time (s)",
               "description": "Begin playback at this second.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -377,6 +395,7 @@
               "label": "End Time (s)",
               "description": "0 = play to the end.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -402,6 +421,7 @@
               "label": "Enable Sticky",
               "description": "Dock to a corner on scroll (inline only).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -420,6 +440,7 @@
               "label": "Sticky Position",
               "description": "Corner to dock to.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -454,6 +475,7 @@
               "label": "Sticky Width (px)",
               "description": "Docked player width.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -479,6 +501,7 @@
               "label": "Sticky on Mobile",
               "description": "Keep docking on small screens.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -534,6 +557,9 @@
               "subName": "playColor",
               "label": "Play Icon Color",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -549,6 +575,9 @@
               "subName": "playBg",
               "label": "Play Button Background",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -564,6 +593,9 @@
               "subName": "playSize",
               "label": "Play Button Size (px)",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -588,6 +620,9 @@
               "subName": "overlayColor",
               "label": "Poster Overlay Color",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -603,6 +638,9 @@
               "subName": "frameBg",
               "label": "Frame Background",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -618,6 +656,10 @@
               "subName": "stickyShadow",
               "label": "Sticky Drop Shadow",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

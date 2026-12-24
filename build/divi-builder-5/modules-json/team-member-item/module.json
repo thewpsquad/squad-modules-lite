@@ -52,6 +52,7 @@
               "label": "Photo",
               "description": "Upload a photo for this team member.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -70,6 +71,7 @@
               "label": "Name",
               "description": "The team member name.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -88,6 +90,7 @@
               "label": "Position",
               "description": "The role or job title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -106,6 +109,7 @@
               "label": "Bio",
               "description": "A short biography.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -124,6 +128,7 @@
               "label": "Content Alignment",
               "description": "Align the card content.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -155,6 +160,7 @@
               "label": "Show Social Links",
               "description": "Display the social link icons.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -183,6 +189,7 @@
               "label": "Facebook",
               "description": "Facebook profile URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -201,6 +208,7 @@
               "label": "X (Twitter)",
               "description": "X (Twitter) profile URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -219,6 +227,7 @@
               "label": "LinkedIn",
               "description": "LinkedIn profile URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -237,6 +246,7 @@
               "label": "Instagram",
               "description": "Instagram profile URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -255,6 +265,7 @@
               "label": "YouTube",
               "description": "YouTube channel URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -273,6 +284,7 @@
               "label": "Website",
               "description": "Personal website URL.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

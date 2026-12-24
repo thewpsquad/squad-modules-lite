@@ -17,10 +17,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +31,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +72,7 @@
               "label": "Use Overlay Image",
               "description": "Here you can choose whether overlay image should be used.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -86,6 +91,7 @@
               "label": "Image",
               "description": "Here you can define placeholder image for the video.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -105,6 +111,7 @@
               "label": "Image Alt Text",
               "description": "Here you can define the HTML ALT text for your overlay image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -124,6 +131,7 @@
               "label": "Button Element",
               "description": "Here you can select button element for the video popup.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -155,6 +163,7 @@
               "label": "Select Play Icon",
               "description": "Here you can select different type of play icon for the video.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -195,6 +204,7 @@
               "label": "Trigger Text",
               "description": "Define the trigger text for your popup.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -214,6 +224,7 @@
               "label": "Video Type",
               "description": "Define video type for the popup.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -245,6 +256,7 @@
               "label": "Video URL",
               "description": "Type youtube or vimeo video url which you would like to display in the popup.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -265,6 +277,7 @@
               "label": "Video MP4 File",
               "description": "Upload your desired video in .MP4 format, or type in the URL to the video you would like to display.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -305,6 +318,7 @@
               "label": "Use Animated Icon",
               "description": "Use animated wave for your icon. For better experience please set icon background color from icon design toggle.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -323,6 +337,7 @@
               "label": "Animated Wave Color",
               "description": "Here you can define custom color for the animated wave of your icon.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "hover": false,
                 "responsive": false
@@ -341,6 +356,7 @@
               "label": "Icon/Text Alignment",
               "description": "Align content to the left, right or center.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -371,6 +387,7 @@
               "label": "Spacing Between Icon and Text",
               "description": "Here you can define spacing between icon and text.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "hover": false
               },
@@ -390,6 +407,414 @@
                   ],
                   "defaultUnit": "px"
                 }
+              }
+            },
+            "triggerAriaLabel": {
+              "groupSlug": "contentPopup",
+              "attrName": "popup.innerContent",
+              "subName": "triggerAriaLabel",
+              "label": "Trigger Aria Label",
+              "description": "The accessible name screen readers announce for the play trigger.",
+              "features": {
+                "preset": "content",
+                "dynamicContent": {
+                  "type": "text"
+                },
+                "sticky": false
+              },
+              "render": true,
+              "priority": 90,
+              "component": {
+                "type": "field",
+                "name": "divi/text"
+              }
+            },
+            "imgHeight": {
+              "groupSlug": "designOverlay",
+              "attrName": "popup.innerContent",
+              "subName": "imgHeight",
+              "label": "Overlay Image Height",
+              "description": "The height of the overlay image.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1000,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "iconColor": {
+              "groupSlug": "designIcon",
+              "attrName": "popup.innerContent",
+              "subName": "iconColor",
+              "label": "Icon Color",
+              "description": "The colour of the play icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "iconBg": {
+              "groupSlug": "designIcon",
+              "attrName": "popup.innerContent",
+              "subName": "iconBg",
+              "label": "Icon Background",
+              "description": "The background behind the play icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "iconSize": {
+              "groupSlug": "designIcon",
+              "attrName": "popup.innerContent",
+              "subName": "iconSize",
+              "label": "Icon Size",
+              "description": "The size of the play icon itself.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "iconOpacity": {
+              "groupSlug": "designIcon",
+              "attrName": "popup.innerContent",
+              "subName": "iconOpacity",
+              "label": "Icon Opacity",
+              "description": "How opaque the play icon is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 1,
+                  "step": 0.01,
+                  "allowedUnits": [],
+                  "defaultUnit": ""
+                }
+              }
+            },
+            "iconWidth": {
+              "groupSlug": "designIcon",
+              "attrName": "popup.innerContent",
+              "subName": "iconWidth",
+              "label": "Icon Box Width",
+              "description": "The width of the box the icon sits in.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "iconHeight": {
+              "groupSlug": "designIcon",
+              "attrName": "popup.innerContent",
+              "subName": "iconHeight",
+              "label": "Icon Box Height",
+              "description": "The height of the box the icon sits in.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 60,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "iconRadius": {
+              "groupSlug": "designIcon",
+              "attrName": "popup.innerContent",
+              "subName": "iconRadius",
+              "label": "Icon Box Radius",
+              "description": "How rounded the icon box is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 70,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "useTextBox": {
+              "groupSlug": "designTextBox",
+              "attrName": "popup.innerContent",
+              "subName": "useTextBox",
+              "label": "Use Text Box",
+              "description": "Draw a box behind the trigger text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "textBoxWidth": {
+              "groupSlug": "designTextBox",
+              "attrName": "popup.innerContent",
+              "subName": "textBoxWidth",
+              "label": "Text Box Width",
+              "description": "The width of the text box.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 800,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "textBoxHeight": {
+              "groupSlug": "designTextBox",
+              "attrName": "popup.innerContent",
+              "subName": "textBoxHeight",
+              "label": "Text Box Height",
+              "description": "The height of the text box.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "textBoxBg": {
+              "groupSlug": "designTextBox",
+              "attrName": "popup.innerContent",
+              "subName": "textBoxBg",
+              "label": "Text Box Background",
+              "description": "The background of the text box.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "textBoxRadius": {
+              "groupSlug": "designTextBox",
+              "attrName": "popup.innerContent",
+              "subName": "textBoxRadius",
+              "label": "Text Box Radius",
+              "description": "How rounded the text box is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "popupBg": {
+              "groupSlug": "designPopup",
+              "attrName": "popup.innerContent",
+              "subName": "popupBg",
+              "label": "Popup Background",
+              "description": "The backdrop behind the opened video.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "closeIconColor": {
+              "groupSlug": "designPopup",
+              "attrName": "popup.innerContent",
+              "subName": "closeIconColor",
+              "label": "Close Icon Color",
+              "description": "The colour of the popup close button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
               }
             }
           }
@@ -442,6 +867,54 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Settings"
+          }
+        }
+      },
+      "designOverlay": {
+        "panel": "design",
+        "priority": 5,
+        "groupName": "settings",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Overlay"
+          }
+        }
+      },
+      "designIcon": {
+        "panel": "design",
+        "priority": 6,
+        "groupName": "settings",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Play Icon"
+          }
+        }
+      },
+      "designTextBox": {
+        "panel": "design",
+        "priority": 7,
+        "groupName": "settings",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Text Box"
+          }
+        }
+      },
+      "designPopup": {
+        "panel": "design",
+        "priority": 8,
+        "groupName": "settings",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Popup"
           }
         }
       }

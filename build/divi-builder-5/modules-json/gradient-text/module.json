@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Gradient Text",
               "description": "The text that will be displayed with your gradient colors.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -87,6 +93,7 @@
               "label": "Gradient Text Tag",
               "description": "Choose a tag to display with your gradient text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -133,6 +140,7 @@
               "label": "Gradient Type",
               "description": "Choose the type of gradient applied to the text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -161,6 +169,7 @@
               "label": "Gradient Direction",
               "description": "The angle of the linear gradient (e.g. 90deg).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -207,6 +216,7 @@
               "label": "Gradient Start Color",
               "description": "The starting color of the gradient.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -225,6 +235,7 @@
               "label": "Gradient End Color",
               "description": "The ending color of the gradient.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

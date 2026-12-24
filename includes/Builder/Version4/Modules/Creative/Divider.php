@@ -1254,6 +1254,7 @@ class Divider extends Module {
 		// wrapper background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => $wrapper,
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .divider-elements",
@@ -1366,6 +1367,7 @@ class Divider extends Module {
 			);
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => 'divider_left',
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .divider-elements .divider-item.divider-element.left hr",
@@ -1384,6 +1386,7 @@ class Divider extends Module {
 			);
 			et_pb_background_options()->get_background_style(
 				array(
+					'module'                 => $this,
 					'base_prop_name'         => 'divider_right',
 					'props'                  => $this->props,
 					'selector'               => "$this->main_css_element div .divider-elements .divider-item.divider-element.right hr",

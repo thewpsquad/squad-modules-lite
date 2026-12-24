@@ -23,16 +23,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Orientation",
               "description": "Direction the steps flow.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -96,6 +102,7 @@
               "label": "Reveal On Scroll",
               "description": "Animate steps into view as they scroll onto the screen.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -114,6 +121,7 @@
               "label": "Reveal Delay (ms)",
               "description": "Per-step stagger delay when revealing on scroll.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -139,6 +147,10 @@
               "label": "Connector Line Style",
               "description": "Line style of the connector between steps.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -168,6 +180,9 @@
               "label": "Connector Color",
               "description": "Color of the connector line between steps.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -184,6 +199,9 @@
               "label": "Connector Width",
               "description": "Thickness of the connector line.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -209,6 +227,11 @@
               "label": "Show Arrow",
               "description": "Render an arrowhead at the end of each connector segment.",
               "features": {
+                "preset": [
+                  "html",
+                  "script",
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

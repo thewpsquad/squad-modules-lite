@@ -20,6 +20,7 @@ if ( ! class_exists( 'ET\Builder\Packages\Module\Module' ) ) {
 }
 
 use DiviSquad\Builder\Version5\Abstracts\Module;
+use DiviSquad\Utils\Divi;
 use ET\Builder\FrontEnd\Module\Style;
 use ET\Builder\Packages\Module\Layout\Components\ModuleElements\ModuleElements;
 use ET\Builder\Packages\Module\Module as DiviModule;
@@ -116,8 +117,67 @@ class Typing_Text extends Module {
 						array(
 							'attrName'   => 'module',
 							'styleProps' => array(
-								'disabledOn' => array(
+								'disabledOn'     => array(
 									'disabledModuleVisibility' => $settings['disabledModuleVisibility'] ?? null,
+								),
+								'advancedStyles' => self::squad_text_styles( $args, $attrs ),
+							),
+						)
+					),
+					$elements->style( array( 'attrName' => 'textWrapper' ) ),
+					$elements->style(
+						array(
+							'attrName'   => 'prefixElement',
+							'styleProps' => array(
+								'advancedStyles' => array(
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .text-elements .text-item.prefix-element",
+											'attr'                => $attrs['prefixElement']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												return self::squad_clip_declarations( $params['attrValue'] ?? array() );
+											},
+										),
+									),
+								),
+							),
+						)
+					),
+					$elements->style(
+						array(
+							'attrName'   => 'typedElement',
+							'styleProps' => array(
+								'advancedStyles' => array(
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .text-elements .text-item.typing-element",
+											'attr'                => $attrs['typedElement']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												return self::squad_clip_declarations( $params['attrValue'] ?? array() );
+											},
+										),
+									),
+								),
+							),
+						)
+					),
+					$elements->style(
+						array(
+							'attrName'   => 'suffixElement',
+							'styleProps' => array(
+								'advancedStyles' => array(
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .text-elements .text-item.suffix-element",
+											'attr'                => $attrs['suffixElement']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												return self::squad_clip_declarations( $params['attrValue'] ?? array() );
+											},
+										),
+									),
 								),
 							),
 						)
@@ -130,6 +190,221 @@ class Typing_Text extends Module {
 					),
 				),
 			)
+		);
+	}
+
+	/**
+	 * Filling and outlining one piece of the text yourself.
+	 *
+	 * The classic builder calls this text clip: instead of letting the text colour paint the
+	 * letters, the inside is a fill colour and the edge is a stroke, and the module's background
+	 * can be shown through the letters rather than behind them. It is three CSS properties, all
+	 * `-webkit-` prefixed, and none of them is something Divi has a decoration for.
+	 *
+	 * They are written `!important`, as the classic builder writes them. Divi emits its own
+	 * `color` for these elements from the typography group, and on the same selector the fill
+	 * has to win or the setting appears to do nothing.
+	 *
+	 * Nothing is written unless the feature is switched on, so a module that never used it
+	 * carries no extra CSS.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param mixed $value The element's stored content attributes.
+	 *
+	 * @return string The declarations, or an empty string.
+	 */
+	protected static function squad_clip_declarations( $value ): string {
+		$clip = (array) $value;
+
+		if ( 'on' !== ( $clip['clipEnable'] ?? '' ) ) {
+			return '';
+		}
+
+		$declarations = '';
+		$fill         = self::squad_clip_colour( (string) ( $clip['fillColor'] ?? '' ) );
+
+		if ( '' !== $fill ) {
+			$declarations .= "-webkit-text-fill-color:{$fill} !important;";
+		}
+
+		$stroke = self::squad_clip_colour( (string) ( $clip['strokeColor'] ?? '' ) );
+
+		if ( '' !== $stroke ) {
+			$declarations .= "-webkit-text-stroke-color:{$stroke} !important;";
+		}
+
+		$width = self::sanitize_css_length( (string) ( $clip['strokeWidth'] ?? '' ) );
+
+		if ( '' === $width && 1 === preg_match( '/^\d+(\.\d+)?$/', trim( (string) ( $clip['strokeWidth'] ?? '' ) ) ) ) {
+			$width = trim( (string) $clip['strokeWidth'] ) . 'px';
+		}
+
+		if ( '' !== $width ) {
+			$declarations .= "-webkit-text-stroke-width:{$width} !important;";
+		}
+
+		if ( 'on' === ( $clip['bgClipEnable'] ?? '' ) ) {
+			$declarations .= '-webkit-background-clip:text;background-clip:text;';
+		}
+
+		return $declarations;
+	}
+
+	/**
+	 * A colour, or an empty string.
+	 *
+	 * A colour field has a small set of legitimate shapes, so this checks for one of them
+	 * rather than scrubbing whatever arrived — which would leave `red; position: fixed` looking
+	 * almost like a colour.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value The stored value.
+	 *
+	 * @return string
+	 */
+	protected static function squad_clip_colour( string $value ): string {
+		$raw = trim( $value );
+
+		if ( '' === $raw || 1 === preg_match( '/[;{}:]/', $raw ) ) {
+			return '';
+		}
+
+		foreach ( array( '/^#[0-9a-fA-F]{3,8}$/', '/^(rgb|rgba|hsl|hsla)\([0-9.,%\s\/]+\)$/i', '/^[a-zA-Z]+$/' ) as $shape ) {
+			if ( 1 === preg_match( $shape, $raw ) ) {
+				return $raw;
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * The layout and cursor rules the classic builder exposes for the three text pieces.
+	 *
+	 * Divi's decoration groups cover the module box and the four spacing groups cover the
+	 * pieces; what is left is how the row is aligned, how far apart the pieces sit, how
+	 * each one flows, and how the typing cursor looks — all of which are this module's own
+	 * markup.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args  Style arguments, for the order class.
+	 * @param array<string, mixed> $attrs Block attributes.
+	 *
+	 * @return array<int, array<string, mixed>> Advanced style definitions.
+	 */
+	protected static function squad_text_styles( array $args, array $attrs ): array {
+		$order_class = (string) ( $args['orderClass'] ?? '' );
+		$attr        = $attrs['content']['innerContent'] ?? array();
+		$elements    = "{$order_class} .text-elements";
+		$cursor      = "{$elements} .typing-element .typed-cursor";
+
+		/**
+		 * Build one `divi/common` entry from a declaration builder.
+		 *
+		 * @param string   $selector    CSS selector the declaration applies to.
+		 * @param callable $declaration Receives the resolved attribute value, returns CSS.
+		 *
+		 * @return array<string, mixed>
+		 */
+		$rule = static function ( string $selector, callable $declaration ) use ( $attr ): array {
+			return array(
+				'componentName' => 'divi/common',
+				'props'         => array(
+					'selector'            => $selector,
+					'attr'                => $attr,
+					'declarationFunction' => static function ( $params ) use ( $declaration ) {
+						return $declaration( (array) ( $params['attrValue'] ?? array() ) );
+					},
+				),
+			);
+		};
+
+		/**
+		 * A `display` declaration, restricted to the values the field offers.
+		 *
+		 * @param string $value Raw field value.
+		 *
+		 * @return string
+		 */
+		$display = static function ( string $value ): string {
+			return in_array( $value, array( 'inline', 'inline-block', 'block' ), true )
+				? 'display: ' . $value . ';'
+				: '';
+		};
+
+		return array(
+			$rule(
+				$elements,
+				static function ( array $value ): string {
+					$alignment = (string) ( $value['horizontalAlignment'] ?? '' );
+
+					return in_array( $alignment, array( 'flex-start', 'center', 'flex-end' ), true )
+						? 'justify-content: ' . $alignment . ';'
+						: '';
+				}
+			),
+			$rule(
+				// The gap is drawn as a spacer either side of the typed text rather than a
+				// flex gap, which is how the classic builder keeps it out of the run of text.
+				"{$elements} .text-container .text-item:first-child:after, {$elements} .text-container .text-item:last-child:before",
+				static function ( array $value ): string {
+					$gap = self::sanitize_css_length( (string) ( $value['textGap'] ?? '' ) );
+
+					return '' !== $gap ? 'width: ' . $gap . ';' : '';
+				}
+			),
+			$rule(
+				"{$elements} .text-item.prefix-element",
+				static function ( array $value ) use ( $display ): string {
+					return $display( (string) ( $value['prefixDisplayType'] ?? '' ) );
+				}
+			),
+			$rule(
+				"{$elements} .text-item.typing-element",
+				static function ( array $value ) use ( $display ): string {
+					return $display( (string) ( $value['typedDisplayType'] ?? '' ) );
+				}
+			),
+			$rule(
+				"{$elements} .text-item.suffix-element",
+				static function ( array $value ) use ( $display ): string {
+					return $display( (string) ( $value['suffixDisplayType'] ?? '' ) );
+				}
+			),
+			$rule(
+				$cursor,
+				static function ( array $value ): string {
+					$declarations = '';
+
+					$color = self::sanitize_css_background( (string) ( $value['customCursorIconColor'] ?? '' ) );
+					if ( '' !== $color ) {
+						$declarations .= 'color: ' . $color . ';';
+					}
+
+					$size = self::sanitize_css_length( (string) ( $value['customCursorIconSize'] ?? '' ) );
+					if ( '' !== $size ) {
+						$declarations .= 'font-size: ' . $size . ';';
+					}
+
+					$gap = self::sanitize_css_length( (string) ( $value['customCursorIconTextGap'] ?? '' ) );
+					if ( '' !== $gap ) {
+						$declarations .= 'margin-left: ' . $gap . ';';
+					}
+
+					/*
+					 * A chosen icon is an ETmodules glyph, so the cursor needs that typeface
+					 * for the character the render put there to draw as the icon.
+					 */
+					if ( 'on' === (string) ( $value['customCursorIconEnable'] ?? 'off' ) ) {
+						$declarations .= 'font-family: ETmodules !important;';
+					}
+
+					return $declarations;
+				}
+			),
 		);
 	}
 
@@ -249,6 +524,19 @@ class Typing_Text extends Module {
 		$cursor_icon = '|';
 		if ( 'off' !== ( $inner['typingCursor'] ?? 'on' ) ) {
 			$cursor_icon = $inner['typingCursorCharacter'] ?? '|';
+
+			/*
+			 * A chosen icon replaces the character outright: the cursor is a single node,
+			 * so the glyph and the character cannot both occupy it. The typeface comes from
+			 * the CSS rule this module emits for `.typed-cursor`.
+			 */
+			if ( 'on' === (string) ( $inner['customCursorIconEnable'] ?? 'off' ) ) {
+				$icon_glyph = self::resolve_icon( $inner['typingCursorIcon'] ?? array() );
+				if ( '' !== $icon_glyph ) {
+					$cursor_icon = $icon_glyph;
+					Divi::inject_fa_icons( $inner['typingCursorIcon'] ?? array() );
+				}
+			}
 		}
 
 		$typed_extra_options = wp_json_encode(

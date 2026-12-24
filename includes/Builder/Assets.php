@@ -48,6 +48,82 @@ class Assets implements Hookable {
 
 		// Enqueue Divi 5 (block) module library bundle in the Visual Builder.
 		add_action( 'divi_visual_builder_assets_after_enqueue_scripts', array( $this, 'enqueue_builder_5_scripts' ) );
+
+		// A form-styler module rendered, so the styled plugin's own stylesheet is needed.
+		add_action( 'divi_squad_form_styler_rendered', array( $this, 'enqueue_form_plugin_styles' ) );
+	}
+
+	/**
+	 * Enqueue one form plugin's stylesheet because a styler module just rendered its form.
+	 *
+	 * The styles below were previously reachable only through {@see self::enqueue_builder()},
+	 * which returns early outside the Visual Builder — so on the frontend nothing here ever
+	 * ran and a styled form arrived with the plugin's own CSS missing. Form plugins commonly
+	 * decide what to enqueue by scanning post content for their shortcode, and that scan finds
+	 * nothing: the shortcode is synthesised inside the module's render callback, long after
+	 * `wp_enqueue_scripts`. Divi core solves the same problem for its own Gravity Forms module
+	 * with an IntegrationAssetsProvider that scans block content up front.
+	 *
+	 * Enqueuing during render is late for the document head, but WordPress prints styles
+	 * enqueued after `wp_head` in the footer, so they still reach the page.
+	 *
+	 * Scripts are deliberately not covered: none of the routines below enqueue any, so this
+	 * restores exactly the stylesheets the Visual Builder already loads and nothing more.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $form_type Squad forms-element type key, e.g. `cf7`, `gravity_forms`.
+	 *
+	 * @return void
+	 */
+	public function enqueue_form_plugin_styles( string $form_type ): void {
+		static $done = array();
+
+		if ( isset( $done[ $form_type ] ) ) {
+			return;
+		}
+
+		$done[ $form_type ] = true;
+
+		try {
+			switch ( $form_type ) {
+				case 'cf7':
+					$this->enqueue_cf7_styles();
+					break;
+				case 'wpforms':
+					$this->enqueue_wpforms_styles();
+					break;
+				case 'gravity_forms':
+					$this->enqueue_gravity_styles();
+					break;
+				case 'ninja_forms':
+					$this->register_ninja_styles();
+					break;
+				case 'fluent_forms':
+					$this->register_fluent_styles();
+					break;
+				case 'forminator':
+					$this->register_forminator_styles();
+					break;
+				case 'formidable':
+					$this->register_formidable_styles();
+					break;
+				case 'sureforms':
+					$this->register_sureforms_styles();
+					break;
+				case 'everest_forms':
+					$this->register_everest_forms_styles();
+					break;
+				case 'happyforms':
+					$this->register_happyforms_styles();
+					break;
+				case 'weforms':
+					$this->register_weforms_styles();
+					break;
+			}
+		} catch ( Throwable $e ) {
+			divi_squad()->log_error( $e, sprintf( 'Failed to enqueue %s styles on the frontend', $form_type ) );
+		}
 	}
 
 	/**
@@ -540,8 +616,10 @@ class Assets implements Hookable {
 		$this->register_fluent_styles();
 		$this->register_forminator_styles();
 		$this->register_formidable_styles();
-		$this->register_metform_styles();
 		$this->register_sureforms_styles();
+		$this->register_everest_forms_styles();
+		$this->register_happyforms_styles();
+		$this->register_weforms_styles();
 	}
 
 	// Form plugin style registration methods.
@@ -784,29 +862,6 @@ class Assets implements Hookable {
 	}
 
 	/**
-	 * Register MetForm styles.
-	 *
-	 * @since 3.4.0
-	 *
-	 * @return void
-	 */
-	private function register_metform_styles(): void {
-		if ( ! class_exists( 'MetForm\Plugin' ) ) {
-			return;
-		}
-
-		try {
-			foreach ( array( 'metform-ui', 'metform-icons', 'metform-style' ) as $handle ) {
-				if ( wp_style_is( $handle, 'registered' ) ) {
-					wp_enqueue_style( $handle );
-				}
-			}
-		} catch ( Throwable $e ) {
-			divi_squad()->log_error( $e, 'Failed to enqueue MetForm styles' );
-		}
-	}
-
-	/**
 	 * Register SureForms styles.
 	 *
 	 * @since 3.4.0
@@ -826,6 +881,106 @@ class Assets implements Hookable {
 			}
 		} catch ( Throwable $e ) {
 			divi_squad()->log_error( $e, 'Failed to enqueue SureForms styles' );
+		}
+	}
+
+	/**
+	 * Register Everest Forms styles.
+	 *
+	 * Everest Forms registers a single frontend stylesheet, `everest-forms-general`
+	 * (`includes/class-evf-frontend-scripts.php`), and enqueues it only when it detects a
+	 * form on the page. A form embedded through this module is rendered too late for that
+	 * detection, which is the same reason every other styler here re-enqueues its plugin's
+	 * own stylesheet.
+	 *
+	 * The per-form `evf-frontend-default-css` sheet is deliberately not touched: Everest
+	 * Forms enqueues it from the shortcode itself when the form opts into its theme style,
+	 * so it is already handled by the time the form renders.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return void
+	 */
+	private function register_everest_forms_styles(): void {
+		if ( ! defined( 'EVF_VERSION' ) ) {
+			return;
+		}
+
+		try {
+			foreach ( array( 'everest-forms-general' ) as $handle ) {
+				if ( wp_style_is( $handle, 'registered' ) ) {
+					wp_enqueue_style( $handle );
+				}
+			}
+		} catch ( Throwable $e ) {
+			divi_squad()->log_error( $e, 'Failed to enqueue Everest Forms styles' );
+		}
+	}
+
+	/**
+	 * Register Happyforms styles.
+	 *
+	 * Happyforms splits its frontend CSS in two — `happyforms-color` and `happyforms-layout`,
+	 * registered by `HappyForms_Form_Assets::print_frontend_styles()` — and only when style
+	 * concatenation is off. With it on (the default) the plugin prints a plain `<link>` during
+	 * render instead, with no handle to enqueue and nothing to miss.
+	 *
+	 * So both handles are enqueued when they exist, and the concatenated path is left alone.
+	 * `happyforms-frontend` is deliberately not here: despite the name it is a *script*
+	 * handle, not a stylesheet.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return void
+	 */
+	private function register_happyforms_styles(): void {
+		if ( ! defined( 'HAPPYFORMS_VERSION' ) ) {
+			return;
+		}
+
+		try {
+			foreach ( array( 'happyforms-color', 'happyforms-layout' ) as $handle ) {
+				if ( wp_style_is( $handle, 'registered' ) ) {
+					wp_enqueue_style( $handle );
+				}
+			}
+		} catch ( Throwable $e ) {
+			divi_squad()->log_error( $e, 'Failed to enqueue Happyforms styles' );
+		}
+	}
+
+	/**
+	 * Register weForms styles.
+	 *
+	 * Frontend assets are enqueued by weForms from the shortcode itself
+	 * (`WeForms_Frontend_Form::render_shortcode()` calls `register_frontend()` then
+	 * `enqueue_frontend()`), which is late enough to be missed for a form embedded through
+	 * this module — the same reason every other styler here re-enqueues its plugin's own
+	 * stylesheet.
+	 *
+	 * The stylesheet is registered as `weforms-css`
+	 * (`WeForms_Scripts_Styles::get_frontend_styles()`), pointing at WP User Frontend's
+	 * `frontend-forms.css` — weForms is built on WPUF and ships its stylesheet under its own
+	 * handle. The vendor sheets it registers beside it (sweetalert2, jQuery UI) are left
+	 * alone: neither styles the form.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return void
+	 */
+	private function register_weforms_styles(): void {
+		if ( ! defined( 'WEFORMS_VERSION' ) ) {
+			return;
+		}
+
+		try {
+			foreach ( array( 'weforms-css' ) as $handle ) {
+				if ( wp_style_is( $handle, 'registered' ) ) {
+					wp_enqueue_style( $handle );
+				}
+			}
+		} catch ( Throwable $e ) {
+			divi_squad()->log_error( $e, 'Failed to enqueue weForms styles' );
 		}
 	}
 

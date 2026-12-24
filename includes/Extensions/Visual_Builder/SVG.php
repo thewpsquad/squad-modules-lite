@@ -19,8 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use DiviSquad\Extensions\Abstracts\Base_Extension;
 use DOMElement;
+use Throwable;
 use function add_filter;
 use function current_user_can;
+use function do_action;
 use function esc_html__;
 use function wp_check_filetype;
 
@@ -47,10 +49,32 @@ class SVG extends Base_Extension {
 	 * @return void
 	 */
 	public function load(): void {
-		add_filter( 'mime_types', array( $this, 'hook_add_extra_mime_types' ) );
-		add_filter( 'upload_mimes', array( $this, 'hook_add_extra_mime_types' ) );
-		add_filter( 'wp_check_filetype_and_ext', array( $this, 'enable_upload' ), 10, 4 );
-		add_filter( 'wp_handle_upload_prefilter', array( $this, 'sanitize_on_upload' ) );
+		try {
+			/**
+			 * Fires before the extension is loaded.
+			 *
+			 * @since 5.0.0
+			 *
+			 * @param SVG $instance The SVG extension object.
+			 */
+			do_action( 'divi_squad_ext_svg_before_loaded', $this );
+
+			add_filter( 'mime_types', array( $this, 'hook_add_extra_mime_types' ) );
+			add_filter( 'upload_mimes', array( $this, 'hook_add_extra_mime_types' ) );
+			add_filter( 'wp_check_filetype_and_ext', array( $this, 'enable_upload' ), 10, 4 );
+			add_filter( 'wp_handle_upload_prefilter', array( $this, 'sanitize_on_upload' ) );
+
+			/**
+			 * Fires after the extension is loaded.
+			 *
+			 * @since 5.0.0
+			 *
+			 * @param SVG $instance The SVG extension object.
+			 */
+			do_action( 'divi_squad_ext_svg_loaded', $this );
+		} catch ( Throwable $throwable ) {
+			divi_squad()->log_error( $throwable, 'SVG extension loading issue' );
+		}
 	}
 
 	/**
@@ -172,6 +196,15 @@ class SVG extends Base_Extension {
 		// Remove DOCTYPE / ENTITY declarations before parsing (XXE / entity expansion).
 		$markup = (string) preg_replace( '/<!(?:DOCTYPE|ENTITY)\b[^>]*>/i', '', $markup );
 
+		/*
+		 * Checked again, because the replace above can empty a string the check at the top of this
+		 * method found content in — a file consisting only of a DOCTYPE leaves nothing behind.
+		 * `loadXML()` on an empty string reports a parse error rather than doing anything useful.
+		 */
+		if ( '' === trim( $markup ) ) {
+			return null;
+		}
+
 		$dom = new \DOMDocument();
 
 		$previous = libxml_use_internal_errors( true );
@@ -249,7 +282,7 @@ class SVG extends Base_Extension {
 			$attributes[] = $attribute;
 		}
 		foreach ( $attributes as $attribute ) {
-			$attr_name  = strtolower( (string) $attribute->nodeName );
+			$attr_name  = strtolower( $attribute->nodeName );
 			$attr_value = (string) $attribute->nodeValue;
 
 			$is_event = 0 === strpos( $attr_name, 'on' );

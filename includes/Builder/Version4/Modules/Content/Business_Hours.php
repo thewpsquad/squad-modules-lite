@@ -614,6 +614,7 @@ class Business_Hours extends Module {
 		// wrapper background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => $day_wrapper,
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element .day-elements",
@@ -686,6 +687,7 @@ class Business_Hours extends Module {
 		// title background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => $title_bg,
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element .squad-bh-elements .bh-element.bh-title-wrapper",

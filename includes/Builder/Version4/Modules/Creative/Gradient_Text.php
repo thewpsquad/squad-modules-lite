@@ -233,6 +233,7 @@ class Gradient_Text extends Module {
 		// the typed text background with default, responsive, hover.
 		et_pb_background_options()->get_background_style(
 			array(
+				'module'                 => $this,
 				'base_prop_name'         => 'text_gradient',
 				'props'                  => $this->props,
 				'selector'               => "$this->main_css_element div .gradient-text-wrapper .gradient-text-element",

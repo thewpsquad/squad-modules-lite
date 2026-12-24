@@ -113,12 +113,30 @@ class Business_Hours_Child extends Module {
 						array(
 							'attrName'   => 'module',
 							'styleProps' => array(
-								'disabledOn' => array(
+								'disabledOn'     => array(
 									'disabledModuleVisibility' => $settings['disabledModuleVisibility'] ?? null,
+								),
+								'advancedStyles' => array(
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .day-elements",
+											'attr'                => $attrs['dayContent']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value     = (array) ( $params['attrValue'] ?? array() );
+												$alignment = (string) ( $value['wrapperTextOrientation'] ?? '' );
+
+												return in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true )
+													? 'text-align: ' . $alignment . ';'
+													: '';
+											},
+										),
+									),
 								),
 							),
 						)
 					),
+					$elements->style( array( 'attrName' => 'dayWrapper' ) ),
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],
@@ -191,7 +209,7 @@ class Business_Hours_Child extends Module {
 		}
 
 		return sprintf(
-			'<div class="day-elements et_pb_with_background"><span class="day-element day-name-text">%1$s</span><span class="day-element day-element-time">%2$s</span></div>',
+			'<div class="day-elements et_pb_with_background"><span class="day-element day-name-text">%1$s</span><span class="day-element day-element-divider"></span><span class="day-element day-element-time">%2$s</span></div>',
 			wp_kses_post( $day ),
 			wp_kses_post( $time_text )
 		);

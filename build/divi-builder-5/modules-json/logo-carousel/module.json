@@ -23,16 +23,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Slides Per View",
               "description": "Number of logos visible at once.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -92,6 +98,7 @@
               "label": "Slides Per View (Tablet)",
               "description": "Number of logos visible on tablet.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -116,6 +123,7 @@
               "label": "Slides Per View (Phone)",
               "description": "Number of logos visible on phone.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -140,6 +148,7 @@
               "label": "Space Between",
               "description": "Gap between logos (px).",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -164,6 +173,7 @@
               "label": "Loop",
               "description": "Loop slides continuously.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -182,6 +192,7 @@
               "label": "Transition Speed (ms)",
               "description": "Slide animation duration.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -207,6 +218,7 @@
               "label": "Logo Max Width",
               "description": "Maximum width of each logo (e.g. 160px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -225,6 +237,7 @@
               "label": "Logo Max Height",
               "description": "Maximum height of each logo (e.g. 80px).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -243,6 +256,7 @@
               "label": "Hover Effect",
               "description": "Effect applied to logos on hover.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -277,6 +291,7 @@
               "label": "Resting Opacity",
               "description": "Logo opacity at rest (when Hover Effect is Opacity).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -302,6 +317,7 @@
               "label": "Enable Autoplay",
               "description": "Automatically advance slides.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -320,6 +336,7 @@
               "label": "Autoplay Delay (ms)",
               "description": "Milliseconds between auto-advances.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -345,6 +362,7 @@
               "label": "Show Arrows",
               "description": "Display previous/next arrow buttons.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -363,6 +381,7 @@
               "label": "Show Dots",
               "description": "Display pagination dots.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

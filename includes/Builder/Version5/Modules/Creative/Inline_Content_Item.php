@@ -351,18 +351,21 @@ class Inline_Content_Item extends Module {
 	 * @return string Inner HTML, or an empty string when no icon is selected.
 	 */
 	protected static function render_icon( array $item ): string {
-		$icon_raw = (string) ( $item['icon'] ?? '' );
-		if ( '' === $icon_raw ) {
+		// Divi 5 stores the picker value as `{unicode, type, weight}`. Casting that to a
+		// string yields the literal `Array`, so the glyph has to come from the resolver
+		// rather than from Divi 4's string-based decoder.
+		$icon_raw = $item['icon'] ?? array();
+
+		$icon_value = self::resolve_icon( $icon_raw );
+		if ( '' === $icon_value ) {
 			return '';
 		}
 
 		Divi::inject_fa_icons( $icon_raw );
 
-		$icon_value = et_pb_get_extended_font_icon_value( $icon_raw, true );
-
 		$html = sprintf(
 			'<span class="squad-inline__icon"><span class="et-pb-icon">%s</span></span>',
-			wp_kses_post( $icon_value )
+			esc_html( $icon_value )
 		);
 
 		return self::maybe_wrap_link( $html, $item );

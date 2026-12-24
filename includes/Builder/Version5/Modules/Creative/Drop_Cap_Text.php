@@ -115,6 +115,7 @@ class Drop_Cap_Text extends Module {
 							),
 						)
 					),
+					$elements->style( array( 'attrName' => 'dropCapLetter' ) ),
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],

@@ -13,6 +13,9 @@
     "innerContent": {
       "desktop": {
         "value": {
+          "mediaSize": "48px",
+          "mediaSpacing": "12px",
+          "contentAlignment": "center",
           "startNumber": "0",
           "endNumber": "100",
           "numberPrefix": "",

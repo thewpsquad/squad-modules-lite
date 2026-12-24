@@ -23,6 +23,7 @@ use DiviSquad\Rest_API_Routes\Version1\Extensions as Extensions_Version1;
 use DiviSquad\Rest_API_Routes\Version1\Extensions\Copy;
 use DiviSquad\Rest_API_Routes\Version1\Extensions\Login_Experience as Login_Experience_Route;
 use DiviSquad\Rest_API_Routes\Version1\Modules as Modules_Version1;
+use DiviSquad\Rest_API_Routes\Version1\Modules\Form_Styler as Form_Styler_Route;
 use DiviSquad\Rest_API_Routes\Version1\Modules\Post_Grid;
 use DiviSquad\Rest_API_Routes\Version1\Notices\Admin_Notices;
 use DiviSquad\Rest_API_Routes\Version1\Whats_New\Changelog;
@@ -100,6 +101,7 @@ class Rest_Routes {
 
 		// Module-specific routes.
 		$this->register_route_class( Post_Grid::class );
+		$this->register_route_class( Form_Styler_Route::class );
 
 		// Extension-specific routes.
 		$this->register_route_class( Copy::class );

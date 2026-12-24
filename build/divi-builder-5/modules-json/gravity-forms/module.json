@@ -4,7 +4,7 @@
   "d4Shortcode": "disq_form_styler_gravity_forms",
   "title": "Gravity Forms",
   "titles": "Gravity Forms",
-  "moduleIcon": "squad-modules/form-styler",
+  "moduleIcon": "squad-modules/gravity-forms",
   "moduleClassName": "disq_form_styler_gravity_forms",
   "category": "module",
   "folder": "squad-modules",
@@ -22,16 +22,20 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,7 +73,8 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": "content"
               },
               "render": true,
               "priority": 10,
@@ -90,7 +95,8 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": "content"
               },
               "render": true,
               "priority": 30,
@@ -108,7 +114,8 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": "content"
               },
               "render": true,
               "priority": 40,
@@ -131,7 +138,10 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": [
+                  "script"
+                ]
               },
               "render": true,
               "priority": 10,
@@ -152,7 +162,10 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": [
+                  "html"
+                ]
               },
               "render": true,
               "priority": 20,
@@ -173,7 +186,10 @@
               "features": {
                 "responsive": false,
                 "hover": false,
-                "sticky": false
+                "sticky": false,
+                "preset": [
+                  "html"
+                ]
               },
               "render": true,
               "priority": 30,
@@ -250,6 +266,63 @@
       "type": "object",
       "selector": "{{selector}} .gform_wrapper .gform_fields",
       "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "columnGap": {
+              "groupSlug": "designFieldsWrapper",
+              "attrName": "fieldsWrapper.innerContent",
+              "subName": "columnGap",
+              "label": "Column Gaps",
+              "description": "Space between the columns of the field grid. Gravity Forms lays its fields out in a grid, so this overrides its own gap — a margin on the fields cannot move them apart.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 5,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "rowGap": {
+              "groupSlug": "designFieldsWrapper",
+              "attrName": "fieldsWrapper.innerContent",
+              "subName": "rowGap",
+              "label": "Row Gaps",
+              "description": "Space between the rows of the field grid.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 6,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
         "decoration": {
           "spacing": {
             "groupType": "group-item",
@@ -271,6 +344,63 @@
       "type": "object",
       "selector": "{{selector}} .gform_wrapper .gform_footer, {{selector}} .gform_wrapper .gform-footer",
       "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "marginStart": {
+              "groupSlug": "designFormFooter",
+              "attrName": "formFooter.innerContent",
+              "subName": "marginStart",
+              "label": "Footer Space Above",
+              "description": "Space between the fields and the footer that holds the submit button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            },
+            "marginEnd": {
+              "groupSlug": "designFormFooter",
+              "attrName": "formFooter.innerContent",
+              "subName": "marginEnd",
+              "label": "Footer Space Below",
+              "description": "Space below the footer that holds the submit button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
         "decoration": {
           "background": {
             "groupType": "group-item",
@@ -389,7 +519,7 @@
     },
     "field": {
       "type": "object",
-      "selector": "{{selector}} .gform_wrapper input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):not([type=\"button\"]):not([type=\"hidden\"]):not(.gform-phone__search), {{selector}} .gform_wrapper textarea, {{selector}} .gform_wrapper select, {{selector}} .gform_wrapper button.gform-phone__country-selector",
+      "selector": "{{selector}} .gform_wrapper input:not([type=\"radio\"]):not([type=\"checkbox\"]):not([type=\"submit\"]):not([type=\"button\"]):not([type=\"hidden\"]):not(.gform-phone__search), {{selector}} .gform_wrapper textarea, {{selector}} .gform_wrapper select, {{selector}} .gform_wrapper button.gform-phone__country-selector, {{selector}} .gform_wrapper .gform-phone__dial-code, {{selector}} .gform_wrapper .chosen-container-multi .chosen-choices li.search-field input[type=\"text\"], {{selector}} .gform_wrapper .chosen-container-single .chosen-search input[type=\"text\"], {{selector}} .gform_wrapper .chosen-rtl .chosen-search input[type=\"text\"], {{selector}} .gform_wrapper div.form_saved_message div.form_saved_message_emailform form input[type=\"email\"]",
       "elementType": "field",
       "settings": {
         "advanced": {},
@@ -466,7 +596,7 @@
     },
     "fieldDescription": {
       "type": "object",
-      "selector": "{{selector}} .gform_wrapper .gfield_description:not(.gfield_validation_message):not(.validation_message), {{selector}} .gform_wrapper .gsection_description, {{selector}} .gform_wrapper .gfield_consent_description",
+      "selector": "{{selector}} .gform_wrapper .gfield_description:not(.gfield_validation_message):not(.validation_message):not(.gsection_description):not(.gfield_consent_description)",
       "settings": {
         "decoration": {
           "font": {
@@ -534,7 +664,7 @@
     },
     "requiredIndicator": {
       "type": "object",
-      "selector": "{{selector}} .gfield_required, {{selector}} .gfield_required_text",
+      "selector": "{{selector}} .gform_wrapper .gform-field-label .gfield_required, {{selector}} .gform_wrapper .gfield_required, {{selector}} .gform_wrapper .gfield_required_text",
       "settings": {
         "decoration": {
           "font": {
@@ -673,12 +803,25 @@
       "selector": "{{selector}} .ginput_complex, {{selector}} .ginput_container_address",
       "settings": {
         "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designComplexField",
+              "attrName": "complexField.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
           "spacing": {
             "groupType": "group-item",
             "item": {
               "groupSlug": "designComplexField",
               "attrName": "complexField.decoration.spacing",
-              "priority": 10,
+              "priority": 20,
               "render": true,
               "component": {
                 "name": "divi/spacing",
@@ -691,7 +834,7 @@
     },
     "fieldLabel": {
       "type": "object",
-      "selector": "{{selector}} .gform_wrapper label.gfield_label, {{selector}} .gform_wrapper legend.gfield_label, {{selector}} .gform_wrapper .gform-field-label",
+      "selector": "{{selector}} .gform_wrapper label.gfield_label, {{selector}} .gform_wrapper legend.gfield_label, {{selector}} .gform_wrapper .gform-field-label:not(.gform-field-label--type-sub):not(.gform-field-label--type-sub-large)",
       "settings": {
         "decoration": {
           "font": {
@@ -733,8 +876,55 @@
     },
     "checkboxRadio": {
       "type": "object",
-      "selector": "{{selector}} .gform_wrapper .gfield input[type=\"checkbox\"], {{selector}} .gform_wrapper .gfield input[type=\"radio\"], {{selector}} .gform_wrapper .gfield_checkbox label, {{selector}} .gform_wrapper .gfield_radio label, {{selector}} .gform_wrapper .ginput_container_consent .gfield_consent_label",
+      "selector": "{{selector}} .gform_wrapper .gfield input[type=\"checkbox\"], {{selector}} .gform_wrapper .gfield input[type=\"radio\"], {{selector}} .gform_wrapper .gfield_checkbox .gchoice > input[type=\"checkbox\"] + label, {{selector}} .gform_wrapper .gfield_radio .gchoice > input[type=\"radio\"] + label, {{selector}} .gform_wrapper .ginput_container_consent input[type=\"checkbox\"] + .gfield_consent_label",
       "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "checkedColor": {
+              "groupSlug": "designCheckboxRadio",
+              "attrName": "checkboxRadio.innerContent",
+              "subName": "checkedColor",
+              "label": "Checked Label Colour",
+              "description": "Colour of the label beside a checked choice.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "accentColor": {
+              "groupSlug": "designCheckboxRadio",
+              "attrName": "checkboxRadio.innerContent",
+              "subName": "accentColor",
+              "label": "Checkbox and Radio Colour",
+              "description": "The colour a checkbox or radio is drawn in when it is ticked. Browsers paint these controls themselves, so this is the one colour they take.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            }
+          }
+        },
         "decoration": {
           "border": {
             "groupType": "group-item",
@@ -778,9 +968,30 @@
         }
       }
     },
+    "checkboxRadioInput": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gfield input[type=\"checkbox\"], {{selector}} .gform_wrapper .gfield input[type=\"radio\"], {{selector}} .gform_wrapper .ginput_container_consent input[type=\"checkbox\"]",
+      "settings": {
+        "decoration": {
+          "sizing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designCheckboxRadioInput",
+              "attrName": "checkboxRadioInput.decoration.sizing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/sizing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
     "submitButton": {
       "type": "object",
-      "selector": "body {{selector}}.disq_form_styler_gravity_forms .gform_wrapper .gform_button.button",
+      "selector": "body {{selector}}.disq_form_styler_gravity_forms.disq_form_styler_gravity_forms .gform_wrapper .gform_button.button",
       "elementType": "button",
       "settings": {
         "advanced": {},
@@ -912,6 +1123,220 @@
             "item": {
               "groupSlug": "designImageChoice",
               "attrName": "imageChoice.decoration.spacing",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "listField": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gfield_list",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designListField",
+              "attrName": "listField.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designListField",
+              "attrName": "listField.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designListField",
+              "attrName": "listField.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designListField",
+              "attrName": "listField.decoration.font",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designListField",
+              "attrName": "listField.decoration.spacing",
+              "priority": 50,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "consentField": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gfield_consent_description",
+      "settings": {
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designConsentField",
+              "attrName": "consentField.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designConsentField",
+              "attrName": "consentField.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "pageSteps": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gf_page_steps",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPageSteps",
+              "attrName": "pageSteps.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPageSteps",
+              "attrName": "pageSteps.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPageSteps",
+              "attrName": "pageSteps.decoration.spacing",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "progressBar": {
+      "type": "object",
+      "selector": "{{selector}} .gform_wrapper .gf_progressbar_wrapper",
+      "settings": {
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designProgressBar",
+              "attrName": "progressBar.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designProgressBar",
+              "attrName": "progressBar.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designProgressBar",
+              "attrName": "progressBar.decoration.font",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designProgressBar",
+              "attrName": "progressBar.decoration.spacing",
               "priority": 40,
               "render": true,
               "component": {
@@ -1301,6 +1726,17 @@
           }
         }
       },
+      "designCheckboxRadioInput": {
+        "panel": "design",
+        "priority": 131,
+        "groupName": "designCheckboxRadioInput",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Checkbox & Radio Size"
+          }
+        }
+      },
       "designComplexField": {
         "panel": "design",
         "priority": 140,
@@ -1412,7 +1848,51 @@
         "component": {
           "name": "divi/composite",
           "props": {
-            "groupLabel": "Image Choice"
+            "groupLabel": "Checkbox & Radio Image"
+          }
+        }
+      },
+      "designListField": {
+        "panel": "design",
+        "priority": 191,
+        "groupName": "designListField",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "List Fields"
+          }
+        }
+      },
+      "designConsentField": {
+        "panel": "design",
+        "priority": 192,
+        "groupName": "designConsentField",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Consent Field"
+          }
+        }
+      },
+      "designPageSteps": {
+        "panel": "design",
+        "priority": 193,
+        "groupName": "designPageSteps",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Page Steps"
+          }
+        }
+      },
+      "designProgressBar": {
+        "panel": "design",
+        "priority": 194,
+        "groupName": "designProgressBar",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Progress Bar"
           }
         }
       },

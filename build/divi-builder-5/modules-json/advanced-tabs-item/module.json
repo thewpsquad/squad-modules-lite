@@ -52,6 +52,7 @@
               "label": "Tab Title",
               "description": "The label shown on the tab button.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -70,6 +71,7 @@
               "label": "Tab Icon",
               "description": "Optional icon shown next to the tab title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -88,6 +90,7 @@
               "label": "Content",
               "description": "The body content shown when this tab is active.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

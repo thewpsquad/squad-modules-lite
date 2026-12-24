@@ -401,6 +401,80 @@ class Number_Counter extends Module {
 	}
 
 	/**
+	 * Emit the media and alignment rules that only ever reached the builder canvas.
+	 *
+	 * `media_size`, `media_spacing` and `content_alignment` are declared as fields and
+	 * drawn by `stylesheets-builder.ts`, so they respond while editing — but nothing
+	 * generated the matching frontend CSS, and the published page ignored all three. The
+	 * Divi 5 module reads the same values, so generating them here keeps the builders in
+	 * step rather than fixing only the newer one.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return void
+	 */
+	protected function squad_generate_media_styles(): void {
+		$media_size = $this->squad_sanitize_css_length( (string) $this->prop( 'media_size', '' ) );
+		if ( '' !== $media_size ) {
+			// An icon is a glyph and an image is a box, so the same setting has to reach
+			// both font-size and the box metrics.
+			self::set_style(
+				$this->slug,
+				array(
+					'selector'    => "$this->main_css_element .squad-counter__icon",
+					'declaration' => "font-size: $media_size; width: $media_size; height: $media_size;",
+				)
+			);
+			self::set_style(
+				$this->slug,
+				array(
+					'selector'    => "$this->main_css_element .squad-counter__icon img",
+					'declaration' => "width: $media_size; height: $media_size;",
+				)
+			);
+		}
+
+		$declarations = '';
+
+		// The stylesheet lays the media out with this custom property, so one value works
+		// for all three media positions.
+		$media_spacing = $this->squad_sanitize_css_length( (string) $this->prop( 'media_spacing', '' ) );
+		if ( '' !== $media_spacing ) {
+			$declarations .= "--squad-counter-media-gap: $media_spacing;";
+		}
+
+		$alignment = (string) $this->prop( 'content_alignment', '' );
+		if ( in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true ) ) {
+			$declarations .= "text-align: $alignment;";
+		}
+
+		if ( '' !== $declarations ) {
+			self::set_style(
+				$this->slug,
+				array(
+					'selector'    => "$this->main_css_element .squad-counter",
+					'declaration' => $declarations,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Allow only a bare CSS length through, so a stored value cannot break out of a rule.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value Raw field value.
+	 *
+	 * @return string The value when it is a number and a known unit, otherwise an empty string.
+	 */
+	protected function squad_sanitize_css_length( string $value ): string {
+		$value = trim( $value );
+
+		return 1 === preg_match( '/^\d+(\.\d+)?(px|em|rem|%|vh|vw|vmin|vmax|ch|ex|cm|mm|pt|pc)$/', $value ) ? $value : '';
+	}
+
+	/**
 	 * Render module output.
 	 *
 	 * @since 4.0.0
@@ -413,6 +487,8 @@ class Number_Counter extends Module {
 	 */
 	public function render( $attrs, $content, $render_slug ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassAfterLastUsed
 		wp_enqueue_script( 'squad-module-number-counter' );
+
+		$this->squad_generate_media_styles();
 
 		$use_media  = (string) $this->prop( 'use_media', 'none' );
 		$media_html = '';

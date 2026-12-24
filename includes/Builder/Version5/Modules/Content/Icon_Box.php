@@ -321,7 +321,7 @@ class Icon_Box extends Module {
 		$type = (string) ( $inner['elementType'] ?? 'icon' );
 
 		if ( 'image' === $type ) {
-			$image = (string) ( $inner['image'] ?? '' );
+			$image = self::resolve_upload_url( $inner['image'] ?? '' );
 			if ( '' === $image ) {
 				return '';
 			}
@@ -334,7 +334,7 @@ class Icon_Box extends Module {
 		}
 
 		if ( 'lottie' === $type ) {
-			$src = (string) ( $inner['lottieSrc'] ?? '' );
+			$src = self::resolve_upload_url( $inner['lottieSrc'] ?? '' );
 			if ( '' === $src ) {
 				return '';
 			}

@@ -17,16 +17,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -67,6 +72,7 @@
               "label": "Source Type",
               "description": "Choose a source type to display from your lottie.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -95,6 +101,7 @@
               "label": "External URL",
               "description": "Enter the URL of the Lottie JSON animation to display.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -116,6 +123,7 @@
               "label": "Upload a Lottie json",
               "description": "A json file is chosen for lottie.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -134,6 +142,9 @@
               "label": "Animation Interaction",
               "description": "Here you can choose interactivity with your Lottie animation.",
               "features": {
+                "preset": [
+                  "html"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -174,6 +185,7 @@
               "label": "On Mouseout Action",
               "description": "Here you can choose an action when mouse out with your Lottie animation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -202,6 +214,7 @@
               "label": "On Click Action",
               "description": "Here you can choose an action when click with your Lottie animation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -230,6 +243,7 @@
               "label": "Relative To",
               "description": "Here you can choose a relation when scroll event with your Lottie animation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -258,6 +272,7 @@
               "label": "Play On Hover",
               "description": "Here you can choose whether or not your Lottie will animate on hover.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -276,6 +291,9 @@
               "label": "Loop",
               "description": "Here you can choose whether or not your Lottie will animate in loop.",
               "features": {
+                "preset": [
+                  "html"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -294,6 +312,7 @@
               "label": "Amount Of Loops",
               "description": "Enter the number of times you wish to have the animation loop before stopping.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -319,6 +338,7 @@
               "label": "Delay",
               "description": "Delay the lottie animation (in ms).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -344,6 +364,9 @@
               "label": "Animation Speed",
               "description": "The speed of the animation.",
               "features": {
+                "preset": [
+                  "html"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -369,6 +392,9 @@
               "label": "Play Mode",
               "description": "Here you can choose play mode for your Lottie animation.",
               "features": {
+                "preset": [
+                  "html"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -397,6 +423,9 @@
               "label": "Direction",
               "description": "Here you can choose play direction for your Lottie animation.",
               "features": {
+                "preset": [
+                  "html"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -425,6 +454,7 @@
               "label": "Render",
               "description": "Here you can choose renderer for your Lottie animation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -453,6 +483,10 @@
               "label": "Lottie Color",
               "description": "Here you can define a custom color for lottie image.",
               "features": {
+                "preset": [
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -471,6 +505,10 @@
               "label": "Lottie Width",
               "description": "Here you can choose lottie width.",
               "features": {
+                "preset": [
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -495,6 +533,10 @@
               "label": "Lottie Height",
               "description": "Here you can choose lottie height.",
               "features": {
+                "preset": [
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

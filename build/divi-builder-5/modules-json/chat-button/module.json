@@ -23,10 +23,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +38,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +74,7 @@
               "label": "Position",
               "description": "Screen corner the floating button is pinned to.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -103,6 +109,7 @@
               "label": "Toggle Icon",
               "description": "Icon shown on the floating launcher button.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -121,6 +128,7 @@
               "label": "Toggle Aria Label",
               "description": "Accessible label for the launcher button.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -139,6 +147,7 @@
               "label": "Panel Header",
               "description": "Heading shown at the top of the chat panel.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -157,6 +166,7 @@
               "label": "Greeting",
               "description": "Optional greeting bubble shown inside the panel.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -175,6 +185,7 @@
               "label": "Online Hours",
               "description": "Only show the chat button during set hours (visitor local time).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -193,6 +204,7 @@
               "label": "Start Hour",
               "description": "Hour the chat becomes available (0–23).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -218,6 +230,7 @@
               "label": "End Hour",
               "description": "Hour the chat becomes unavailable (0–23).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -243,6 +256,9 @@
               "label": "Button Color",
               "description": "Background color of the floating launcher button.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

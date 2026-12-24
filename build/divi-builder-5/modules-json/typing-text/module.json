@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Before Text",
               "description": "The before text will appear in with your texts.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -88,6 +94,9 @@
               "description": "The typing text will appear in with your texts.",
               "render": true,
               "priority": 20,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/sortable-list",
@@ -111,6 +120,7 @@
               "label": "After Text",
               "description": "The after text will appear in with your texts.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -131,6 +141,9 @@
               "description": "Choose a tag to display with your texts.",
               "render": true,
               "priority": 40,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/select",
@@ -175,6 +188,9 @@
               "description": "Here you can choose how much speed in the typing text.",
               "render": true,
               "priority": 10,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/range",
@@ -193,6 +209,9 @@
               "description": "Here you can choose how much delay to start the typing text.",
               "render": true,
               "priority": 20,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/range",
@@ -211,6 +230,9 @@
               "description": "Here you can choose how much speed to delete the typing text.",
               "render": true,
               "priority": 30,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/range",
@@ -229,6 +251,9 @@
               "description": "Here you can choose how much delay to delete the typing text.",
               "render": true,
               "priority": 40,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/range",
@@ -247,6 +272,9 @@
               "description": "Here you can choose whether or not enable loop for the typing effect.",
               "render": true,
               "priority": 50,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
@@ -260,6 +288,9 @@
               "description": "Here you can choose whether or not enable shuffle the string effect.",
               "render": true,
               "priority": 60,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
@@ -273,6 +304,9 @@
               "description": "Here you can choose whether or not enable fade out instead of backspace effect.",
               "render": true,
               "priority": 70,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
@@ -286,6 +320,9 @@
               "description": "Here you can choose how much delay to fade out the typing text.",
               "render": true,
               "priority": 80,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/range",
@@ -304,6 +341,9 @@
               "description": "Here you can choose whether or not show the cursor for the typing effect.",
               "render": true,
               "priority": 90,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
@@ -317,6 +357,9 @@
               "description": "The cursor character will appear in the cursor pointer.",
               "render": true,
               "priority": 100,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/text"
@@ -330,9 +373,288 @@
               "description": "Here you can choose whether or not remove the cursor after completed the typing effect.",
               "render": true,
               "priority": 110,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/toggle"
+              }
+            },
+            "customCursorIconEnable": {
+              "groupSlug": "contentCursor",
+              "attrName": "content.innerContent",
+              "subName": "customCursorIconEnable",
+              "label": "Use Custom Cursor Icon",
+              "description": "Replace the typing cursor with an icon of your own.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "typingCursorIcon": {
+              "groupSlug": "contentCursor",
+              "attrName": "content.innerContent",
+              "subName": "typingCursorIcon",
+              "label": "Cursor Icon",
+              "description": "The icon drawn in place of the typing cursor.",
+              "features": {
+                "preset": "content",
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/icon-picker"
+              }
+            },
+            "customCursorIconColor": {
+              "groupSlug": "designCursor",
+              "attrName": "content.innerContent",
+              "subName": "customCursorIconColor",
+              "label": "Cursor Color",
+              "description": "The colour of the typing cursor.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "customCursorIconSize": {
+              "groupSlug": "designCursor",
+              "attrName": "content.innerContent",
+              "subName": "customCursorIconSize",
+              "label": "Cursor Size",
+              "description": "The size of the typing cursor.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "customCursorIconTextGap": {
+              "groupSlug": "designCursor",
+              "attrName": "content.innerContent",
+              "subName": "customCursorIconTextGap",
+              "label": "Cursor Gap",
+              "description": "The space between the text and the cursor.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "groupSlug": "designLayout",
+              "attrName": "content.innerContent",
+              "subName": "horizontalAlignment",
+              "label": "Horizontal Alignment",
+              "description": "How the whole line of text is aligned in the module.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "textGap": {
+              "groupSlug": "designLayout",
+              "attrName": "content.innerContent",
+              "subName": "textGap",
+              "label": "Gap Between Texts",
+              "description": "The space between the prefix, typed text and suffix.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "prefixDisplayType": {
+              "groupSlug": "designPrefix",
+              "attrName": "content.innerContent",
+              "subName": "prefixDisplayType",
+              "label": "Prefix Display Type",
+              "description": "How the prefix flows next to the typed text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "inline": {
+                      "label": "Inline"
+                    },
+                    "inline-block": {
+                      "label": "Inline Block"
+                    },
+                    "block": {
+                      "label": "Block"
+                    }
+                  }
+                }
+              }
+            },
+            "typedDisplayType": {
+              "groupSlug": "designTyped",
+              "attrName": "content.innerContent",
+              "subName": "typedDisplayType",
+              "label": "Typed Display Type",
+              "description": "How the typed text flows next to the prefix and suffix.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "inline": {
+                      "label": "Inline"
+                    },
+                    "inline-block": {
+                      "label": "Inline Block"
+                    },
+                    "block": {
+                      "label": "Block"
+                    }
+                  }
+                }
+              }
+            },
+            "suffixDisplayType": {
+              "groupSlug": "designSuffix",
+              "attrName": "content.innerContent",
+              "subName": "suffixDisplayType",
+              "label": "Suffix Display Type",
+              "description": "How the suffix flows next to the typed text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "inline": {
+                      "label": "Inline"
+                    },
+                    "inline-block": {
+                      "label": "Inline Block"
+                    },
+                    "block": {
+                      "label": "Block"
+                    }
+                  }
+                }
               }
             }
           }
@@ -372,6 +694,435 @@
           }
         }
       }
+    },
+    "textWrapper": {
+      "type": "object",
+      "selector": "{{selector}} .text-elements",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designWrapperSpacing",
+              "attrName": "textWrapper.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "prefixElement": {
+      "type": "object",
+      "selector": "{{selector}} .text-elements .text-item.prefix-element",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "clipEnable": {
+              "groupSlug": "designPrefix",
+              "attrName": "prefixElement.innerContent",
+              "subName": "clipEnable",
+              "label": "Prefix Use Text Clip",
+              "description": "Fill and outline this text yourself instead of letting the text colour do it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "bgClipEnable": {
+              "groupSlug": "designPrefix",
+              "attrName": "prefixElement.innerContent",
+              "subName": "bgClipEnable",
+              "label": "Prefix Clip Background to Text",
+              "description": "Show the background through the text rather than behind it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 51,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "fillColor": {
+              "groupSlug": "designPrefix",
+              "attrName": "prefixElement.innerContent",
+              "subName": "fillColor",
+              "label": "Prefix Fill Colour",
+              "description": "The colour inside the letters.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 52,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "strokeColor": {
+              "groupSlug": "designPrefix",
+              "attrName": "prefixElement.innerContent",
+              "subName": "strokeColor",
+              "label": "Prefix Stroke Colour",
+              "description": "The colour of the outline around the letters.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 53,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "strokeWidth": {
+              "groupSlug": "designPrefix",
+              "attrName": "prefixElement.innerContent",
+              "subName": "strokeWidth",
+              "label": "Prefix Stroke Width",
+              "description": "How thick that outline is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 54,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 20,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designPrefixSpacing",
+              "attrName": "prefixElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "typedElement": {
+      "type": "object",
+      "selector": "{{selector}} .text-elements .text-item.typing-element",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "clipEnable": {
+              "groupSlug": "designTyped",
+              "attrName": "typedElement.innerContent",
+              "subName": "clipEnable",
+              "label": "Typed Use Text Clip",
+              "description": "Fill and outline this text yourself instead of letting the text colour do it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "bgClipEnable": {
+              "groupSlug": "designTyped",
+              "attrName": "typedElement.innerContent",
+              "subName": "bgClipEnable",
+              "label": "Typed Clip Background to Text",
+              "description": "Show the background through the text rather than behind it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 51,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "fillColor": {
+              "groupSlug": "designTyped",
+              "attrName": "typedElement.innerContent",
+              "subName": "fillColor",
+              "label": "Typed Fill Colour",
+              "description": "The colour inside the letters.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 52,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "strokeColor": {
+              "groupSlug": "designTyped",
+              "attrName": "typedElement.innerContent",
+              "subName": "strokeColor",
+              "label": "Typed Stroke Colour",
+              "description": "The colour of the outline around the letters.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 53,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "strokeWidth": {
+              "groupSlug": "designTyped",
+              "attrName": "typedElement.innerContent",
+              "subName": "strokeWidth",
+              "label": "Typed Stroke Width",
+              "description": "How thick that outline is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 54,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 20,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designTypedSpacing",
+              "attrName": "typedElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "suffixElement": {
+      "type": "object",
+      "selector": "{{selector}} .text-elements .text-item.suffix-element",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "clipEnable": {
+              "groupSlug": "designSuffix",
+              "attrName": "suffixElement.innerContent",
+              "subName": "clipEnable",
+              "label": "Suffix Use Text Clip",
+              "description": "Fill and outline this text yourself instead of letting the text colour do it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "bgClipEnable": {
+              "groupSlug": "designSuffix",
+              "attrName": "suffixElement.innerContent",
+              "subName": "bgClipEnable",
+              "label": "Suffix Clip Background to Text",
+              "description": "Show the background through the text rather than behind it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 51,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "fillColor": {
+              "groupSlug": "designSuffix",
+              "attrName": "suffixElement.innerContent",
+              "subName": "fillColor",
+              "label": "Suffix Fill Colour",
+              "description": "The colour inside the letters.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 52,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "strokeColor": {
+              "groupSlug": "designSuffix",
+              "attrName": "suffixElement.innerContent",
+              "subName": "strokeColor",
+              "label": "Suffix Stroke Colour",
+              "description": "The colour of the outline around the letters.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 53,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "strokeWidth": {
+              "groupSlug": "designSuffix",
+              "attrName": "suffixElement.innerContent",
+              "subName": "strokeWidth",
+              "label": "Suffix Stroke Width",
+              "description": "How thick that outline is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 54,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 20,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSuffixSpacing",
+              "attrName": "suffixElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "customCssFields": {
@@ -403,6 +1154,122 @@
   },
   "settings": {
     "groups": {
+      "contentCursor": {
+        "panel": "content",
+        "priority": 40,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Cursor Icon"
+          }
+        }
+      },
+      "designLayout": {
+        "panel": "design",
+        "priority": 5,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Layout"
+          }
+        }
+      },
+      "designCursor": {
+        "panel": "design",
+        "priority": 6,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Cursor"
+          }
+        }
+      },
+      "designPrefix": {
+        "panel": "design",
+        "priority": 7,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Prefix"
+          }
+        }
+      },
+      "designTyped": {
+        "panel": "design",
+        "priority": 8,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Typed Text"
+          }
+        }
+      },
+      "designSuffix": {
+        "panel": "design",
+        "priority": 9,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Suffix"
+          }
+        }
+      },
+      "designWrapperSpacing": {
+        "panel": "design",
+        "priority": 10,
+        "groupName": "designWrapperSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Row Spacing"
+          }
+        }
+      },
+      "designPrefixSpacing": {
+        "panel": "design",
+        "priority": 11,
+        "groupName": "designPrefixSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Prefix Spacing"
+          }
+        }
+      },
+      "designTypedSpacing": {
+        "panel": "design",
+        "priority": 12,
+        "groupName": "designTypedSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Typed Spacing"
+          }
+        }
+      },
+      "designSuffixSpacing": {
+        "panel": "design",
+        "priority": 13,
+        "groupName": "designSuffixSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Suffix Spacing"
+          }
+        }
+      },
       "contentTyping": {
         "panel": "content",
         "priority": 10,

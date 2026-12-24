@@ -127,12 +127,51 @@ class Step_Flow_Item extends Module {
 						array(
 							'attrName'   => 'module',
 							'styleProps' => array(
-								'disabledOn' => array(
+								'disabledOn'     => array(
 									'disabledModuleVisibility' => $settings['disabledModuleVisibility'] ?? null,
+								),
+								'advancedStyles' => array(
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .squad-step-flow__marker",
+											'attr'                => $attrs['slideItem']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value        = (array) ( $params['attrValue'] ?? array() );
+												$declarations = '';
+
+												// The marker is a circle, so one setting drives both axes.
+												$size = self::sanitize_css_length( (string) ( $value['markerSize'] ?? '' ) );
+												if ( '' !== $size ) {
+													$declarations .= 'width: ' . $size . ';height: ' . $size . ';';
+												}
+
+												$color = self::sanitize_css_background( (string) ( $value['markerColor'] ?? '' ) );
+												if ( '' !== $color ) {
+													$declarations .= 'color: ' . $color . ';';
+												}
+
+												$background = self::sanitize_css_background( (string) ( $value['markerBgColor'] ?? '' ) );
+												if ( '' !== $background ) {
+													$declarations .= 'background-color: ' . $background . ';';
+												}
+
+												return $declarations;
+											},
+										),
+									),
 								),
 							),
 						)
 					),
+
+					/*
+					 * Every other design group this module declares. Read from the registered
+					 * block rather than restated here, so the fields in the panel and the CSS
+					 * on the page cannot drift apart again.
+					 */
+					...static::squad_get_group_styles( $elements ),
+
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],

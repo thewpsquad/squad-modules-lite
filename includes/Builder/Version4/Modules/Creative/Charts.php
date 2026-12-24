@@ -93,11 +93,17 @@ class Charts extends Module {
 				esc_html__( 'Chart Type', 'squad-modules-for-divi' ),
 				array(
 					'description' => esc_html__( 'The kind of chart to render.', 'squad-modules-for-divi' ),
+					// Scatter and bubble are deliberately absent: both plot points from two
+					// or three numbers per row, which the Divi 5 module's data table gives
+					// them and these textareas cannot.
 					'options'     => array(
-						'bar'      => esc_html__( 'Bar', 'squad-modules-for-divi' ),
-						'line'     => esc_html__( 'Line', 'squad-modules-for-divi' ),
-						'pie'      => esc_html__( 'Pie', 'squad-modules-for-divi' ),
-						'doughnut' => esc_html__( 'Doughnut', 'squad-modules-for-divi' ),
+						'bar'       => esc_html__( 'Bar', 'squad-modules-for-divi' ),
+						'line'      => esc_html__( 'Line', 'squad-modules-for-divi' ),
+						'area'      => esc_html__( 'Area', 'squad-modules-for-divi' ),
+						'radar'     => esc_html__( 'Radar', 'squad-modules-for-divi' ),
+						'pie'       => esc_html__( 'Pie', 'squad-modules-for-divi' ),
+						'doughnut'  => esc_html__( 'Doughnut', 'squad-modules-for-divi' ),
+						'polarArea' => esc_html__( 'Polar Area', 'squad-modules-for-divi' ),
 					),
 					'default'     => 'bar',
 					'tab_slug'    => 'general',

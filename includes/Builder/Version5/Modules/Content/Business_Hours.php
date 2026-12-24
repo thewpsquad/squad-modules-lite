@@ -114,12 +114,15 @@ class Business_Hours extends Module {
 						array(
 							'attrName'   => 'module',
 							'styleProps' => array(
-								'disabledOn' => array(
+								'disabledOn'     => array(
 									'disabledModuleVisibility' => $settings['disabledModuleVisibility'] ?? null,
 								),
+								'advancedStyles' => self::squad_layout_styles( $args, $attrs ),
 							),
 						)
 					),
+					$elements->style( array( 'attrName' => 'dayWrapper' ) ),
+					$elements->style( array( 'attrName' => 'bhTitleWrapper' ) ),
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],
@@ -128,6 +131,189 @@ class Business_Hours extends Module {
 					),
 				),
 			)
+		);
+	}
+
+	/**
+	 * A length, treating a bare number as pixels.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value The stored value.
+	 *
+	 * @return string
+	 */
+	protected static function squad_divider_length( string $value ): string {
+		$raw = trim( $value );
+
+		if ( 1 === preg_match( '/^\d+(\.\d+)?$/', $raw ) ) {
+			return "{$raw}px";
+		}
+
+		return self::sanitize_css_length( $raw );
+	}
+
+	/**
+	 * A colour, or an empty string.
+	 *
+	 * Checked for one of the shapes a colour field produces rather than scrubbed of the
+	 * characters that would break out of a declaration.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value The stored value.
+	 *
+	 * @return string
+	 */
+	protected static function squad_divider_colour( string $value ): string {
+		$raw = trim( $value );
+
+		if ( '' === $raw || 1 === preg_match( '/[;{}:]/', $raw ) ) {
+			return '';
+		}
+
+		foreach ( array( '/^#[0-9a-fA-F]{3,8}$/', '/^(rgb|rgba|hsl|hsla)\([0-9.,%\s\/]+\)$/i', '/^[a-zA-Z]+$/' ) as $shape ) {
+			if ( 1 === preg_match( $shape, $raw ) ) {
+				return $raw;
+			}
+		}
+
+		return '';
+	}
+	/**
+	 * The layout rules the classic builder exposes on the parent module.
+	 *
+	 * The day rows belong to the child modules, but their spacing, alignment and column
+	 * widths are set once here — that is how the classic builder behaves, and it is why
+	 * these selectors reach into the children rather than styling this module's own box.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args  Style arguments, for the order class.
+	 * @param array<string, mixed> $attrs Block attributes.
+	 *
+	 * @return array<int, array<string, mixed>> Advanced style definitions.
+	 */
+	protected static function squad_layout_styles( array $args, array $attrs ): array {
+		$order_class = (string) ( $args['orderClass'] ?? '' );
+		$attr        = $attrs['bhLayout']['innerContent'] ?? array();
+
+		/**
+		 * Build one `divi/common` entry from a declaration builder.
+		 *
+		 * @param string   $selector    CSS selector the declaration applies to.
+		 * @param callable $declaration Receives the resolved attribute value, returns CSS.
+		 *
+		 * @return array<string, mixed>
+		 */
+		$rule = static function ( string $selector, callable $declaration ) use ( $attr ): array {
+			return array(
+				'componentName' => 'divi/common',
+				'props'         => array(
+					'selector'            => $selector,
+					'attr'                => $attr,
+					'declarationFunction' => static function ( $params ) use ( $declaration ) {
+						return $declaration( (array) ( $params['attrValue'] ?? array() ) );
+					},
+				),
+			);
+		};
+
+		return array(
+			$rule(
+				"{$order_class} .squad-list-container",
+				static function ( array $value ): string {
+					$gap = self::sanitize_css_length( (string) ( $value['dayElementsGap'] ?? '' ) );
+
+					return '' !== $gap ? 'gap: ' . $gap . ';' : '';
+				}
+			),
+			$rule(
+				"{$order_class} .squad-bh-elements",
+				static function ( array $value ): string {
+					$gap = self::sanitize_css_length( (string) ( $value['wrapperGap'] ?? '' ) );
+
+					return '' !== $gap ? 'gap: ' . $gap . ';' : '';
+				}
+			),
+			$rule(
+				"{$order_class} .day-elements .day-name-text",
+				static function ( array $value ): string {
+					$width = self::sanitize_css_length( (string) ( $value['dayTextWidth'] ?? '' ) );
+
+					return '' !== $width ? 'width: ' . $width . ';' : '';
+				}
+			),
+			$rule(
+				"{$order_class} .day-elements .day-element-time",
+				static function ( array $value ): string {
+					$width = self::sanitize_css_length( (string) ( $value['timeTextWidth'] ?? '' ) );
+
+					return '' !== $width ? 'width: ' . $width . ';' : '';
+				}
+			),
+			$rule(
+				"{$order_class} .day-elements .day-element-divider",
+				static function ( array $value ): string {
+					// The child renders this element for every day; the switch decides whether it
+					// is seen, which is what the classic builder does rather than making the
+					// child read a parent setting.
+					return 'on' === ( $value['showDivider'] ?? 'off' ) ? '' : 'display: none;';
+				}
+			),
+			$rule(
+				"{$order_class} .day-elements .day-element-divider:before",
+				static function ( array $value ): string {
+					if ( 'on' !== ( $value['showDivider'] ?? 'off' ) ) {
+						return '';
+					}
+
+					$declarations = '';
+					$colour       = self::squad_divider_colour( (string) ( $value['dividerColor'] ?? '' ) );
+
+					if ( '' !== $colour ) {
+						$declarations .= 'border-top-color: ' . $colour . ';';
+					}
+
+					$style = (string) ( $value['dividerStyle'] ?? '' );
+
+					if ( in_array( $style, array( 'solid', 'dashed', 'dotted', 'double', 'groove', 'ridge', 'inset', 'outset' ), true ) ) {
+						$declarations .= 'border-top-style: ' . $style . ';';
+					}
+
+					$weight = self::squad_divider_length( (string) ( $value['dividerWeight'] ?? '' ) );
+
+					if ( '' !== $weight ) {
+						// Height as well as border width: the element is the line, so a thicker
+						// border inside a 1px box clips it.
+						$declarations .= 'border-top-width: ' . $weight . ';height: ' . $weight . ';';
+					}
+
+					$max_width = self::squad_divider_length( (string) ( $value['dividerMaxWidth'] ?? '' ) );
+
+					if ( '' !== $max_width ) {
+						$declarations .= 'max-width: ' . $max_width . ';';
+					}
+
+					$radius = self::squad_divider_length( (string) ( $value['dividerBorderRadius'] ?? '' ) );
+
+					if ( '' !== $radius ) {
+						$declarations .= 'border-radius: ' . $radius . ';';
+					}
+
+					return $declarations;
+				}
+			),
+			$rule(
+				"{$order_class} .day-elements",
+				static function ( array $value ): string {
+					$alignment = (string) ( $value['dayWrapperTextOrientation'] ?? '' );
+
+					return in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true )
+						? 'text-align: ' . $alignment . ';'
+						: '';
+				}
+			),
 		);
 	}
 

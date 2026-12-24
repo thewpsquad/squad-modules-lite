@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Before Image",
               "description": "Upload an image to display as the before image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -89,6 +95,7 @@
               "label": "Before Image Alt Text",
               "description": "Define the HTML ALT text for the before image here.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -110,6 +117,7 @@
               "label": "Before Label Text",
               "description": "The label of the before image will appear with the image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -131,6 +139,7 @@
               "label": "After Image",
               "description": "Upload an image to display as the after image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -152,6 +161,7 @@
               "label": "After Image Alt Text",
               "description": "Define the HTML ALT text for the after image here.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -173,6 +183,7 @@
               "label": "After Label Text",
               "description": "The label of the after image will appear with the image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -205,6 +216,7 @@
               "label": "Show Label",
               "description": "Here you can choose whether or not to use a label for the image.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -223,6 +235,7 @@
               "label": "Show Label On Hover",
               "description": "Here you can choose whether or not to show the label on the hover effect.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -241,6 +254,7 @@
               "label": "Direction",
               "description": "Slide the image vertically or horizontally.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -269,6 +283,7 @@
               "label": "Movement Trigger",
               "description": "Move the slide image with hover or click.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -297,6 +312,7 @@
               "label": "Control Color",
               "description": "Here you can define a custom color for your slide control.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -315,6 +331,7 @@
               "label": "Control Starting Point",
               "description": "Increase the order number to position the item lower.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -340,6 +357,7 @@
               "label": "Show Control Shadow",
               "description": "Here you can choose whether or not to show a shadow for the slide control.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -358,6 +376,7 @@
               "label": "Enable Circle Control",
               "description": "Here you can choose whether or not to use a circle slide control.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -376,6 +395,7 @@
               "label": "Enable Circle Control Blur",
               "description": "Here you can choose whether or not to use blur for the circle slide control.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -394,6 +414,7 @@
               "label": "Enable Control Smoothness",
               "description": "Here you can choose whether or not to use smoothness for the slide control.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -412,6 +433,7 @@
               "label": "Control Smoothing Amount",
               "description": "Increase the slide control smoothing.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false

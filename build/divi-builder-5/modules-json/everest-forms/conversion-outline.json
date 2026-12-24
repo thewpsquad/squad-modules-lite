@@ -1,0 +1,91 @@
+{
+  "_comment": "!!! THIS IS AN AUTOMATICALLY GENERATED FILE - DO NOT EDIT !!!",
+  "advanced": {
+    "admin_label": "module.meta.adminLabel",
+    "animation": "module.decoration.animation",
+    "background": {
+      "background": "module.decoration.background",
+      "fields_background": "field.decoration.background",
+      "form_button_background": "submitButton.decoration.background",
+      "form_wrapper_background": "formWrapper.decoration.background",
+      "message_error_background": "messageError.decoration.background",
+      "message_success_background": "messageSuccess.decoration.background"
+    },
+    "borders": {
+      "default": "module.decoration.border",
+      "field": "field.decoration.border",
+      "form_button": "submitButton.decoration.border",
+      "message_error": "messageError.decoration.border",
+      "message_success": "messageSuccess.decoration.border"
+    },
+    "box_shadow": {
+      "default": "module.decoration.boxShadow",
+      "field": "field.decoration.boxShadow",
+      "form_button": "submitButton.decoration.boxShadow",
+      "message_error": "messageError.decoration.boxShadow",
+      "message_success": "messageSuccess.decoration.boxShadow"
+    },
+    "disabled_on": "module.decoration.disabledOn",
+    "fonts": {
+      "field_description_text": "fieldDescription.decoration.font",
+      "field_label_text": "fieldLabel.decoration.font",
+      "field_text": "field.decoration.font",
+      "message_error_text": "messageError.decoration.font",
+      "message_success_text": "messageSuccess.decoration.font",
+      "placeholder_text": "fieldPlaceholder.decoration.font"
+    },
+    "filters": {
+      "default": "module.decoration.filters"
+    },
+    "height": "module.decoration.sizing",
+    "margin_padding": "module.decoration.spacing",
+    "max_width": "module.decoration.sizing",
+    "module": "module.advanced.htmlAttributes",
+    "overflow": "module.decoration.overflow",
+    "position_fields": "module.decoration.position",
+    "scroll": "module.decoration.scroll",
+    "sticky": "module.decoration.sticky",
+    "transform": "module.decoration.transform",
+    "transition": "module.decoration.transition",
+    "z_index": "module.decoration.zIndex"
+  },
+  "css": {
+    "after": "css.*.after",
+    "before": "css.*.before",
+    "main_element": "css.*.mainElement"
+  },
+  "module": {
+    "message_validation_margin": "fieldValidationMessage.decoration.spacing.*.margin",
+    "message_validation_padding": "fieldValidationMessage.decoration.spacing.*.padding",
+    "form_ch_rad_color": "checkboxRadio.innerContent.*.accentColor",
+    "form_ch_rad_size": "checkboxRadioInput.decoration.sizing.*.width",
+    "form_id": "forms.innerContent.*.formId",
+    "form_messages__enable": "forms.advanced.*.showValidationMessagesPreview",
+    "field_margin": "field.decoration.spacing.*.margin",
+    "field_padding": "field.decoration.spacing.*.padding",
+    "field_description_margin": "fieldDescription.decoration.spacing.*.margin",
+    "field_description_padding": "fieldDescription.decoration.spacing.*.padding",
+    "form_button_margin": "submitButton.decoration.spacing.*.margin",
+    "form_button_padding": "submitButton.decoration.spacing.*.padding",
+    "message_error_margin": "messageError.decoration.spacing.*.margin",
+    "message_error_padding": "messageError.decoration.spacing.*.padding",
+    "message_success_margin": "messageSuccess.decoration.spacing.*.margin",
+    "message_success_padding": "messageSuccess.decoration.spacing.*.padding",
+    "wrapper_margin": "formWrapper.decoration.spacing.*.margin",
+    "wrapper_padding": "formWrapper.decoration.spacing.*.padding"
+  },
+  "valueExpansionFunctionMap": {
+    "field_margin": "convertSpacing",
+    "field_padding": "convertSpacing",
+    "field_description_margin": "convertSpacing",
+    "field_description_padding": "convertSpacing",
+    "form_button_margin": "convertSpacing",
+    "form_button_padding": "convertSpacing",
+    "message_error_margin": "convertSpacing",
+    "message_error_padding": "convertSpacing",
+    "message_success_margin": "convertSpacing",
+    "message_success_padding": "convertSpacing",
+    "wrapper_margin": "convertSpacing",
+    "wrapper_padding": "convertSpacing"
+  }
+}

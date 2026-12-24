@@ -52,6 +52,7 @@
               "label": "Title",
               "description": "The heading shown for this step.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -70,6 +71,7 @@
               "label": "Label",
               "description": "Optional short tag shown above the title, e.g. \"Week 1\".",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -88,6 +90,7 @@
               "label": "Description",
               "description": "The body text shown for this step.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -106,6 +109,7 @@
               "label": "Marker Type",
               "description": "What to display in the step marker.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -137,6 +141,7 @@
               "label": "Marker Number Override",
               "description": "Leave empty to auto-number this step by its position.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -155,6 +160,7 @@
               "label": "Marker Icon",
               "description": "Icon shown when Marker Type is Icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -173,6 +179,7 @@
               "label": "Marker Image",
               "description": "Image shown when Marker Type is Image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -191,6 +198,7 @@
               "label": "Marker Image Alt Text",
               "description": "Alternative text for the marker image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -202,6 +210,74 @@
                 "name": "divi/text"
               }
             },
+            "markerSize": {
+              "groupSlug": "designMarkerAppearance",
+              "attrName": "slideItem.innerContent",
+              "subName": "markerSize",
+              "label": "Marker Size",
+              "description": "Diameter of the step marker.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 24,
+                  "max": 96,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "markerColor": {
+              "groupSlug": "designMarkerAppearance",
+              "attrName": "slideItem.innerContent",
+              "subName": "markerColor",
+              "label": "Marker Icon/Number Color",
+              "description": "Color of the marker glyph.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "markerBgColor": {
+              "groupSlug": "designMarkerAppearance",
+              "attrName": "slideItem.innerContent",
+              "subName": "markerBgColor",
+              "label": "Marker Background Color",
+              "description": "Background color of the marker.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
             "linkUrl": {
               "groupSlug": "contentLink",
               "attrName": "slideItem.innerContent",
@@ -209,6 +285,7 @@
               "label": "Link URL",
               "description": "Optional URL for a per-step call to action. Leave empty for no link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -227,6 +304,7 @@
               "label": "Link Target",
               "description": "Open link in same or new tab.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -393,6 +471,18 @@
   },
   "settings": {
     "groups": {
+      "designMarkerAppearance": {
+        "panel": "design",
+        "priority": 5,
+        "groupName": "slideItem",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Marker Appearance"
+          }
+        }
+      },
       "contentInfo": {
         "panel": "content",
         "priority": 10,

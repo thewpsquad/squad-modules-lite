@@ -17,17 +17,21 @@
           "adminLabel": {}
         },
         "advanced": {
+          "html": {},
           "link": {},
-          "htmlAttributes": {}
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +72,7 @@
               "label": "Animation Type",
               "description": "Choose the flip animation style.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -111,6 +116,7 @@
               "label": "Animation Direction",
               "description": "Direction the slide flips from.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -148,6 +154,7 @@
               "label": "3D Effect",
               "description": "Enable a 3D depth effect (rotate animation only).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -166,6 +173,7 @@
               "label": "3D Depth",
               "description": "Depth offset for the 3D effect.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -193,6 +201,7 @@
               "label": "3D Scale",
               "description": "Scale factor for the 3D effect.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -218,6 +227,7 @@
               "label": "Move Both Slides",
               "description": "Move both slides during a slide animation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -236,6 +246,7 @@
               "label": "Swap Slides",
               "description": "Show the back slide first.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -254,6 +265,7 @@
               "label": "Use Custom Height",
               "description": "Enable a fixed flip box height.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -273,6 +285,9 @@
               "description": "Fixed height of the flip box.",
               "render": true,
               "priority": 90,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/range",
@@ -289,6 +304,98 @@
                 }
               }
             },
+            "transitionDuration": {
+              "groupSlug": "contentFlip",
+              "attrName": "flip.innerContent",
+              "subName": "transitionDuration",
+              "label": "Transition Duration",
+              "description": "How long the flip takes.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 100,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 5000,
+                  "step": 50
+                }
+              }
+            },
+            "transitionDelay": {
+              "groupSlug": "contentFlip",
+              "attrName": "flip.innerContent",
+              "subName": "transitionDelay",
+              "label": "Transition Delay",
+              "description": "How long to wait before the flip starts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 110,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 3000,
+                  "step": 50
+                }
+              }
+            },
+            "transitionEasing": {
+              "groupSlug": "contentFlip",
+              "attrName": "flip.innerContent",
+              "subName": "transitionEasing",
+              "label": "Transition Speed Curve",
+              "description": "The easing the flip follows.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 120,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "ease-in-out": {
+                      "label": "Ease-In-Out"
+                    },
+                    "ease": {
+                      "label": "Ease"
+                    },
+                    "ease-in": {
+                      "label": "Ease-In"
+                    },
+                    "ease-out": {
+                      "label": "Ease-Out"
+                    },
+                    "linear": {
+                      "label": "Linear"
+                    }
+                  }
+                }
+              }
+            },
             "horizontalAlignment": {
               "groupSlug": "contentFlip",
               "attrName": "flip.innerContent",
@@ -296,6 +403,7 @@
               "label": "Horizontal Alignment",
               "description": "Align slide content horizontally.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -326,6 +434,7 @@
               "label": "Vertical Alignment",
               "description": "Align slide content vertically.",
               "features": {
+                "preset": "content",
                 "hover": false,
                 "sticky": false
               },
@@ -383,6 +492,7 @@
               "label": "Front Icon Type",
               "description": "Show an icon, image, text, or nothing on the front slide.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -417,6 +527,7 @@
               "label": "Front Icon",
               "description": "Choose the front slide icon.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -433,6 +544,7 @@
               "label": "Front Image",
               "description": "Upload the front slide image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -452,6 +564,7 @@
               "label": "Front Icon Text",
               "description": "Text shown in place of the icon/image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -471,6 +584,7 @@
               "label": "Front Title",
               "description": "Front slide title.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -490,6 +604,7 @@
               "label": "Front Subtitle",
               "description": "Front slide subtitle.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -509,6 +624,7 @@
               "label": "Front Title Tag",
               "description": "HTML tag used for this text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -558,6 +674,7 @@
               "label": "Front Subtitle Tag",
               "description": "HTML tag used for this text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -607,6 +724,7 @@
               "label": "Front Content",
               "description": "Front slide body content.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -651,6 +769,7 @@
               "label": "Back Icon Type",
               "description": "Show an icon, image, text, or nothing on the back slide.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -685,6 +804,7 @@
               "label": "Back Icon",
               "description": "Choose the back slide icon.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -701,6 +821,7 @@
               "label": "Back Image",
               "description": "Upload the back slide image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -720,6 +841,7 @@
               "label": "Back Icon Text",
               "description": "Text shown in place of the icon/image.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -739,6 +861,7 @@
               "label": "Back Title",
               "description": "Back slide title.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -758,6 +881,7 @@
               "label": "Back Subtitle",
               "description": "Back slide subtitle.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -777,6 +901,7 @@
               "label": "Back Title Tag",
               "description": "HTML tag used for this text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -826,6 +951,7 @@
               "label": "Back Subtitle Tag",
               "description": "HTML tag used for this text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -875,6 +1001,7 @@
               "label": "Back Content",
               "description": "Back slide body content.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -912,6 +1039,429 @@
         "innerContent": {
           "groupType": "group-items",
           "items": {
+            "iconType": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "iconType",
+              "label": "Icon or Image",
+              "description": "Whether this button shows an icon, an image, or neither.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 13,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "icon": {
+                      "label": "Icon"
+                    },
+                    "image": {
+                      "label": "Image"
+                    },
+                    "none": {
+                      "label": "None"
+                    }
+                  }
+                }
+              }
+            },
+            "image": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "image",
+              "label": "Button Image",
+              "description": "The image to show in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 14,
+              "component": {
+                "type": "field",
+                "name": "divi/upload"
+              }
+            },
+            "imageWidth": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "imageWidth",
+              "label": "Button Image Width",
+              "description": "How wide that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 15,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "imageHeight": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "imageHeight",
+              "label": "Button Image Height",
+              "description": "How tall that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 16,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "iconColor": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "iconColor",
+              "label": "Button Icon Colour",
+              "description": "Colour of the icon in the button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 3,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "iconSize": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "iconSize",
+              "label": "Button Icon Size",
+              "description": "Size of the icon in the button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 4,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            },
+            "iconGap": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "iconGap",
+              "label": "Button Icon Gap",
+              "description": "Space between the button icon and its text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 5,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "iconPlacement": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "iconPlacement",
+              "label": "Button Icon Placement",
+              "description": "Whether the icon sits before or after the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 6,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "row": {
+                      "label": "After Text"
+                    },
+                    "row-reverse": {
+                      "label": "Before Text"
+                    }
+                  }
+                }
+              }
+            },
+            "iconOnHover": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "iconOnHover",
+              "label": "Show Button Icon On Hover",
+              "description": "Keep the icon out of sight until the button is hovered, then reveal it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 7,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "iconHoverMoveIcon": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "iconHoverMoveIcon",
+              "label": "Move Icon On Hover Only",
+              "description": "Reveal the icon without the text moving with it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 8,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "customWidth": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "customWidth",
+              "label": "Use Custom Width",
+              "description": "Give the button a width of its own instead of fitting its text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 9,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "width": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "width",
+              "label": "Button Width",
+              "description": "How wide the button is when it has a width of its own.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "elementsAlignment": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "elementsAlignment",
+              "label": "Button Contents Alignment",
+              "description": "How the icon and text sit within the button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 11,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    },
+                    "space-between": {
+                      "label": "Apart"
+                    }
+                  }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "horizontalAlignment",
+              "label": "Button Alignment",
+              "description": "Where the button sits across the slide.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 12,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "order": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "order",
+              "label": "Button Order",
+              "description": "Where the button sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.innerContent",
+              "subName": "zIndex",
+              "label": "Button Z Index",
+              "description": "Whether the button sits above the slide's other parts where they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
             "text": {
               "groupSlug": "contentFrontButton",
               "attrName": "frontButton.innerContent",
@@ -919,6 +1469,7 @@
               "label": "Front Button Text",
               "description": "Front slide button label.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -938,6 +1489,7 @@
               "label": "Front Button Link URL",
               "description": "Front slide button link.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -958,6 +1510,7 @@
               "label": "Open in New Tab",
               "description": "Open the front button link in a new browser tab.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -976,6 +1529,7 @@
               "label": "Front Button Icon",
               "description": "Front slide button icon.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -983,6 +1537,87 @@
               "component": {
                 "type": "field",
                 "name": "divi/icon-picker"
+              }
+            }
+          }
+        },
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "button": {},
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.decoration.font",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "sizing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.decoration.sizing",
+              "priority": 50,
+              "render": true,
+              "component": {
+                "name": "divi/sizing",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontButton",
+              "attrName": "frontButton.decoration.spacing",
+              "priority": 60,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
               }
             }
           }
@@ -996,6 +1631,429 @@
         "innerContent": {
           "groupType": "group-items",
           "items": {
+            "iconType": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "iconType",
+              "label": "Icon or Image",
+              "description": "Whether this button shows an icon, an image, or neither.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 13,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "icon": {
+                      "label": "Icon"
+                    },
+                    "image": {
+                      "label": "Image"
+                    },
+                    "none": {
+                      "label": "None"
+                    }
+                  }
+                }
+              }
+            },
+            "image": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "image",
+              "label": "Button Image",
+              "description": "The image to show in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 14,
+              "component": {
+                "type": "field",
+                "name": "divi/upload"
+              }
+            },
+            "imageWidth": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "imageWidth",
+              "label": "Button Image Width",
+              "description": "How wide that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 15,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "imageHeight": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "imageHeight",
+              "label": "Button Image Height",
+              "description": "How tall that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 16,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "iconColor": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "iconColor",
+              "label": "Button Icon Colour",
+              "description": "Colour of the icon in the button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 3,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "iconSize": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "iconSize",
+              "label": "Button Icon Size",
+              "description": "Size of the icon in the button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 4,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            },
+            "iconGap": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "iconGap",
+              "label": "Button Icon Gap",
+              "description": "Space between the button icon and its text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 5,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "iconPlacement": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "iconPlacement",
+              "label": "Button Icon Placement",
+              "description": "Whether the icon sits before or after the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 6,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "row": {
+                      "label": "After Text"
+                    },
+                    "row-reverse": {
+                      "label": "Before Text"
+                    }
+                  }
+                }
+              }
+            },
+            "iconOnHover": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "iconOnHover",
+              "label": "Show Button Icon On Hover",
+              "description": "Keep the icon out of sight until the button is hovered, then reveal it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 7,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "iconHoverMoveIcon": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "iconHoverMoveIcon",
+              "label": "Move Icon On Hover Only",
+              "description": "Reveal the icon without the text moving with it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 8,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "customWidth": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "customWidth",
+              "label": "Use Custom Width",
+              "description": "Give the button a width of its own instead of fitting its text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 9,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "width": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "width",
+              "label": "Button Width",
+              "description": "How wide the button is when it has a width of its own.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "elementsAlignment": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "elementsAlignment",
+              "label": "Button Contents Alignment",
+              "description": "How the icon and text sit within the button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 11,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    },
+                    "space-between": {
+                      "label": "Apart"
+                    }
+                  }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "horizontalAlignment",
+              "label": "Button Alignment",
+              "description": "Where the button sits across the slide.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 12,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "order": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "order",
+              "label": "Button Order",
+              "description": "Where the button sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.innerContent",
+              "subName": "zIndex",
+              "label": "Button Z Index",
+              "description": "Whether the button sits above the slide's other parts where they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
             "text": {
               "groupSlug": "contentBackButton",
               "attrName": "backButton.innerContent",
@@ -1003,6 +2061,7 @@
               "label": "Back Button Text",
               "description": "Back slide button label.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -1022,6 +2081,7 @@
               "label": "Back Button Link URL",
               "description": "Back slide button link.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -1042,6 +2102,7 @@
               "label": "Open in New Tab",
               "description": "Open the back button link in a new browser tab.",
               "features": {
+                "preset": "content",
                 "sticky": false,
                 "responsive": false,
                 "hover": false
@@ -1060,6 +2121,7 @@
               "label": "Back Button Icon",
               "description": "Back slide button icon.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -1067,6 +2129,1531 @@
               "component": {
                 "type": "field",
                 "name": "divi/icon-picker"
+              }
+            }
+          }
+        },
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "button": {},
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.decoration.font",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "sizing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.decoration.sizing",
+              "priority": 50,
+              "render": true,
+              "component": {
+                "name": "divi/sizing",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackButton",
+              "attrName": "backButton.decoration.spacing",
+              "priority": 60,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "frontSlide": {
+      "type": "object",
+      "selector": "{{selector}} .flip-slide.front-slide",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "iconPlacement": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "iconPlacement",
+              "label": "Icon Placement",
+              "description": "Where the icon sits relative to the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "column": {
+                      "label": "Top"
+                    },
+                    "row": {
+                      "label": "Left"
+                    },
+                    "row-reverse": {
+                      "label": "Right"
+                    },
+                    "column-reverse": {
+                      "label": "Bottom"
+                    }
+                  }
+                }
+              }
+            },
+            "iconTextGap": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "iconTextGap",
+              "label": "Icon and Text Gap",
+              "description": "Space between the icon and the text beside it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            },
+            "iconWrapperWidth": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "iconWrapperWidth",
+              "label": "Icon Area Width",
+              "description": "How much of the slide the icon area takes.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 3,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "iconHorizontalAlignment": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "iconHorizontalAlignment",
+              "label": "Icon Horizontal Alignment",
+              "description": "Where the icon sits across its area.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 4,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "left": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "right": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "iconVerticalAlignment": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "iconVerticalAlignment",
+              "label": "Icon Vertical Alignment",
+              "description": "Where the icon sits down its area.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 5,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Top"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Bottom"
+                    }
+                  }
+                }
+              }
+            },
+            "imageWidth": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "imageWidth",
+              "label": "Image Width",
+              "description": "Width of an image used in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 6,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 600,
+                  "step": 1
+                }
+              }
+            },
+            "imageHeight": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "imageHeight",
+              "label": "Image Height",
+              "description": "Height of an image used in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 7,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 600,
+                  "step": 1
+                }
+              }
+            },
+            "textOrientation": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "textOrientation",
+              "label": "Text Orientation",
+              "description": "How text is aligned on this slide.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 8,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "left": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "right": {
+                      "label": "Right"
+                    },
+                    "justify": {
+                      "label": "Justified"
+                    }
+                  }
+                }
+              }
+            },
+            "itemInnerGap": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.innerContent",
+              "subName": "itemInnerGap",
+              "label": "Inner Gap",
+              "description": "Space between the parts of this slide.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 9,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontSlide",
+              "attrName": "frontSlide.decoration.spacing",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "frontIcon": {
+      "type": "object",
+      "selector": "{{selector}} .front-slide .slide-icon-element .et-pb-icon",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "order": {
+              "groupSlug": "designFrontIcon",
+              "attrName": "frontIcon.innerContent",
+              "subName": "order",
+              "label": "Icon Order",
+              "description": "Where the icon sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designFrontIcon",
+              "attrName": "frontIcon.innerContent",
+              "subName": "zIndex",
+              "label": "Icon Z Index",
+              "description": "Which of the slide's parts sits on top when they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontIcon",
+              "attrName": "frontIcon.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontIcon",
+              "attrName": "frontIcon.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "frontIconArea": {
+      "type": "object",
+      "selector": "{{selector}} .front-slide .slide-icon-element",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontIconArea",
+              "attrName": "frontIconArea.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "frontTitle": {
+      "type": "object",
+      "selector": "{{selector}} .front-slide .slide-title-text",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "order": {
+              "groupSlug": "designFrontTitle",
+              "attrName": "frontTitle.innerContent",
+              "subName": "order",
+              "label": "Title Order",
+              "description": "Where the title sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designFrontTitle",
+              "attrName": "frontTitle.innerContent",
+              "subName": "zIndex",
+              "label": "Title Z Index",
+              "description": "Which of the slide's parts sits on top when they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontTitle",
+              "attrName": "frontTitle.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontTitle",
+              "attrName": "frontTitle.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "frontSubTitle": {
+      "type": "object",
+      "selector": "{{selector}} .front-slide .slide-sub-title-text",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "order": {
+              "groupSlug": "designFrontSubTitle",
+              "attrName": "frontSubTitle.innerContent",
+              "subName": "order",
+              "label": "Sub Title Order",
+              "description": "Where the sub title sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designFrontSubTitle",
+              "attrName": "frontSubTitle.innerContent",
+              "subName": "zIndex",
+              "label": "Sub Title Z Index",
+              "description": "Which of the slide's parts sits on top when they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontSubTitle",
+              "attrName": "frontSubTitle.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontSubTitle",
+              "attrName": "frontSubTitle.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "frontBody": {
+      "type": "object",
+      "selector": "{{selector}} .front-slide .slide-content-text",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "order": {
+              "groupSlug": "designFrontBody",
+              "attrName": "frontBody.innerContent",
+              "subName": "order",
+              "label": "Body Order",
+              "description": "Where the body sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designFrontBody",
+              "attrName": "frontBody.innerContent",
+              "subName": "zIndex",
+              "label": "Body Z Index",
+              "description": "Which of the slide's parts sits on top when they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontBody",
+              "attrName": "frontBody.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designFrontBody",
+              "attrName": "frontBody.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "backSlide": {
+      "type": "object",
+      "selector": "{{selector}} .flip-slide.back-slide",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "iconPlacement": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "iconPlacement",
+              "label": "Icon Placement",
+              "description": "Where the icon sits relative to the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "column": {
+                      "label": "Top"
+                    },
+                    "row": {
+                      "label": "Left"
+                    },
+                    "row-reverse": {
+                      "label": "Right"
+                    },
+                    "column-reverse": {
+                      "label": "Bottom"
+                    }
+                  }
+                }
+              }
+            },
+            "iconTextGap": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "iconTextGap",
+              "label": "Icon and Text Gap",
+              "description": "Space between the icon and the text beside it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            },
+            "iconWrapperWidth": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "iconWrapperWidth",
+              "label": "Icon Area Width",
+              "description": "How much of the slide the icon area takes.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 3,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "iconHorizontalAlignment": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "iconHorizontalAlignment",
+              "label": "Icon Horizontal Alignment",
+              "description": "Where the icon sits across its area.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 4,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "left": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "right": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "iconVerticalAlignment": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "iconVerticalAlignment",
+              "label": "Icon Vertical Alignment",
+              "description": "Where the icon sits down its area.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 5,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Top"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Bottom"
+                    }
+                  }
+                }
+              }
+            },
+            "imageWidth": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "imageWidth",
+              "label": "Image Width",
+              "description": "Width of an image used in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 6,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 600,
+                  "step": 1
+                }
+              }
+            },
+            "imageHeight": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "imageHeight",
+              "label": "Image Height",
+              "description": "Height of an image used in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 7,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 600,
+                  "step": 1
+                }
+              }
+            },
+            "textOrientation": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "textOrientation",
+              "label": "Text Orientation",
+              "description": "How text is aligned on this slide.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 8,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "left": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "right": {
+                      "label": "Right"
+                    },
+                    "justify": {
+                      "label": "Justified"
+                    }
+                  }
+                }
+              }
+            },
+            "itemInnerGap": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.innerContent",
+              "subName": "itemInnerGap",
+              "label": "Inner Gap",
+              "description": "Space between the parts of this slide.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 9,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "background": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.decoration.background",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/background",
+                "type": "group"
+              }
+            }
+          },
+          "border": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.decoration.border",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/border",
+                "type": "group"
+              }
+            }
+          },
+          "boxShadow": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.decoration.boxShadow",
+              "priority": 30,
+              "render": true,
+              "component": {
+                "name": "divi/box-shadow",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackSlide",
+              "attrName": "backSlide.decoration.spacing",
+              "priority": 40,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "backIcon": {
+      "type": "object",
+      "selector": "{{selector}} .back-slide .slide-icon-element .et-pb-icon",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "order": {
+              "groupSlug": "designBackIcon",
+              "attrName": "backIcon.innerContent",
+              "subName": "order",
+              "label": "Icon Order",
+              "description": "Where the icon sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designBackIcon",
+              "attrName": "backIcon.innerContent",
+              "subName": "zIndex",
+              "label": "Icon Z Index",
+              "description": "Which of the slide's parts sits on top when they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackIcon",
+              "attrName": "backIcon.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackIcon",
+              "attrName": "backIcon.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "backIconArea": {
+      "type": "object",
+      "selector": "{{selector}} .back-slide .slide-icon-element",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackIconArea",
+              "attrName": "backIconArea.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "backTitle": {
+      "type": "object",
+      "selector": "{{selector}} .back-slide .slide-title-text",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "order": {
+              "groupSlug": "designBackTitle",
+              "attrName": "backTitle.innerContent",
+              "subName": "order",
+              "label": "Title Order",
+              "description": "Where the title sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designBackTitle",
+              "attrName": "backTitle.innerContent",
+              "subName": "zIndex",
+              "label": "Title Z Index",
+              "description": "Which of the slide's parts sits on top when they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackTitle",
+              "attrName": "backTitle.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackTitle",
+              "attrName": "backTitle.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "backSubTitle": {
+      "type": "object",
+      "selector": "{{selector}} .back-slide .slide-sub-title-text",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "order": {
+              "groupSlug": "designBackSubTitle",
+              "attrName": "backSubTitle.innerContent",
+              "subName": "order",
+              "label": "Sub Title Order",
+              "description": "Where the sub title sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designBackSubTitle",
+              "attrName": "backSubTitle.innerContent",
+              "subName": "zIndex",
+              "label": "Sub Title Z Index",
+              "description": "Which of the slide's parts sits on top when they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackSubTitle",
+              "attrName": "backSubTitle.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackSubTitle",
+              "attrName": "backSubTitle.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "backBody": {
+      "type": "object",
+      "selector": "{{selector}} .back-slide .slide-content-text",
+      "settings": {
+        "innerContent": {
+          "groupType": "group-items",
+          "items": {
+            "order": {
+              "groupSlug": "designBackBody",
+              "attrName": "backBody.innerContent",
+              "subName": "order",
+              "label": "Body Order",
+              "description": "Where the body sits among the slide's parts.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 1,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 1,
+                  "max": 15,
+                  "step": 1
+                }
+              }
+            },
+            "zIndex": {
+              "groupSlug": "designBackBody",
+              "attrName": "backBody.innerContent",
+              "subName": "zIndex",
+              "label": "Body Z Index",
+              "description": "Which of the slide's parts sits on top when they overlap.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 2,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            }
+          }
+        },
+        "decoration": {
+          "font": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackBody",
+              "attrName": "backBody.decoration.font",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/font",
+                "type": "group"
+              }
+            }
+          },
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designBackBody",
+              "attrName": "backBody.decoration.spacing",
+              "priority": 20,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
               }
             }
           }
@@ -1141,6 +3728,160 @@
         "priority": 50,
         "groupName": "backButton",
         "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Back Button"
+          }
+        }
+      },
+      "designFrontSlide": {
+        "panel": "design",
+        "priority": 30,
+        "groupName": "designFrontSlide",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Front Slide"
+          }
+        }
+      },
+      "designFrontIcon": {
+        "panel": "design",
+        "priority": 40,
+        "groupName": "designFrontIcon",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Front Icon"
+          }
+        }
+      },
+      "designFrontIconArea": {
+        "panel": "design",
+        "priority": 41,
+        "groupName": "designFrontIconArea",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Front Icon Area"
+          }
+        }
+      },
+      "designBackIconArea": {
+        "panel": "design",
+        "priority": 101,
+        "groupName": "designBackIconArea",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Back Icon Area"
+          }
+        }
+      },
+      "designFrontTitle": {
+        "panel": "design",
+        "priority": 50,
+        "groupName": "designFrontTitle",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Front Title"
+          }
+        }
+      },
+      "designFrontSubTitle": {
+        "panel": "design",
+        "priority": 60,
+        "groupName": "designFrontSubTitle",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Front Sub Title"
+          }
+        }
+      },
+      "designFrontBody": {
+        "panel": "design",
+        "priority": 70,
+        "groupName": "designFrontBody",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Front Body"
+          }
+        }
+      },
+      "designFrontButton": {
+        "panel": "design",
+        "priority": 80,
+        "groupName": "designFrontButton",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Front Button"
+          }
+        }
+      },
+      "designBackSlide": {
+        "panel": "design",
+        "priority": 90,
+        "groupName": "designBackSlide",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Back Slide"
+          }
+        }
+      },
+      "designBackIcon": {
+        "panel": "design",
+        "priority": 100,
+        "groupName": "designBackIcon",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Back Icon"
+          }
+        }
+      },
+      "designBackTitle": {
+        "panel": "design",
+        "priority": 110,
+        "groupName": "designBackTitle",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Back Title"
+          }
+        }
+      },
+      "designBackSubTitle": {
+        "panel": "design",
+        "priority": 120,
+        "groupName": "designBackSubTitle",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Back Sub Title"
+          }
+        }
+      },
+      "designBackBody": {
+        "panel": "design",
+        "priority": 130,
+        "groupName": "designBackBody",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Back Body"
+          }
+        }
+      },
+      "designBackButton": {
+        "panel": "design",
+        "priority": 140,
+        "groupName": "designBackButton",
         "component": {
           "name": "divi/composite",
           "props": {

@@ -17,16 +17,20 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -60,6 +64,680 @@
         "innerContent": {
           "groupType": "group-items",
           "items": {
+            "leftButtonIconType": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonIconType",
+              "label": "Left Button Icon or Image",
+              "description": "Whether this button shows an icon, an image, or neither.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 400,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "icon": {
+                      "label": "Icon"
+                    },
+                    "image": {
+                      "label": "Image"
+                    },
+                    "none": {
+                      "label": "None"
+                    }
+                  }
+                }
+              }
+            },
+            "leftButtonImage": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonImage",
+              "label": "Left Button Image",
+              "description": "The image to show in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 401,
+              "component": {
+                "type": "field",
+                "name": "divi/upload"
+              }
+            },
+            "leftButtonImageWidth": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonImageWidth",
+              "label": "Left Button Image Width",
+              "description": "How wide that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 402,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "leftButtonImageHeight": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonImageHeight",
+              "label": "Left Button Image Height",
+              "description": "How tall that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 403,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "rightButtonIconType": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonIconType",
+              "label": "Right Button Icon or Image",
+              "description": "Whether this button shows an icon, an image, or neither.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 410,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "icon": {
+                      "label": "Icon"
+                    },
+                    "image": {
+                      "label": "Image"
+                    },
+                    "none": {
+                      "label": "None"
+                    }
+                  }
+                }
+              }
+            },
+            "rightButtonImage": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonImage",
+              "label": "Right Button Image",
+              "description": "The image to show in place of an icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 411,
+              "component": {
+                "type": "field",
+                "name": "divi/upload"
+              }
+            },
+            "rightButtonImageWidth": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonImageWidth",
+              "label": "Right Button Image Width",
+              "description": "How wide that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 412,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "rightButtonImageHeight": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonImageHeight",
+              "label": "Right Button Image Height",
+              "description": "How tall that image is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 413,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1
+                }
+              }
+            },
+            "leftButtonIconColor": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonIconColor",
+              "label": "Left Button Icon Colour",
+              "description": "Colour of the icon in this button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 200,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "leftButtonIconSize": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonIconSize",
+              "label": "Left Button Icon Size",
+              "description": "Size of the icon in this button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 201,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            },
+            "leftButtonIconGap": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonIconGap",
+              "label": "Left Button Icon Gap",
+              "description": "Space between the icon and the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 202,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "leftButtonIconPlacement": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonIconPlacement",
+              "label": "Left Button Icon Placement",
+              "description": "Whether the icon sits before or after the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 203,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "row": {
+                      "label": "After Text"
+                    },
+                    "row-reverse": {
+                      "label": "Before Text"
+                    }
+                  }
+                }
+              }
+            },
+            "leftButtonIconOnHover": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonIconOnHover",
+              "label": "Left Button Show Icon On Hover",
+              "description": "Keep the icon out of sight until the button is hovered, then reveal it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 204,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "leftButtonIconHoverMoveIcon": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonIconHoverMoveIcon",
+              "label": "Left Button Move Icon On Hover Only",
+              "description": "Reveal the icon without the text moving with it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 205,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "leftButtonCustomWidth": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonCustomWidth",
+              "label": "Left Button Use Custom Width",
+              "description": "Give this button a width of its own instead of fitting its text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 206,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "leftButtonWidth": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonWidth",
+              "label": "Left Button Width",
+              "description": "How wide this button is when it has a width of its own.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 207,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "leftButtonElementsAlignment": {
+              "groupSlug": "designLeftButton",
+              "attrName": "content.innerContent",
+              "subName": "leftButtonElementsAlignment",
+              "label": "Left Button Contents Alignment",
+              "description": "How the icon and text sit within this button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 208,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    },
+                    "space-between": {
+                      "label": "Apart"
+                    }
+                  }
+                }
+              }
+            },
+            "rightButtonIconColor": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonIconColor",
+              "label": "Right Button Icon Colour",
+              "description": "Colour of the icon in this button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 207,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "rightButtonIconSize": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonIconSize",
+              "label": "Right Button Icon Size",
+              "description": "Size of the icon in this button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 208,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1
+                }
+              }
+            },
+            "rightButtonIconGap": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonIconGap",
+              "label": "Right Button Icon Gap",
+              "description": "Space between the icon and the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 209,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "rightButtonIconPlacement": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonIconPlacement",
+              "label": "Right Button Icon Placement",
+              "description": "Whether the icon sits before or after the text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 210,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "row": {
+                      "label": "After Text"
+                    },
+                    "row-reverse": {
+                      "label": "Before Text"
+                    }
+                  }
+                }
+              }
+            },
+            "rightButtonIconOnHover": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonIconOnHover",
+              "label": "Right Button Show Icon On Hover",
+              "description": "Keep the icon out of sight until the button is hovered, then reveal it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 211,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "rightButtonIconHoverMoveIcon": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonIconHoverMoveIcon",
+              "label": "Right Button Move Icon On Hover Only",
+              "description": "Reveal the icon without the text moving with it.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": false,
+                "hover": false,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 212,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "rightButtonCustomWidth": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonCustomWidth",
+              "label": "Right Button Use Custom Width",
+              "description": "Give this button a width of its own instead of fitting its text.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 213,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "rightButtonWidth": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonWidth",
+              "label": "Right Button Width",
+              "description": "How wide this button is when it has a width of its own.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 214,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 100,
+                  "step": 1
+                }
+              }
+            },
+            "rightButtonElementsAlignment": {
+              "groupSlug": "designRightButton",
+              "attrName": "content.innerContent",
+              "subName": "rightButtonElementsAlignment",
+              "label": "Right Button Contents Alignment",
+              "description": "How the icon and text sit within this button.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "responsive": true,
+                "hover": true,
+                "sticky": false
+              },
+              "render": true,
+              "priority": 215,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    },
+                    "space-between": {
+                      "label": "Apart"
+                    }
+                  }
+                }
+              }
+            },
             "leftButtonText": {
               "groupSlug": "contentDualButton",
               "attrName": "content.innerContent",
@@ -67,6 +745,7 @@
               "label": "Left Button Text",
               "description": "The text shown on the left button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -86,6 +765,7 @@
               "label": "Left Button Icon",
               "description": "Choose an icon to display with the left button.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -102,6 +782,7 @@
               "label": "Left Button Link URL",
               "description": "Input the destination URL for the left button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -121,6 +802,7 @@
               "label": "Left Button Link Target",
               "description": "Choose whether the left button link opens in a new window.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -147,6 +829,7 @@
               "label": "Right Button Text",
               "description": "The text shown on the right button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -166,6 +849,7 @@
               "label": "Right Button Icon",
               "description": "Choose an icon to display with the right button.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -182,6 +866,7 @@
               "label": "Right Button Link URL",
               "description": "Input the destination URL for the right button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "url"
                 },
@@ -201,6 +886,7 @@
               "label": "Right Button Link Target",
               "description": "Choose whether the right button link opens in a new window.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -227,6 +913,7 @@
               "label": "Use Separator Icon",
               "description": "Enable to use an icon for the separator instead of text.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -243,6 +930,7 @@
               "label": "Separator Text",
               "description": "The text that appears between the buttons as a separator.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -262,6 +950,7 @@
               "label": "Separator Icon",
               "description": "Choose an icon to display as the separator.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -269,6 +958,399 @@
               "component": {
                 "type": "field",
                 "name": "divi/icon-picker"
+              }
+            },
+            "separatorIconType": {
+              "groupSlug": "contentSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorIconType",
+              "label": "Separator Icon Type",
+              "description": "Whether the separator shows an icon or an image.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 35,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "icon": {
+                      "label": "Icon"
+                    },
+                    "image": {
+                      "label": "Image"
+                    }
+                  }
+                }
+              }
+            },
+            "separatorImage": {
+              "groupSlug": "contentSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorImage",
+              "label": "Separator Image",
+              "description": "Upload an image to show as the separator.",
+              "features": {
+                "preset": "content",
+                "dynamicContent": {
+                  "type": "image"
+                },
+                "sticky": false
+              },
+              "render": true,
+              "priority": 45,
+              "component": {
+                "type": "field",
+                "name": "divi/upload"
+              }
+            },
+            "separatorImageAlt": {
+              "groupSlug": "contentSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorImageAlt",
+              "label": "Separator Image Alt Text",
+              "description": "Alt text for the separator image, read by screen readers.",
+              "features": {
+                "preset": "content",
+                "dynamicContent": {
+                  "type": "text"
+                },
+                "sticky": false
+              },
+              "render": true,
+              "priority": 46,
+              "component": {
+                "type": "field",
+                "name": "divi/text"
+              }
+            },
+            "separatorIconColor": {
+              "groupSlug": "designSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorIconColor",
+              "label": "Icon Color",
+              "description": "The colour of the separator icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/color-picker"
+              }
+            },
+            "separatorIconSize": {
+              "groupSlug": "designSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorIconSize",
+              "label": "Icon Size",
+              "description": "The size of the separator icon.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "separatorImageWidth": {
+              "groupSlug": "designSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorImageWidth",
+              "label": "Image Width",
+              "description": "The width of the separator image.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "separatorImageHeight": {
+              "groupSlug": "designSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorImageHeight",
+              "label": "Image Height",
+              "description": "The height of the separator image.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 400,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "separatorCustomWidth": {
+              "groupSlug": "designSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorCustomWidth",
+              "label": "Resize Separator",
+              "description": "Give the separator a width of your own instead of letting it size itself.",
+              "features": {
+                "preset": [
+                  "html"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 50,
+              "component": {
+                "type": "field",
+                "name": "divi/toggle"
+              }
+            },
+            "separatorWidth": {
+              "groupSlug": "designSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorWidth",
+              "label": "Separator Width",
+              "description": "How wide the separator is.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 60,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 800,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "separatorItemAlignment": {
+              "groupSlug": "designSeparator",
+              "attrName": "content.innerContent",
+              "subName": "separatorItemAlignment",
+              "label": "Separator Content Alignment",
+              "description": "Where the icon or text sits inside the resized separator.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 70,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "wrapperHorizontalAlignment": {
+              "groupSlug": "designWrapper",
+              "attrName": "content.innerContent",
+              "subName": "wrapperHorizontalAlignment",
+              "label": "Wrapper Alignment",
+              "description": "How the pair of buttons is aligned in the module.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "buttonsHorizontalAlignment": {
+              "groupSlug": "designWrapper",
+              "attrName": "content.innerContent",
+              "subName": "buttonsHorizontalAlignment",
+              "label": "Buttons Alignment",
+              "description": "How the buttons are aligned inside the row.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "flex-start": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "flex-end": {
+                      "label": "Right"
+                    }
+                  }
+                }
+              }
+            },
+            "wrapperElementsLayout": {
+              "groupSlug": "designWrapper",
+              "attrName": "content.innerContent",
+              "subName": "wrapperElementsLayout",
+              "label": "Elements Layout",
+              "description": "Whether the buttons run across or stack.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "row": {
+                      "label": "Row"
+                    },
+                    "row-reverse": {
+                      "label": "Row Reversed"
+                    },
+                    "column": {
+                      "label": "Column"
+                    },
+                    "column-reverse": {
+                      "label": "Column Reversed"
+                    }
+                  }
+                }
+              }
+            },
+            "wrapperElementsGap": {
+              "groupSlug": "designWrapper",
+              "attrName": "content.innerContent",
+              "subName": "wrapperElementsGap",
+              "label": "Gap Between Elements",
+              "description": "The space between the buttons and the separator.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 40,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem",
+                    "%"
+                  ],
+                  "defaultUnit": "px"
+                }
               }
             }
           }
@@ -289,6 +1371,69 @@
               "separatorText": "OR",
               "separatorIcon": "&#x4e;||divi||400",
               "separatorIconEnable": "off"
+            }
+          }
+        }
+      }
+    },
+    "buttonsWrapper": {
+      "type": "object",
+      "selector": "{{selector}} .elements",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designWrapperSpacing",
+              "attrName": "buttonsWrapper.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "separatorElement": {
+      "type": "object",
+      "selector": "{{selector}} .elements .squad-separator",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSeparatorSpacing",
+              "attrName": "separatorElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
+            }
+          }
+        }
+      }
+    },
+    "separatorIconElement": {
+      "type": "object",
+      "selector": "{{selector}} .elements .squad-separator .icon-element",
+      "settings": {
+        "decoration": {
+          "spacing": {
+            "groupType": "group-item",
+            "item": {
+              "groupSlug": "designSeparatorIconSpacing",
+              "attrName": "separatorIconElement.decoration.spacing",
+              "priority": 10,
+              "render": true,
+              "component": {
+                "name": "divi/spacing",
+                "type": "group"
+              }
             }
           }
         }
@@ -329,6 +1474,87 @@
   },
   "settings": {
     "groups": {
+      "designSeparator": {
+        "panel": "design",
+        "priority": 5,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Separator"
+          }
+        }
+      },
+      "designLeftButton": {
+        "panel": "design",
+        "priority": 3,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Left Button"
+          }
+        }
+      },
+      "designRightButton": {
+        "panel": "design",
+        "priority": 4,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Right Button"
+          }
+        }
+      },
+      "designWrapper": {
+        "panel": "design",
+        "priority": 6,
+        "groupName": "content",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Wrapper"
+          }
+        }
+      },
+      "designWrapperSpacing": {
+        "panel": "design",
+        "priority": 7,
+        "groupName": "designWrapperSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Wrapper Spacing"
+          }
+        }
+      },
+      "designSeparatorSpacing": {
+        "panel": "design",
+        "priority": 8,
+        "groupName": "designSeparatorSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Separator Spacing"
+          }
+        }
+      },
+      "designSeparatorIconSpacing": {
+        "panel": "design",
+        "priority": 9,
+        "groupName": "designSeparatorIconSpacing",
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Separator Icon Spacing"
+          }
+        }
+      },
       "contentDualButton": {
         "panel": "content",
         "priority": 10,

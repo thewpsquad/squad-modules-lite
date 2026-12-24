@@ -32,6 +32,16 @@
     "main_element": "css.*.mainElement"
   },
   "module": {
+    "inherit_current_loop": "query.innerContent.*.listInheritCurrentLoop",
+    "list_number_of_columns": "query.innerContent.*.carouselSlidesDesktop",
+    "list_item_gap": "query.innerContent.*.carouselGap",
+    "post_text_orientation": "query.innerContent.*.postTextOrientation",
+    "post_wrapper_margin": "slideItem.decoration.spacing.*.margin",
+    "post_wrapper_padding": "slideItem.decoration.spacing.*.padding",
+    "element_wrapper_margin": "postElements.decoration.spacing.*.margin",
+    "element_wrapper_padding": "postElements.decoration.spacing.*.padding",
+    "element_margin": "postElement.decoration.spacing.*.margin",
+    "element_padding": "postElement.decoration.spacing.*.padding",
     "list_post_display_by": "query.innerContent.*.listPostDisplayBy",
     "list_post_include_categories": "query.innerContent.*.listPostIncludeCategories",
     "list_post_include_tags": "query.innerContent.*.listPostIncludeTags",
@@ -40,5 +50,9 @@
     "list_post_order": "query.innerContent.*.listPostOrder",
     "list_post_offset": "query.innerContent.*.listPostOffset",
     "list_post_ignore_sticky_posts": "query.innerContent.*.listPostIgnoreSticky"
-  }
+  },
+  "deprecatedMap": [
+    "date_format",
+    "thumbnail_size"
+  ]
 }

@@ -372,6 +372,43 @@ class Table_Of_Contents extends Module {
 	}
 
 	/**
+	 * Emit the list metrics that only ever reached the builder canvas.
+	 *
+	 * `nested_indent` and `link_spacing` are declared as fields and drawn by
+	 * `stylesheets-builder.ts`, so they respond while editing — but nothing generated the
+	 * matching frontend CSS, and the published page ignored both. The Divi 5 module reads
+	 * the same two values, so generating them here keeps the builders in step rather than
+	 * fixing only the newer one.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return void
+	 */
+	protected function squad_generate_list_styles(): void {
+		$this->generate_styles(
+			array(
+				'base_attr_name' => 'nested_indent',
+				// Nested levels only, so the value reads as an indent per level.
+				'selector'       => "$this->main_css_element .squad-toc__body ul ul, $this->main_css_element .squad-toc__body ol ol",
+				'css_property'   => 'padding-left',
+				'render_slug'    => $this->slug,
+				'type'           => 'range',
+				'important'      => true,
+			)
+		);
+		$this->generate_styles(
+			array(
+				'base_attr_name' => 'link_spacing',
+				'selector'       => "$this->main_css_element .squad-toc__item",
+				'css_property'   => 'margin-bottom',
+				'render_slug'    => $this->slug,
+				'type'           => 'range',
+				'important'      => true,
+			)
+		);
+	}
+
+	/**
 	 * Render module output.
 	 *
 	 * @since 4.0.0
@@ -384,6 +421,8 @@ class Table_Of_Contents extends Module {
 	 */
 	public function render( $attrs, $content, $render_slug ): string { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundInExtendedClassAfterLastUsed
 		wp_enqueue_script( 'squad-module-table-of-contents' );
+
+		$this->squad_generate_list_styles();
 
 		$show_title  = 'off' === $this->prop( 'show_title', 'on' ) ? 'off' : 'on';
 		$collapsible = 'on' === $this->prop( 'collapsible', 'off' ) && 'on' === $show_title;

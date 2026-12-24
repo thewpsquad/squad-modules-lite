@@ -58,6 +58,21 @@ class Gravity_Forms extends Form_Styler {
 	}
 
 	/**
+	 * {@inheritdoc}
+	 *
+	 * Gravity Forms styles five button elements, not just the submit button — multi-page
+	 * forms add next/previous, draft saving adds save-and-continue, and file fields add
+	 * their own upload button. Divi core lists the same five on `divi/gravity-forms`.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return array<int, string>
+	 */
+	protected static function get_button_attr_names(): array {
+		return array( 'submitButton', 'nextButton', 'previousButton', 'saveButton', 'fileUploadButton' );
+	}
+
+	/**
 	 * The Squad forms-element type key.
 	 *
 	 * @since 3.4.0
@@ -77,6 +92,191 @@ class Gravity_Forms extends Form_Styler {
 	 */
 	protected static function is_form_plugin_active(): bool {
 		return function_exists( 'gravity_form' );
+	}
+
+	/**
+	 * The colour of a label beside a checked choice, and the footer's own spacing.
+	 *
+	 * Two things Divi cannot express as decorations. A checked label is a state of an element
+	 * rather than an element, and the footer's spacing is driven by Gravity Forms' own custom
+	 * properties — the same reason the field grid's gaps are written that way.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args The style arguments Divi passed.
+	 *
+	 * @return array<int, mixed>
+	 */
+	protected static function get_checked_and_footer_styles( array $args ): array {
+		$attrs    = (array) ( $args['attrs'] ?? array() );
+		$elements = $args['elements'];
+		$order    = $args['orderClass'];
+		$styles   = array();
+
+		$choice = $attrs['checkboxRadio']['innerContent'] ?? array();
+
+		if ( array() !== (array) $choice ) {
+			$styles[] = $elements->style(
+				array(
+					'attrName'   => 'checkboxRadio',
+					'styleProps' => array(
+						'advancedStyles' => array(
+							array(
+								'componentName' => 'divi/common',
+								'props'         => array(
+									'selector'            => "{$order} .gform_wrapper .gfield_checkbox .gchoice > input:checked + label, {$order} .gform_wrapper .gfield_radio .gchoice > input:checked + label",
+									'attr'                => $choice,
+									'declarationFunction' => static function ( $params ) {
+										$value  = (array) ( $params['attrValue'] ?? array() );
+										$colour = static::sanitize_accent_colour( (string) ( $value['checkedColor'] ?? '' ) );
+
+										return '' === $colour ? '' : "color:{$colour};";
+									},
+								),
+							),
+						),
+					),
+				)
+			);
+		}
+
+		$footer = $attrs['formFooter']['innerContent'] ?? array();
+
+		if ( array() !== (array) $footer ) {
+			$styles[] = $elements->style(
+				array(
+					'attrName'   => 'formFooter',
+					'styleProps' => array(
+						'advancedStyles' => array(
+							array(
+								'componentName' => 'divi/common',
+								'props'         => array(
+									'selector'            => "{$order} .gform_wrapper .gform_footer",
+									'attr'                => $footer,
+									'declarationFunction' => static function ( $params ) {
+										$value        = (array) ( $params['attrValue'] ?? array() );
+										$declarations = '';
+										$start        = self::sanitize_gap( (string) ( $value['marginStart'] ?? '' ) );
+										$end          = self::sanitize_gap( (string) ( $value['marginEnd'] ?? '' ) );
+
+										if ( '' !== $start ) {
+											$declarations .= "--gf-form-footer-margin-y-start:{$start};";
+										}
+
+										if ( '' !== $end ) {
+											$declarations .= "--gf-form-footer-margin-y-end:{$end};";
+										}
+
+										return $declarations;
+									},
+								),
+							),
+						),
+					),
+				)
+			);
+		}
+
+		return $styles;
+	}
+
+	/**
+	 * The field grid's gaps, written as Gravity Forms' own custom properties.
+	 *
+	 * Gravity Forms lays its fields out in a CSS grid and takes the spacing from
+	 * `--gf-form-gap-x` and `--gf-form-gap-y`, which it sets itself. A margin on the fields
+	 * cannot move them apart, so overriding those properties is the only thing that works —
+	 * which is what the classic builder has always done, and what Divi 5 had no counterpart
+	 * for until now.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $args The style arguments Divi passed.
+	 *
+	 * @return array<int, mixed> One declaration, or none when neither gap is set.
+	 */
+	protected static function get_additional_styles( array $args ): array {
+		$attrs    = (array) ( $args['attrs'] ?? array() );
+		$elements = $args['elements'];
+		$content  = $attrs['fieldsWrapper']['innerContent'] ?? array();
+
+		// The base's own declarations come first: this adds to them rather than replacing them,
+		// which is what returning only the gaps here would have done.
+		$styles = parent::get_additional_styles( $args );
+
+		// The checked label and the footer are their own settings, so they are added before the
+		// grid gaps are considered. Returning early on an unset gap took both with it: a checked
+		// colour on its own did nothing unless a gap happened to be filled in too.
+		$styles = array_merge( $styles, static::get_checked_and_footer_styles( $args ) );
+
+		if ( array() === (array) $content ) {
+			return $styles;
+		}
+
+		return array_merge(
+			$styles,
+			array(
+				$elements->style(
+					array(
+						'attrName'   => 'fieldsWrapper',
+						'styleProps' => array(
+							'advancedStyles' => array(
+								array(
+									'componentName' => 'divi/common',
+									'props'         => array(
+										'selector'            => "{$args['orderClass']} .gform_wrapper .gform_fields",
+										'attr'                => $content,
+										'declarationFunction' => static function ( $params ) {
+											$value        = (array) ( $params['attrValue'] ?? array() );
+											$declarations = array();
+											$column       = self::sanitize_gap( (string) ( $value['columnGap'] ?? '' ) );
+											$row          = self::sanitize_gap( (string) ( $value['rowGap'] ?? '' ) );
+
+											if ( '' !== $column ) {
+												$declarations[] = "--gf-form-gap-x:{$column};";
+											}
+
+											if ( '' !== $row ) {
+												$declarations[] = "--gf-form-gap-y:{$row};";
+											}
+
+											return implode( '', $declarations );
+										},
+									),
+								),
+							),
+						),
+					)
+				),
+			)
+		);
+	}
+
+	/**
+	 * A gap as a CSS length, or an empty string when there is nothing safe to write.
+	 *
+	 * A range field stores whatever the author typed, which may carry a unit or none at all.
+	 * A bare number is treated as pixels, matching the classic builder; anything that is not
+	 * a length is dropped rather than interpolated into a stylesheet.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param string $value The stored value.
+	 *
+	 * @return string A CSS length, or an empty string.
+	 */
+	protected static function sanitize_gap( string $value ): string {
+		$raw = trim( $value );
+
+		if ( '' === $raw ) {
+			return '';
+		}
+
+		if ( 1 === preg_match( '/^\d+(\.\d+)?$/', $raw ) ) {
+			return "{$raw}px";
+		}
+
+		return 1 === preg_match( '/^\d+(\.\d+)?(px|em|rem|%|vh|vw|ch)$/', $raw ) ? $raw : '';
 	}
 
 	/**

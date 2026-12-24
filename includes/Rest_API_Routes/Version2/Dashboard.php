@@ -166,42 +166,12 @@ class Dashboard extends Base_Route {
 	}
 
 	/**
-	 * Toggle Freemius anonymous usage tracking for this site.
-	 *
-	 * @since      3.5.0
-	 *
-	 * @param WP_REST_Request $request Full details about the request.
-	 *
-	 * @return WP_REST_Response
-	 * @deprecated Canonical route is POST /v2/account/tracking in Account.php.
-	 *             This alias forwards for backwards compatibility.
-	 */
-	public function set_tracking( WP_REST_Request $request ): WP_REST_Response {
-		return ( new Account() )->set_tracking( $request );
-	}
-
-	/**
-	 * Activate a Pro license key via Freemius.
-	 *
-	 * @since      3.5.0
-	 *
-	 * @param WP_REST_Request $request Full details about the request.
-	 *
-	 * @return WP_REST_Response
-	 * @deprecated Canonical route is POST /v2/account/license/activate in Account.php.
-	 *             This alias forwards for backwards compatibility.
-	 */
-	public function activate_license_key( WP_REST_Request $request ): WP_REST_Response {
-		return ( new Account() )->activate_license( $request );
-	}
-
-	/**
 	 * Build active/total + by-category stats for a feature collection.
 	 *
 	 * @since 3.5.0
 	 *
-	 * @param array<string, array<string, mixed>> $registered   Registered feature list.
-	 * @param callable                            $is_active_cb Callback: ( string $name ) => bool.
+	 * @param array<array-key, array<string, mixed>> $registered   Registered feature list.
+	 * @param callable                               $is_active_cb Callback: ( string $name ) => bool.
 	 *
 	 * @return array<string, mixed>
 	 */

@@ -30,6 +30,9 @@
     "description": "slideItem.innerContent.*.description",
     "label": "slideItem.innerContent.*.label",
     "link_url": "slideItem.innerContent.*.linkUrl",
-    "link_target": "slideItem.innerContent.*.linkTarget"
+    "link_target": "slideItem.innerContent.*.linkTarget",
+    "marker_size": "slideItem.innerContent.*.markerSize",
+    "marker_color": "slideItem.innerContent.*.markerColor",
+    "marker_bg_color": "slideItem.innerContent.*.markerBgColor"
   }
 }

@@ -23,10 +23,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -34,6 +38,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -69,6 +74,7 @@
               "label": "Included Icon",
               "description": "Icon shown on rows marked as included.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -87,6 +93,7 @@
               "label": "Included Icon Color",
               "description": "Color of the included-row icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -105,6 +112,7 @@
               "label": "Excluded Icon",
               "description": "Icon shown on rows marked as excluded.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -123,6 +131,7 @@
               "label": "Excluded Icon Color",
               "description": "Color of the excluded-row icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -141,6 +150,7 @@
               "label": "Neutral Icon",
               "description": "Icon shown on rows marked as neutral.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -159,6 +169,7 @@
               "label": "Neutral Icon Color",
               "description": "Color of the neutral-row icon.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -177,6 +188,7 @@
               "label": "Icon Size",
               "description": "Size applied to all three status icons.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -204,6 +216,7 @@
               "label": "Icon Position",
               "description": "Place the status icon before or after the feature label.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -232,6 +245,10 @@
               "label": "Columns",
               "description": "Number of feature-row columns.",
               "features": {
+                "preset": [
+                  "script",
+                  "style"
+                ],
                 "responsive": true,
                 "hover": false,
                 "sticky": false
@@ -257,6 +274,9 @@
               "label": "Row Gap",
               "description": "Vertical space between feature rows.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -284,6 +304,11 @@
               "label": "Row Divider",
               "description": "Draw a divider line between feature rows.",
               "features": {
+                "preset": [
+                  "html",
+                  "script",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -308,6 +333,9 @@
               "label": "Row Divider Color",
               "description": "Color of the row divider line.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -326,6 +354,9 @@
               "label": "Row Divider Width",
               "description": "Thickness of the row divider line.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -353,6 +384,10 @@
               "label": "Row Divider Style",
               "description": "Line style of the row divider.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -384,6 +419,9 @@
               "label": "Row Background",
               "description": "Background color applied to every row.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -402,6 +440,9 @@
               "label": "Alternating Row Background",
               "description": "Zebra-stripe background applied to every even row.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

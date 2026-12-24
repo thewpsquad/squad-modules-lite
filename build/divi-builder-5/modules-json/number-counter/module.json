@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +68,7 @@
               "label": "Start Number",
               "description": "The value the counter animates from.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -81,6 +87,7 @@
               "label": "End Number",
               "description": "The final value the counter animates to.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -99,6 +106,7 @@
               "label": "Prefix",
               "description": "Text shown before the number (e.g. $).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -117,6 +125,7 @@
               "label": "Suffix",
               "description": "Text shown after the number (e.g. %, +, K).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -135,6 +144,7 @@
               "label": "Thousands Separator",
               "description": "Character used to group thousands.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -169,6 +179,7 @@
               "label": "Decimal Separator",
               "description": "Character used before the decimals.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -197,6 +208,7 @@
               "label": "Decimal Places",
               "description": "Number of digits after the decimal separator.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -222,6 +234,7 @@
               "label": "Animation Duration",
               "description": "How long the count-up runs (ms).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -247,6 +260,7 @@
               "label": "Easing",
               "description": "Speed curve of the animation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -281,6 +295,7 @@
               "label": "Title",
               "description": "Caption shown with the number.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -299,6 +314,7 @@
               "label": "Title Position",
               "description": "Where the title sits relative to the number.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -327,6 +343,7 @@
               "label": "Use Icon / Image",
               "description": "Show an icon or image alongside the number.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -358,6 +375,7 @@
               "label": "Choose an Icon",
               "description": "Pick the icon to display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -376,6 +394,7 @@
               "label": "Upload an Image",
               "description": "Upload the image to display.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -394,6 +413,7 @@
               "label": "Icon / Image Position",
               "description": "Where the media sits relative to the number.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -459,6 +479,9 @@
               "label": "Number Color",
               "description": "Color of the animated number.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -468,6 +491,123 @@
                 "name": "divi/color-picker"
               }
             },
+            "imageAlt": {
+              "groupSlug": "contentMedia",
+              "attrName": "counterSettings.innerContent",
+              "subName": "imageAlt",
+              "label": "Image Alt Text",
+              "description": "Provide descriptive alt text for the counter image (used by screen readers).",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "dynamicContent": {
+                  "type": "text"
+                },
+                "sticky": false
+              },
+              "render": true,
+              "priority": 45,
+              "component": {
+                "type": "field",
+                "name": "divi/text"
+              }
+            },
+            "mediaSize": {
+              "groupSlug": "designMedia",
+              "attrName": "counterSettings.innerContent",
+              "subName": "mediaSize",
+              "label": "Icon / Image Size",
+              "description": "Size of the icon or image.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 10,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 8,
+                  "max": 200,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "mediaSpacing": {
+              "groupSlug": "designMedia",
+              "attrName": "counterSettings.innerContent",
+              "subName": "mediaSpacing",
+              "label": "Media Spacing",
+              "description": "Gap between the media and the number.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 20,
+              "component": {
+                "type": "field",
+                "name": "divi/range",
+                "props": {
+                  "min": 0,
+                  "max": 80,
+                  "step": 1,
+                  "allowedUnits": [
+                    "px",
+                    "em",
+                    "rem"
+                  ],
+                  "defaultUnit": "px"
+                }
+              }
+            },
+            "contentAlignment": {
+              "groupSlug": "designMedia",
+              "attrName": "counterSettings.innerContent",
+              "subName": "contentAlignment",
+              "label": "Content Alignment",
+              "description": "Horizontal alignment of the counter content.",
+              "features": {
+                "preset": [
+                  "style"
+                ],
+                "sticky": false
+              },
+              "render": true,
+              "priority": 30,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "left": {
+                      "label": "Left"
+                    },
+                    "center": {
+                      "label": "Center"
+                    },
+                    "right": {
+                      "label": "Right"
+                    },
+                    "justify": {
+                      "label": "Justified"
+                    }
+                  }
+                }
+              }
+            },
             "iconColor": {
               "groupSlug": "designColors",
               "attrName": "colors.innerContent",
@@ -475,6 +615,9 @@
               "label": "Icon Color",
               "description": "Color of the icon.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -534,6 +677,18 @@
           "name": "divi/composite",
           "props": {
             "groupLabel": "Icon / Image"
+          }
+        }
+      },
+      "designMedia": {
+        "panel": "design",
+        "priority": 5,
+        "groupName": "counterSettings",
+        "multiElements": true,
+        "component": {
+          "name": "divi/composite",
+          "props": {
+            "groupLabel": "Media & Alignment"
           }
         }
       },

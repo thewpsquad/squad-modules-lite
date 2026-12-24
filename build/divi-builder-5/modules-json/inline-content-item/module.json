@@ -18,10 +18,13 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -29,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -64,6 +68,7 @@
               "label": "Content Type",
               "description": "What this item renders.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -101,6 +106,7 @@
               "label": "Text",
               "description": "Text content for the item.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -119,6 +125,7 @@
               "label": "Icon",
               "description": "Divi icon for the item.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -137,6 +144,7 @@
               "label": "Image",
               "description": "Image URL for the item.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -155,6 +163,7 @@
               "label": "Image Alt Text",
               "description": "Alt text for the image.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -173,6 +182,7 @@
               "label": "Button Text",
               "description": "Label for the button.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -191,6 +201,7 @@
               "label": "Button URL",
               "description": "URL for the button link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -208,6 +219,7 @@
               "subName": "buttonNewWindow",
               "label": "Open Button in New Tab",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -226,6 +238,7 @@
               "label": "Divider Style",
               "description": "Line or dot.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -254,6 +267,7 @@
               "label": "Enable Link",
               "description": "Wrap text/icon/image in a link. No-op for button/divider.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -271,6 +285,7 @@
               "subName": "linkUrl",
               "label": "Link URL",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -288,6 +303,7 @@
               "subName": "linkNewWindow",
               "label": "Open Link in New Tab",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -305,6 +321,9 @@
               "subName": "iconColor",
               "label": "Icon Color",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -322,6 +341,9 @@
               "subName": "iconSize",
               "label": "Icon Size",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -350,6 +372,9 @@
               "subName": "imageWidth",
               "label": "Image Width",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -379,6 +404,9 @@
               "subName": "imageHeight",
               "label": "Image Height",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -408,6 +436,9 @@
               "subName": "imageRadius",
               "label": "Image Border Radius",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -437,6 +468,9 @@
               "subName": "dividerLength",
               "label": "Divider Length",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -466,6 +500,9 @@
               "subName": "dividerThickness",
               "label": "Divider Thickness",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -492,6 +529,9 @@
               "subName": "dividerColor",
               "label": "Divider Color",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

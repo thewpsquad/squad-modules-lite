@@ -64,6 +64,32 @@ class Post_Grid extends Base_Route {
 					'permission_callback' => array( $this, 'check_load_more_permissions' ),
 				),
 			),
+
+			/*
+			 * One route per module, matching Divi core — which ships a separate controller
+			 * for Menu and Fullwidth Menu even though the two are byte-identical apart from
+			 * a docblock. The handler is shared here rather than copied, and each route
+			 * decides its own item wrapper: a carousel always renders `div.swiper-slide`,
+			 * so that is the server's business, not something the client asks for.
+			 */
+			'/module/post-grid/preview'         => array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'render_post_grid_preview' ),
+					// Deliberately not `check_load_more_permissions`: that one is public by
+					// design, because frontend load-more must work for logged-out visitors.
+					// The preview only ever serves the builder, so it takes the builder's
+					// own capability.
+					'permission_callback' => array( $this, 'check_builder_permissions' ),
+				),
+			),
+			'/module/post-carousel/preview'     => array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'render_post_carousel_preview' ),
+					'permission_callback' => array( $this, 'check_builder_permissions' ),
+				),
+			),
 		);
 
 		/**
@@ -77,6 +103,130 @@ class Post_Grid extends Base_Route {
 		 * @param self                                                                $route_instance The current Post Grid API instance.
 		 */
 		return apply_filters( 'divi_squad_rest_post_grid_module_rest_routes', $routes, $this );
+	}
+
+	/**
+	 * Only users who can edit content may request a builder preview.
+	 *
+	 * Matches the capability the Visual Builder itself is gated on, and keeps the route
+	 * from running queries for anonymous callers — unlike the load-more route beside it,
+	 * which is public because frontend pagination has to work for visitors.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @return bool
+	 */
+	public function check_builder_permissions(): bool {
+		return current_user_can( 'edit_posts' );
+	}
+
+	/**
+	 * Builder preview for Post Grid — items wrapped in a bare `li`.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function render_post_grid_preview( WP_REST_Request $request ) {
+		return $this->render_builder_preview( $request, 'li', '' );
+	}
+
+	/**
+	 * Builder preview for Post Carousel — items wrapped in `div.swiper-slide`.
+	 *
+	 * Same markers and same substitution as the grid; only the wrapper differs, matching
+	 * what Post_Carousel::render_callback() emits.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function render_post_carousel_preview( WP_REST_Request $request ) {
+		return $this->render_builder_preview( $request, 'div', 'swiper-slide' );
+	}
+
+	/**
+	 * Render real post items for a Visual Builder preview.
+	 *
+	 * The builder cannot build the marker template itself — those markers are emitted by
+	 * the child modules' PHP, which never runs there. It sends the child element
+	 * configurations instead and the server rebuilds the identical template, then hands it
+	 * to the same render path the frontend uses.
+	 *
+	 * The item wrapper is a parameter of the route, not of the request: both modules render
+	 * the same markers and differ only in how each item is wrapped, and that is a fact about
+	 * the module rather than something a caller should be able to choose.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param WP_REST_Request $request    Full details about the request.
+	 * @param string          $item_tag   Wrapper tag for each rendered item.
+	 * @param string          $item_class Extra class applied to each item wrapper.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	protected function render_builder_preview( WP_REST_Request $request, string $item_tag, string $item_class ) {
+		try {
+			$module_class = '\DiviSquad\Builder\Version5\Modules\Dynamic_Content\Post_Grid';
+
+			if ( ! class_exists( $module_class ) ) {
+				return new WP_Error(
+					'rest_module_unavailable',
+					esc_html__( 'The Divi 5 Post Grid module is not available.', 'squad-modules-for-divi' ),
+					array( 'status' => 501 )
+				);
+			}
+
+			$params = (array) $request->get_json_params();
+
+			// The module's raw `query.innerContent` values; mapping to WP_Query arguments
+			// stays server-side in build_client_query_args() so there is one definition.
+			$query_inner = array_map(
+				array( Sanitization::class, 'sanitize_array' ),
+				wp_unslash( (array) ( $params['queryInner'] ?? array() ) )
+			);
+
+			$elements = array_map(
+				array( Sanitization::class, 'sanitize_array' ),
+				wp_unslash( (array) ( $params['elements'] ?? array() ) )
+			);
+
+			/**
+			 * Filter how many posts a builder preview renders.
+			 *
+			 * The preview exists to judge layout, not to mirror the configured count, so it
+			 * is capped — an unbounded query would run on every attribute change.
+			 *
+			 * @since 5.0.0
+			 *
+			 * @param int  $count          Maximum posts rendered in a preview.
+			 * @param self $route_instance The current Post Grid API instance.
+			 */
+			$preview_count = max( 1, (int) apply_filters( 'divi_squad_post_grid_preview_posts', 4, $this ) );
+
+			// Cap before mapping: listPostCount is what build_client_query_args() turns into
+			// posts_per_page, so bounding it here bounds the query the preview runs.
+			$query_inner['listPostCount'] = min(
+				absint( $query_inner['listPostCount'] ?? $preview_count ),
+				$preview_count
+			);
+
+			$html = $module_class::render_preview( $query_inner, $elements, $item_tag, $item_class );
+
+			return $this->success_response(
+				array( 'html' => Str::remove_new_lines_and_tabs( $html ) )
+			);
+		} catch ( Throwable $e ) {
+			divi_squad()->log_error( $e, 'Post grid (Divi 5) builder preview error' );
+
+			// Empty markup lets the builder fall back to its skeleton rather than
+			// surfacing a REST failure over a preview.
+			return $this->success_response( array( 'html' => '' ) );
+		}
 	}
 
 	/**

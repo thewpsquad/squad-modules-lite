@@ -52,6 +52,7 @@
               "label": "Panel Image",
               "description": "Background image for this accordion panel. Required.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -70,6 +71,7 @@
               "label": "Label",
               "description": "Persistent label shown on the collapsed strip and the expanded panel.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

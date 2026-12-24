@@ -39,7 +39,13 @@ class Modules {
 	/**
 	 * Store all registered modules.
 	 *
-	 * @var array<string, array<string, mixed>>
+	 * A list, not a map. Each entry carries its own `name`, and nothing keys the array by it —
+	 * `get_registered_list()` returns whatever `divi_squad_modules_registered_list` collected,
+	 * and `Integrations\Builder` appends one entry per module. Annotating it as
+	 * `array<string, …>` is what let four name-keyed lookups past static analysis; look one up
+	 * with `find_registered_module()`.
+	 *
+	 * @var array<int, array<string, mixed>>
 	 */
 	private array $registered_modules = array();
 
@@ -283,7 +289,7 @@ class Modules {
 	/**
 	 * Get list of all available modules
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_registered_list(): array {
 		try {
@@ -292,8 +298,8 @@ class Modules {
 			 *
 			 * @since 3.3.0
 			 *
-			 * @param array<string, array<string, mixed>> $modules         List of module data.
-			 * @param self                                $modules_manager Modules manager instance.
+			 * @param array<int, array<string, mixed>> $modules         List of module data.
+			 * @param self                             $modules_manager Modules manager instance.
 			 */
 			$modules = apply_filters( 'divi_squad_modules_registered_list', array(), $this );
 
@@ -315,9 +321,9 @@ class Modules {
 	 *
 	 * @since 3.5.0
 	 *
-	 * @param array<string, array<string, mixed>> $registry Raw registry.
+	 * @param array<int, array<string, mixed>> $registry Raw registry.
 	 *
-	 * @return array<string, array<string, mixed>> Gated registry.
+	 * @return array<int, array<string, mixed>> Gated registry.
 	 */
 	protected function gate_premium_features( array $registry ): array {
 		try {
@@ -342,7 +348,7 @@ class Modules {
 	/**
 	 * Get premium modules (locked in free version)
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_premium_modules(): array {
 		if ( divi_squad()->is_pro_activated() ) {
@@ -354,8 +360,8 @@ class Modules {
 		 *
 		 * @since 3.3.0
 		 *
-		 * @param array<string, array<string, mixed>> $modules         List of module data.
-		 * @param self                                $modules_manager Modules manager instance.
+		 * @param array<int, array<string, mixed>> $modules         List of module data.
+		 * @param self                             $modules_manager Modules manager instance.
 		 */
 		return apply_filters( 'divi_squad_modules_premium_list', array(), $this );
 	}
@@ -363,7 +369,7 @@ class Modules {
 	/**
 	 * Get default active modules
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_default_registries(): array {
 		try {
@@ -382,7 +388,7 @@ class Modules {
 	/**
 	 * Get all active modules
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_active_registries(): array {
 		try {
@@ -401,7 +407,7 @@ class Modules {
 	/**
 	 * Get all inactive modules
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_inactive_registries(): array {
 		try {
@@ -428,7 +434,7 @@ class Modules {
 	 *
 	 * @param callable $callback Function to filter modules.
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	private function filter_modules( callable $callback ): array {
 		return $this->filter_collection( $this->registered_modules, $callback );
@@ -472,8 +478,8 @@ class Modules {
 			 *
 			 * @since 3.3.0
 			 *
-			 * @param array<string, array<string, mixed>> $active_modules List of active module data
-			 * @param self                                $modules        Modules manager instance
+			 * @param array<int, array<string, mixed>> $active_modules List of active module data
+			 * @param self                             $modules        Modules manager instance
 			 */
 			do_action( 'divi_squad_modules_divi4_modules_loaded', $active_modules, $this );
 		} catch ( Throwable $e ) {
@@ -507,9 +513,9 @@ class Modules {
 			 *
 			 * @since 3.3.0
 			 *
-			 * @param array<string, array<string, mixed>> $active_modules  List of active module data
-			 * @param DependencyTree                      $dependency_tree DependencyTree instance
-			 * @param self                                $modules         Modules manager instance
+			 * @param array<int, array<string, mixed>> $active_modules  List of active module data
+			 * @param DependencyTree                   $dependency_tree DependencyTree instance
+			 * @param self                             $modules         Modules manager instance
 			 */
 			do_action( 'divi_squad_modules_divi5_modules_loaded', $active_modules, $dependency_tree, $this );
 		} catch ( Throwable $e ) {
@@ -1074,7 +1080,7 @@ class Modules {
 	/**
 	 * Get all modules (including premium ones)
 	 *
-	 * @return array<string, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>
 	 */
 	public function get_all_modules(): array {
 		/**
@@ -1082,8 +1088,8 @@ class Modules {
 		 *
 		 * @since 3.3.3
 		 *
-		 * @param array<string, array<string, mixed>> $modules         List of all modules.
-		 * @param self                                $modules_manager Current modules manager instance.
+		 * @param array<int, array<string, mixed>> $modules         List of all modules.
+		 * @param self                             $modules_manager Current modules manager instance.
 		 */
 		return apply_filters(
 			'divi_squad_modules_all_list',
@@ -1108,7 +1114,9 @@ class Modules {
 				return true;
 			}
 
-			if ( ! isset( $this->registered_modules[ $module_name ] ) ) {
+			$module_data = $this->find_registered_module( $module_name );
+
+			if ( null === $module_data ) {
 				return false;
 			}
 
@@ -1126,7 +1134,15 @@ class Modules {
 			}
 
 			$this->active_modules[] = $module_name;
+
+			$inactive_index = array_search( $module_name, $this->inactive_modules, true );
+
+			if ( false !== $inactive_index ) {
+				array_splice( $this->inactive_modules, (int) $inactive_index, 1 );
+			}
+
 			$this->memory->set( 'active_modules', $this->active_modules );
+			$this->memory->set( 'inactive_modules', $this->inactive_modules );
 
 			/**
 			 * Fires after a module is enabled
@@ -1137,7 +1153,7 @@ class Modules {
 			 * @param array<string, mixed> $module_data The module configuration data
 			 * @param self                 $modules     Current modules manager instance
 			 */
-			do_action( 'divi_squad_module_enabled', $module_name, $this->registered_modules[ $module_name ] ?? array(), $this );
+			do_action( 'divi_squad_module_enabled', $module_name, $module_data, $this );
 
 			return true;
 		} catch ( Throwable $e ) {
@@ -1197,7 +1213,7 @@ class Modules {
 			 * @param array<string, mixed> $module_data The module configuration data
 			 * @param self                 $modules     Current modules manager instance
 			 */
-			do_action( 'divi_squad_module_disabled', $module_name, $this->registered_modules[ $module_name ] ?? array(), $this );
+			do_action( 'divi_squad_module_disabled', $module_name, $this->find_registered_module( $module_name ) ?? array(), $this );
 
 			return true;
 		} catch ( Throwable $e ) {
@@ -1214,6 +1230,27 @@ class Modules {
 	 */
 	public function get_builder_type(): string {
 		return $this->builder_type;
+	}
+
+	/**
+	 * Find a registered module by its name.
+	 *
+	 * `$registered_modules` is a list whose entries each carry a `name`, so a module is found
+	 * by searching that column — `$registered_modules[ $module_name ]` matches nothing, because
+	 * the keys are integers.
+	 *
+	 * @param string $module_name Module name.
+	 *
+	 * @return array<string, mixed>|null The module's data, or null when no module has that name.
+	 */
+	public function find_registered_module( string $module_name ): ?array {
+		foreach ( $this->registered_modules as $module ) {
+			if ( isset( $module['name'] ) && $module_name === $module['name'] ) {
+				return $module;
+			}
+		}
+
+		return null;
 	}
 
 	/**
@@ -1235,7 +1272,7 @@ class Modules {
 		 */
 		return apply_filters(
 			'divi_squad_modules_info_data',
-			$this->registered_modules[ $module_name ] ?? null,
+			$this->find_registered_module( $module_name ),
 			$module_name,
 			$this
 		);

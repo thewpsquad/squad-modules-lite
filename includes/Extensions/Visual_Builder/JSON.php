@@ -16,7 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use DiviSquad\Extensions\Abstracts\Base_Extension;
+use Throwable;
 use function add_filter;
+use function do_action;
 use function esc_html__;
 
 /**
@@ -42,10 +44,32 @@ class JSON extends Base_Extension {
 	 * @return void
 	 */
 	public function load(): void {
-		add_filter( 'mime_types', array( $this, 'hook_add_extra_mime_types' ) );
-		add_filter( 'upload_mimes', array( $this, 'hook_add_extra_mime_types' ) );
-		add_filter( 'wp_check_filetype_and_ext', array( $this, 'hook_wp_check_filetype_and_ext' ), 10, 3 );
-		add_filter( 'wp_handle_upload_prefilter', array( $this, 'validate_on_upload' ) );
+		try {
+			/**
+			 * Fires before the extension is loaded.
+			 *
+			 * @since 5.0.0
+			 *
+			 * @param JSON $instance The JSON extension object.
+			 */
+			do_action( 'divi_squad_ext_json_before_loaded', $this );
+
+			add_filter( 'mime_types', array( $this, 'hook_add_extra_mime_types' ) );
+			add_filter( 'upload_mimes', array( $this, 'hook_add_extra_mime_types' ) );
+			add_filter( 'wp_check_filetype_and_ext', array( $this, 'hook_wp_check_filetype_and_ext' ), 10, 3 );
+			add_filter( 'wp_handle_upload_prefilter', array( $this, 'validate_on_upload' ) );
+
+			/**
+			 * Fires after the extension is loaded.
+			 *
+			 * @since 5.0.0
+			 *
+			 * @param JSON $instance The JSON extension object.
+			 */
+			do_action( 'divi_squad_ext_json_loaded', $this );
+		} catch ( Throwable $throwable ) {
+			divi_squad()->log_error( $throwable, 'JSON extension loading issue' );
+		}
 	}
 
 	/**

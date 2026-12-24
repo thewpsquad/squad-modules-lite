@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Text",
               "description": "The headline text that will display the selected effect.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -87,6 +93,7 @@
               "label": "Text Tag",
               "description": "Choose a tag to display with your text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -136,6 +143,7 @@
               "label": "Effect Style",
               "description": "Choose which text effect to apply.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -167,6 +175,7 @@
               "label": "Mask Image",
               "description": "Upload an image to fill the text glyphs (used when Effect Style is Image Mask).",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "image"
                 },
@@ -186,6 +195,7 @@
               "label": "Stroke Width",
               "description": "Set the outline thickness for the text stroke (used when Effect Style is Stroke).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -213,6 +223,7 @@
               "label": "Stroke Color",
               "description": "Pick a color for the text stroke outline (used when Effect Style is Stroke).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -231,6 +242,7 @@
               "label": "Fill Color",
               "description": "Optional fill color inside the stroke outline. Leave empty for a hollow/transparent fill.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -249,6 +261,7 @@
               "label": "Gradient Type",
               "description": "Choose the type of gradient applied to the text (used when Effect Style is Animated Gradient).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -277,6 +290,7 @@
               "label": "Gradient Direction",
               "description": "The angle of the linear gradient (e.g. 90deg).",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -323,6 +337,7 @@
               "label": "Gradient Start Color",
               "description": "The starting color of the gradient.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -341,6 +356,7 @@
               "label": "Gradient End Color",
               "description": "The ending color of the gradient.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -359,6 +375,7 @@
               "label": "Animation Speed (seconds)",
               "description": "Duration of one full gradient cycle, in seconds.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -384,6 +401,7 @@
               "label": "Pause On Hover",
               "description": "Pause the gradient animation while the visitor hovers over the text.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false

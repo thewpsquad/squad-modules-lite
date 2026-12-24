@@ -17,16 +17,20 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +72,9 @@
               "description": "Choose the form layout.",
               "render": true,
               "priority": 10,
+              "features": {
+                "preset": "content"
+              },
               "component": {
                 "type": "field",
                 "name": "divi/select",
@@ -90,6 +97,7 @@
               "label": "Show Logo",
               "description": "Display the site logo above the form.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -108,6 +116,7 @@
               "label": "Title",
               "description": "Heading text displayed above the form.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -127,6 +136,7 @@
               "label": "Show Subtitle",
               "description": "Display a subtitle below the title.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -145,6 +155,7 @@
               "label": "Subtitle",
               "description": "Optional subtitle text below the title.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -164,6 +175,7 @@
               "label": "Username Label",
               "description": "Label for the username / email field.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -183,6 +195,7 @@
               "label": "Button Text",
               "description": "Text for the submit button.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },
@@ -202,6 +215,7 @@
               "label": "Show Login Link",
               "description": "Display a back to login link.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -220,6 +234,7 @@
               "label": "Success Message",
               "description": "Message shown after a reset link is sent.",
               "features": {
+                "preset": "content",
                 "dynamicContent": {
                   "type": "text"
                 },

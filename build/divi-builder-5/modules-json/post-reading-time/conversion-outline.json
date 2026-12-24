@@ -32,12 +32,30 @@
     "main_element": "css.*.mainElement"
   },
   "module": {
+    "show_divider": "content.innerContent.*.showDivider",
+    "divider_color": "content.innerContent.*.dividerColor",
+    "divider_style": "content.innerContent.*.dividerStyle",
+    "divider_position": "content.innerContent.*.dividerPosition",
+    "divider_weight": "content.innerContent.*.dividerWeight",
+    "divider_max_width": "content.innerContent.*.dividerMaxWidth",
+    "divider_border_radius": "content.innerContent.*.dividerBorderRadius",
     "time_prefix_text": "content.innerContent.*.timePrefixText",
     "time_suffix_text": "content.innerContent.*.timeSuffixText",
     "time_suffix_text_singular": "content.innerContent.*.timeSuffixTextSingular",
     "time_text_tag": "content.innerContent.*.timeTextTag",
     "words_per_minute": "content.innerContent.*.wordsPerMinute",
     "calculate_comments__enable": "content.innerContent.*.calculateComments",
-    "calculate_images__enable": "content.innerContent.*.calculateImages"
-  }
+    "calculate_images__enable": "content.innerContent.*.calculateImages",
+    "time_horizontal_alignment": "content.innerContent.*.timeHorizontalAlignment",
+    "time_text_gap": "content.innerContent.*.timeTextGap",
+    "time_margin": "timeContainer.decoration.spacing.*.margin",
+    "time_padding": "timeContainer.decoration.spacing.*.padding"
+  },
+  "valueExpansionFunctionMap": {
+    "time_margin": "convertSpacing",
+    "time_padding": "convertSpacing"
+  },
+  "deprecatedMap": [
+    "calculate_images_count"
+  ]
 }

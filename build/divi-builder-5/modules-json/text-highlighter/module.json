@@ -17,10 +17,14 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
@@ -28,6 +32,7 @@
           "disabledOn": {},
           "filters": {},
           "font": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -63,6 +68,7 @@
               "label": "Prefix Text",
               "description": "Text displayed before the highlighted word.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -81,6 +87,7 @@
               "label": "Highlighted Text",
               "description": "The word(s) that receive the SVG annotation. Leave empty to show prefix + suffix only.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -99,6 +106,7 @@
               "label": "Suffix Text",
               "description": "Text displayed after the highlighted word.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -117,6 +125,7 @@
               "label": "Heading Tag",
               "description": "HTML tag wrapping the full text line.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -166,6 +175,7 @@
               "label": "Highlight Shape",
               "description": "The hand-drawn SVG annotation shape.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -212,6 +222,7 @@
               "label": "Animate on Scroll",
               "description": "Draw the SVG stroke when the element scrolls into view.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -230,6 +241,7 @@
               "label": "Animation Duration (ms)",
               "description": "How long the stroke draw takes in milliseconds.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -255,6 +267,7 @@
               "label": "Animation Delay (ms)",
               "description": "Delay before the stroke starts drawing.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -280,6 +293,7 @@
               "label": "Loop Animation",
               "description": "Continuously repeat the draw animation.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -298,6 +312,7 @@
               "label": "Use Gradient Stroke",
               "description": "Apply a linear gradient to the SVG stroke.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -316,6 +331,7 @@
               "label": "Gradient Start Color",
               "description": "Start color of the stroke gradient.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -332,6 +348,7 @@
               "label": "Gradient End Color",
               "description": "End color of the stroke gradient.",
               "features": {
+                "preset": "content",
                 "sticky": false
               },
               "render": true,
@@ -348,6 +365,7 @@
               "label": "Gradient Angle (deg)",
               "description": "Rotation of the gradient in degrees.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -405,6 +423,9 @@
               "label": "Highlight Color",
               "description": "Solid stroke color (used when gradient is off).",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -421,6 +442,9 @@
               "label": "Stroke Width",
               "description": "Thickness of the SVG annotation stroke.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -446,6 +470,9 @@
               "label": "SVG Vertical Offset (px)",
               "description": "Nudge the SVG annotation up or down.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -471,6 +498,10 @@
               "label": "Content Alignment",
               "description": "Horizontal alignment of the text line.",
               "features": {
+                "preset": [
+                  "html",
+                  "style"
+                ],
                 "responsive": false,
                 "hover": false,
                 "sticky": false

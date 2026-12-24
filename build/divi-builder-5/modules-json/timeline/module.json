@@ -23,16 +23,21 @@
           "adminLabel": {}
         },
         "advanced": {
-          "htmlAttributes": {}
+          "html": {},
+          "htmlAttributes": {},
+          "link": {},
+          "loop": {}
         },
         "decoration": {
           "animation": {},
+          "attributes": {},
           "background": {},
           "border": {},
           "boxShadow": {},
           "conditions": {},
           "disabledOn": {},
           "filters": {},
+          "interactions": {},
           "overflow": {},
           "position": {},
           "scroll": {},
@@ -68,6 +73,7 @@
               "label": "Orientation",
               "description": "Direction the timeline runs.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -96,6 +102,7 @@
               "label": "Layout",
               "description": "How items are distributed around the line.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -127,6 +134,7 @@
               "label": "Reveal On Scroll",
               "description": "Fade items in as they enter the viewport.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -145,6 +153,7 @@
               "label": "Reveal Stagger (ms)",
               "description": "Delay between each item revealing.",
               "features": {
+                "preset": "content",
                 "responsive": false,
                 "hover": false,
                 "sticky": false
@@ -170,6 +179,9 @@
               "label": "Line Color",
               "description": "Color of the connecting timeline line.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,
@@ -186,6 +198,9 @@
               "label": "Marker Color",
               "description": "Color of the item markers.",
               "features": {
+                "preset": [
+                  "style"
+                ],
                 "sticky": false
               },
               "render": true,

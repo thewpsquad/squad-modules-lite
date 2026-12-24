@@ -138,6 +138,80 @@ class Star_Rating extends Module {
 											},
 										),
 									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => $args['orderClass'],
+											'attr'                => $attrs['content']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value     = (array) ( $params['attrValue'] ?? array() );
+												$alignment = (string) ( $value['starAlignment'] ?? '' );
+
+												return in_array( $alignment, array( 'left', 'center', 'right', 'justify' ), true )
+													? 'text-align: ' . $alignment . ';'
+													: '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .star-rating",
+											'attr'                => $attrs['content']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = (array) ( $params['attrValue'] ?? array() );
+												$size  = self::sanitize_css_length( (string) ( $value['starsSize'] ?? '' ) );
+
+												// The stars are glyphs, so their size is a font size.
+												return '' !== $size ? 'font-size: ' . $size . ';' : '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											// Every star but the last, so the gap sits between them
+											// rather than trailing after the row.
+											'selector'            => "{$args['orderClass']} .star-rating i:not(:last-of-type)",
+											'attr'                => $attrs['content']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = (array) ( $params['attrValue'] ?? array() );
+												$gap   = self::sanitize_css_length( (string) ( $value['starsGap'] ?? '' ) );
+
+												return '' !== $gap ? 'margin-right: ' . $gap . ';' : '';
+											},
+										),
+									),
+									array(
+										'componentName' => 'divi/common',
+										'props'         => array(
+											'selector'            => "{$args['orderClass']} .star-rating-title",
+											'attr'                => $attrs['content']['innerContent'] ?? array(),
+											'declarationFunction' => static function ( $params ) {
+												$value = (array) ( $params['attrValue'] ?? array() );
+												$gap   = self::sanitize_css_length( (string) ( $value['titleGap'] ?? '' ) );
+
+												if ( '' === $gap ) {
+													return '';
+												}
+
+												/*
+												 * The gap belongs on the side the stars are on, which is
+												 * the opposite of where the title sits.
+												 */
+												$opposite = array(
+													'left'   => 'right',
+													'right'  => 'left',
+													'top'    => 'bottom',
+													'bottom' => 'top',
+												);
+												$position = (string) ( $value['titlePosition'] ?? 'left' );
+												$side     = $opposite[ $position ] ?? 'right';
+
+												return 'margin-' . $side . ': ' . $gap . ';';
+											},
+										),
+									),
 								),
 							),
 						)
@@ -164,6 +238,49 @@ class Star_Rating extends Module {
 	 */
 	public static function get_star_rating( array $args = array() ): string {
 		return Star_Rating_Helper::get_star_rating( $args );
+	}
+
+	/**
+	 * Wrap the rating in the schema.org Review markup search engines read.
+	 *
+	 * The product, its aggregate rating and the author are carried in hidden nodes rather
+	 * than shown, because the visible rating is the review body — this is the shape Divi 4
+	 * has always output, and matching it keeps a converted layout's structured data
+	 * identical rather than merely similar.
+	 *
+	 * @since 5.0.0
+	 *
+	 * @param array<string, mixed> $inner           Inner content values.
+	 * @param string               $position_output The title and stars, already assembled.
+	 * @param string               $display_type    `inline-block` or `block`.
+	 * @param string               $title_position  Where the title sits relative to the stars.
+	 * @param float                $rating          The rating value.
+	 *
+	 * @return string
+	 */
+	protected static function squad_render_schema_wrapper( array $inner, string $position_output, string $display_type, string $title_position, float $rating ): string {
+		return sprintf(
+			'<div itemscope itemtype="https://schema.org/Review" class="star-rating-wrapper d-type-%2$s star-title-position-%3$s">
+				<div style="display:none" itemprop="itemReviewed" itemscope itemtype="https://schema.org/Product">
+					<span itemprop="name">%5$s</span>
+					<span itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+						<span itemprop="ratingValue">%7$s</span>
+						<span itemprop="ratingCount">%6$s</span>
+					</span>
+				</div>
+				%1$s
+				<span style="display:none" itemprop="author" itemscope itemtype="https://schema.org/Person">
+					<span itemprop="name">%4$s</span>
+				</span>
+			</div>',
+			$position_output,
+			esc_attr( $display_type ),
+			esc_attr( $title_position ),
+			esc_html( (string) ( $inner['schemaAuthor'] ?? '' ) ),
+			esc_html( (string) ( $inner['schemaProductName'] ?? '' ) ),
+			esc_html( (string) ( $inner['schemaNumOfRating'] ?? '' ) ),
+			esc_html( (string) $rating )
+		);
 	}
 
 	/**
@@ -196,41 +313,55 @@ class Star_Rating extends Module {
 			// Determine display type from the title position.
 			$display_type = ( 'top' === $title_position || 'bottom' === $title_position ) ? 'block' : 'inline-block';
 
+			$schema_enabled = 'on' === (string) ( $inner['schemaMarkup'] ?? 'off' );
+
 			// Collect rating title markup.
 			$title_html = '';
 			if ( '' !== $title ) {
+				$allowed_tags = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'div' );
+				$title_tag    = (string) ( $inner['textElementTag'] ?? 'h2' );
+				$title_tag    = in_array( $title_tag, $allowed_tags, true ) ? $title_tag : 'h2';
+
 				$title_html = sprintf(
-					'<h2 class="star-rating-title et_pb_module_header"><span>%1$s</span></h2>',
-					esc_html( $title )
+					'<%1$s class="star-rating-title et_pb_module_header"><span%3$s>%2$s</span></%1$s>',
+					$title_tag,
+					esc_html( $title ),
+					// Static microdata attribute: escaping it would encode the quotes and
+					// break the itemprop for schema.org consumers.
+					$schema_enabled ? ' itemprop="name"' : ''
 				);
 			}
 
 			// Collect stars markup.
 			$stars_output = self::get_star_rating(
 				array(
-					'rating_scale' => $rating_scale,
-					'rating'       => $rating,
-					'show_number'  => $show_number,
+					'rating_scale'        => $rating_scale,
+					'rating'              => $rating,
+					'show_number'         => $show_number,
+					'stars_schema_markup' => $schema_enabled ? 'on' : 'off',
 				)
 			);
 
 			$title_before = ( 'left' === $title_position || 'top' === $title_position );
 
 			$position_output = sprintf(
-				'%1$s<div class="star-rating" title="%2$s/%3$s">%4$s</div>%5$s',
+				'%1$s<div class="star-rating"%6$s title="%2$s/%3$s">%4$s</div>%5$s',
 				$title_before ? $title_html : '',
 				esc_attr( (string) $rating ),
 				esc_attr( (string) $rating_scale ),
 				$stars_output,
-				$title_before ? '' : $title_html
+				$title_before ? '' : $title_html,
+				$schema_enabled ? ' itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating"' : ''
 			);
 
-			$html = sprintf(
-				'<div class="star-rating-wrapper d-type-%2$s star-title-position-%3$s">%1$s</div>',
-				$position_output,
-				esc_attr( $display_type ),
-				esc_attr( $title_position )
-			);
+			$html = $schema_enabled
+				? self::squad_render_schema_wrapper( $inner, $position_output, $display_type, $title_position, $rating )
+				: sprintf(
+					'<div class="star-rating-wrapper d-type-%2$s star-title-position-%3$s">%1$s</div>',
+					$position_output,
+					esc_attr( $display_type ),
+					esc_attr( $title_position )
+				);
 
 			$style_components = $elements instanceof ModuleElements
 				? (string) $elements->style_components( array( 'attrName' => 'module' ) )

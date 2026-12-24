@@ -31,6 +31,7 @@ use ET\Builder\Packages\Module\Options\Css\CssStyle;
 use ET\Builder\Packages\Module\Options\Element\ElementClassnames;
 use Throwable;
 use WP_Block;
+use function is_array;
 use function max;
 use function min;
 use function wp_enqueue_script;
@@ -140,6 +141,8 @@ class Charts extends Module {
 
 			$raw = array(
 				'chartType'       => (string) ( $inner['chartType'] ?? 'bar' ),
+				// The table editor's value: `columns` and `rows`, straight through.
+				'data'            => is_array( $inner['data'] ?? null ) ? $inner['data'] : array(),
 				'labels'          => (string) ( $inner['labels'] ?? '' ),
 				'datasets'        => (string) ( $inner['datasets'] ?? '' ),
 				'colors'          => (string) ( $inner['colors'] ?? '' ),
