@@ -1,4 +1,13 @@
 == Changelog ==
+= 5.2.1 (24-12-2026) =
+
+**Fixed:**
+- Divi 5: images picked from the Media Library now show in the builder. In the Image Carousel and 20 other modules, among them Flip Box, Team Member, Testimonial, Logo Carousel and Timeline, the builder showed a broken image. Saved pages were not affected.
+- Divi 5: the Image Carousel lightbox now opens when a slide is clicked.
+- Divi 5: a Flip Box button image set as a plain address now shows in the builder.
+- Divi 5: the Number Counter has its own font settings for the number, the prefix and suffix, and the title, as it does in Divi 4. A suffix can now be the same size as the number.
+- A Divi 4 Number Counter converted to Divi 5 keeps its number, prefix and suffix, and title fonts.
+
 = 5.2.0 (02-12-2026) =
 
 **New:**

@@ -1,4 +1,7 @@
 == Upgrade Notice ==
+= 5.2.1 =
+Divi 5 fixes: images picked from the Media Library show in the builder, the Image Carousel lightbox opens, and the Number Counter has separate fonts for the number, prefix and suffix, and title.
+
 = 5.2.0 =
 Adds a Masonry layout to the Image Gallery and a support chat on Squad's own admin screens. In Divi 5, the Squad Modules folder is now easy to find in the Insert Module window.
 

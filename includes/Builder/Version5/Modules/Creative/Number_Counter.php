@@ -204,6 +204,8 @@ class Number_Counter extends Module {
 							),
 						)
 					),
+					// Number, prefix/suffix and title text groups, read from the module metadata.
+					...static::squad_get_group_styles( $elements ),
 					CssStyle::style(
 						array(
 							'selector' => $args['orderClass'],

@@ -5,7 +5,7 @@ Tags: divi, divi 5, divi builder, divi modules, divi addons
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.2.0
+Stable tag: 5.2.1
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -275,6 +275,9 @@ Free version: ask in the [WordPress.org support forum](https://wordpress.org/sup
 8. Login Experience — fully branded wp-login.php replacement built with Divi modules (Login Form, Register Form, Lost Password, Reset Password).
 
 == Upgrade Notice ==
+= 5.2.1 =
+Divi 5 fixes: images picked from the Media Library show in the builder, the Image Carousel lightbox opens, and the Number Counter has separate fonts for the number, prefix and suffix, and title.
+
 = 5.2.0 =
 Adds a Masonry layout to the Image Gallery and a support chat on Squad's own admin screens. In Divi 5, the Squad Modules folder is now easy to find in the Insert Module window.
 
@@ -324,6 +327,13 @@ open it and write something. Return false from the
 Terms: https://freemius.com/terms — Privacy: https://freemius.com/privacy
 
 == Changelog ==
+= 5.2.1 (24-12-2026) =
+
+**Fixed:**
+- Divi 5: images picked from the Media Library now show in the builder, in the Image Carousel and 20 other modules. Saved pages were not affected.
+- Divi 5: the Image Carousel lightbox now opens.
+- Divi 5: the Number Counter has separate font settings for the number, the prefix and suffix, and the title, as in Divi 4. Divi 4 counters keep these fonts when converted.
+
 = 5.2.0 (02-12-2026) =
 
 **New:**

@@ -12,9 +12,9 @@
     },
     "disabled_on": "module.decoration.disabledOn",
     "fonts": {
-      "number_text": "module.decoration.fonts",
-      "affix_text": "module.decoration.fonts",
-      "title_text": "module.decoration.fonts"
+      "number_text": "numberText.decoration.font",
+      "affix_text": "affixText.decoration.font",
+      "title_text": "titleText.decoration.font"
     },
     "filters": {
       "default": "module.decoration.filters"
