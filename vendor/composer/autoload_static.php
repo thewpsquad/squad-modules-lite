@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit649448ca811c3926c3b16e9417ec0f1f
+class ComposerStaticInit0fb2cbf3abb235793978a52c0faf7694
 {
     public static $prefixLengthsPsr4 = array (
         'D' =>
@@ -283,6 +283,7 @@ class ComposerStaticInit649448ca811c3926c3b16e9417ec0f1f
         'DiviSquad\\Core\\Admin\\Branding\\Plugin_Action_Links' => __DIR__ . '/../..' . '/includes/Core/Admin/Branding/Plugin_Action_Links.php',
         'DiviSquad\\Core\\Admin\\Branding\\Plugin_Admin_Footer_Text' => __DIR__ . '/../..' . '/includes/Core/Admin/Branding/Plugin_Admin_Footer_Text.php',
         'DiviSquad\\Core\\Admin\\Branding\\Plugin_Row_Meta' => __DIR__ . '/../..' . '/includes/Core/Admin/Branding/Plugin_Row_Meta.php',
+        'DiviSquad\\Core\\Admin\\Chat_Widget' => __DIR__ . '/../..' . '/includes/Core/Admin/Chat_Widget.php',
         'DiviSquad\\Core\\Admin\\Menu' => __DIR__ . '/../..' . '/includes/Core/Admin/Menu.php',
         'DiviSquad\\Core\\Admin\\Notice' => __DIR__ . '/../..' . '/includes/Core/Admin/Notice.php',
         'DiviSquad\\Core\\Admin\\Notices\\Notice_Base' => __DIR__ . '/../..' . '/includes/Core/Admin/Notices/Notice_Base.php',
@@ -370,9 +371,9 @@ class ComposerStaticInit649448ca811c3926c3b16e9417ec0f1f
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit649448ca811c3926c3b16e9417ec0f1f::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit649448ca811c3926c3b16e9417ec0f1f::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit649448ca811c3926c3b16e9417ec0f1f::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit0fb2cbf3abb235793978a52c0faf7694::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit0fb2cbf3abb235793978a52c0faf7694::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit0fb2cbf3abb235793978a52c0faf7694::$classMap;
 
         }, null, ClassLoader::class);
     }

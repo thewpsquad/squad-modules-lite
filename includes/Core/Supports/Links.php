@@ -86,13 +86,30 @@ class Links {
 	public const TRANSLATE_URL = 'https://translate.wordpress.org/projects/wp-plugins/squad-modules-for-divi';
 
 	/**
+	 * The customer's account at the support application.
+	 *
+	 * Their tickets, their licences and their profile. Distinct from the Freemius
+	 * account URL, which is where a licence is managed rather than where a
+	 * conversation lives. The admin chat widget loads its script from here.
+	 *
+	 * @since 5.2.0
+	 *
+	 * @var string
+	 */
+	public const PORTAL_URL = 'https://app.thewpsquad.com/';
+
+	/**
 	 * The plugin premium support URL.
+	 *
+	 * Where Pro customers open a ticket: the support portal. Free users are sent to
+	 * the wordpress.org forum instead ({@see self::SUPPORT_URL}). This used to be
+	 * squadmodules.com/support/, which no longer exists.
 	 *
 	 * @since 3.3.0
 	 *
 	 * @var string
 	 */
-	public const PREMIUM_SUPPORT_URL = 'https://squadmodules.com/support/';
+	public const PREMIUM_SUPPORT_URL = 'https://app.thewpsquad.com/tickets/create';
 
 	/**
 	 * The plugin community URL.

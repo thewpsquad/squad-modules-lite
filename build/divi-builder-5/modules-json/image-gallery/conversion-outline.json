@@ -34,6 +34,7 @@
   },
   "module": {
     "gallery_ids": "gallery.innerContent.*.galleryIds",
+    "gallery_layout": "gallery.innerContent.*.galleryLayout",
     "orientation": "gallery.innerContent.*.orientation",
     "gallery_order_by": "gallery.innerContent.*.galleryOrderBy",
     "images_quantity": "gallery.innerContent.*.imagesQuantity",

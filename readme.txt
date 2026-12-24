@@ -5,7 +5,7 @@ Tags: divi, divi 5, divi builder, divi modules, divi addons
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.1.0
+Stable tag: 5.2.0
 License: GPL-3.0-only
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -259,10 +259,10 @@ Yes. The modules render server-side with plain CSS and set no cookies, load no t
 Yes — Squad Modules runs alongside WooCommerce, and every module can be used on shop, cart, checkout, and product pages built with Divi. The plugin does not yet include dedicated WooCommerce product modules (a product carousel/grid is on the roadmap); for now, use Post Grid, carousels, and the content modules on your store layouts.
 
 **Will updates break my existing pages?**
-Updates are tested against all supported Divi and WordPress versions before release. As a precaution, back up before any major update. If you encounter an issue, [contact support](https://squadmodules.com/support?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink).
+Updates are tested against all supported Divi and WordPress versions before release. As a precaution, back up before any major update. If you run into a problem, ask in the [support forum](https://wordpress.org/support/plugin/squad-modules-for-divi/).
 
 **How do I get support?**
-Free: [WordPress.org support forum](https://wordpress.org/support/plugin/squad-modules-for-divi/) or [Facebook community](https://www.facebook.com/groups/squadmodules/). Pro: [priority email support](https://squadmodules.com/support?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink).
+Free version: ask in the [WordPress.org support forum](https://wordpress.org/support/plugin/squad-modules-for-divi/). Pro: open a ticket in our [support portal](https://app.thewpsquad.com/tickets/create?utm_campaign=wporg&utm_source=squadmoduleslite&utm_medium=textlink) for priority help. You can also join our [Facebook community](https://www.facebook.com/groups/squadmodules/).
 
 == Screenshots ==
 1. Flip Box (Divi 5) — cards that flip on hover with image, title, subtitle, body, and CTA; rotate, slide, zoom, fade, open, and diagonal animation types.
@@ -275,20 +275,26 @@ Free: [WordPress.org support forum](https://wordpress.org/support/plugin/squad-m
 8. Login Experience — fully branded wp-login.php replacement built with Divi modules (Login Form, Register Form, Lost Password, Reset Password).
 
 == Upgrade Notice ==
+= 5.2.0 =
+Adds a Masonry layout to the Image Gallery and a support chat on Squad's own admin screens. In Divi 5, the Squad Modules folder is now easy to find in the Insert Module window.
+
+= 5.1.1 =
+Faster pages, and the Squad dashboard now works on WordPress 6.0 to 6.5. Support links now match your version: the forum for the free plugin, a priority ticket with Pro.
+
 = 5.1.0 =
-Adds a WS Form styler, taking the free library to 68 modules and twelve form stylers. Fixes three extension-screen faults — enabling an extension did nothing on any site, premium extensions were listed twice when Pro was active — and three dead links in the dashboard's Quick actions. An extension's settings now have their own screen instead of a modal. Tested up to WordPress 7.1.
+New WS Form styler. Turning on an extension now works, Pro extensions no longer show up twice, and broken dashboard links are fixed. Tested with WordPress 7.1.
 
 = 5.0.0 =
-A major release. The MetForm styler has been removed — it could not style an Elementor-rendered form, and had stopped registering against current MetForm. Three new form stylers (Everest Forms, Happyforms, weForms), Divi 5 caught up with the classic builder across seventeen modules, and the Visual Builder now shows what a saved page shows: every form styler's Design tab did nothing on the canvas before this, and two modules could not be edited there at all.
+Big update: three new form stylers (Everest Forms, Happyforms and weForms) and better Divi 5 support. The MetForm styler has been removed.
 
 = 4.6.2 =
 Restores the Divi 5 Visual Builder: all modules register again, their styles load, and the form stylers gained the field-grid, footer, select-field and per-field validation message controls alongside the other form fixes. Recommended for anyone using Divi 5.
 
 = 4.6.1 =
-Fixes two modules that could fail outright: Hover Box errored instead of rendering in the classic builder, and the Gravity Forms styler could stop the Divi 5 builder from loading a form. Also fixes Post Grid crashing pages when another plugin hooked its filters, and post elements rendering twice when Post Grid and Post Carousel were both enabled.
+Fixes Hover Box, the Gravity Forms styler and Post Grid, which could break a page or the Divi builder.
 
 = 4.6.0 =
-Feature release: Post Carousel now works in the classic Divi builder as well as the Divi 5 Visual Builder — it was previously Divi 5 only, which is why enabling it appeared to do nothing. Also fixes heading tags being silently changed when a Divi 4 layout is converted to Divi 5, and restores the uninstall cleanup, which had never actually shipped. No migration; existing pages keep working.
+Post Carousel now works in the classic Divi builder too, and your heading tags stay the same when you move a layout to Divi 5.
 
 == External Services ==
 
@@ -307,9 +313,38 @@ visitor to click. That is a link in the page, not a request from your site;
 nothing is sent unless a visitor follows it, and then it is their browser talking
 to WhatsApp, not your server.
 
+**The WP Squad support desk** — `app.thewpsquad.com`. A chat widget loads on this
+plugin's own admin screens, and nowhere else: not on the rest of wp-admin, and
+never on your site's front end, so no visitor of yours ever contacts it. It loads
+a script from that address and sends what you type into it, along with the plugin
+slug and version so we know what you are asking about. Nothing is sent until you
+open it and write something. Return false from the
+`divi_squad_chat_widget_enabled` filter to switch it off entirely.
+
 Terms: https://freemius.com/terms — Privacy: https://freemius.com/privacy
 
 == Changelog ==
+= 5.2.0 (02-12-2026) =
+
+**New:**
+- Masonry layout for the Image Gallery, in Divi 5 and Divi 4. Existing galleries stay a grid.
+- A support chat on the plugin's own admin screens only. Turn it off with the `divi_squad_chat_widget_enabled` filter.
+
+**Fixed:**
+- Divi 5: the Squad Modules folder now sits near the top of the Insert Module window, with a module count, so the modules no longer seem findable only by search.
+
+= 5.1.1 (23-09-2026) =
+
+**Fixed:**
+- The Squad dashboard now loads on WordPress 6.0 to 6.5, and older WordPress versions no longer crash with some Divi 4 modules.
+- Table of Contents links and the License Key help links are fixed.
+
+**Improved:**
+- Faster pages: the module stylesheet now loads only where a Squad module is used.
+- Support links match your version: the WordPress.org forum for the free plugin, a priority support ticket with Pro.
+- Cleaner dashboard colors: neutral backgrounds instead of blue-tinted ones, and dark mode now uses true black.
+- Easier-to-read dashboard: one consistent text size scale, roomier line spacing, real category names instead of internal slugs, and a Pro box that lists only what Pro adds.
+
 = 5.1.0 (03-09-2026) =
 
 **New:**

@@ -1,18 +1,24 @@
 == Upgrade Notice ==
+= 5.2.0 =
+Adds a Masonry layout to the Image Gallery and a support chat on Squad's own admin screens. In Divi 5, the Squad Modules folder is now easy to find in the Insert Module window.
+
+= 5.1.1 =
+Faster pages, and the Squad dashboard now works on WordPress 6.0 to 6.5. Support links now match your version: the forum for the free plugin, a priority ticket with Pro.
+
 = 5.1.0 =
-Adds a WS Form styler, taking the free library to 68 modules and twelve form stylers. Fixes three extension-screen faults — enabling an extension did nothing on any site, premium extensions were listed twice when Pro was active — and three dead links in the dashboard's Quick actions. An extension's settings now have their own screen instead of a modal. Tested up to WordPress 7.1.
+New WS Form styler. Turning on an extension now works, Pro extensions no longer show up twice, and broken dashboard links are fixed. Tested with WordPress 7.1.
 
 = 5.0.0 =
-A major release. The MetForm styler has been removed — it could not style an Elementor-rendered form, and had stopped registering against current MetForm. Three new form stylers (Everest Forms, Happyforms, weForms), Divi 5 caught up with the classic builder across seventeen modules, and the Visual Builder now shows what a saved page shows: every form styler's Design tab did nothing on the canvas before this, and two modules could not be edited there at all.
+Big update: three new form stylers (Everest Forms, Happyforms and weForms) and better Divi 5 support. The MetForm styler has been removed.
 
 = 4.6.2 =
 Restores the Divi 5 Visual Builder: all modules register again, their styles load, and the form stylers gained the field-grid, footer, select-field and per-field validation message controls alongside the other form fixes. Recommended for anyone using Divi 5.
 
 = 4.6.1 =
-Fixes two modules that could fail outright: Hover Box errored instead of rendering in the classic builder, and the Gravity Forms styler could stop the Divi 5 builder from loading a form. Also fixes Post Grid crashing pages when another plugin hooked its filters, and post elements rendering twice when Post Grid and Post Carousel were both enabled.
+Fixes Hover Box, the Gravity Forms styler and Post Grid, which could break a page or the Divi builder.
 
 = 4.6.0 =
-Feature release: Post Carousel now works in the classic Divi builder as well as the Divi 5 Visual Builder — it was previously Divi 5 only, which is why enabling it appeared to do nothing. Also fixes heading tags being silently changed when a Divi 4 layout is converted to Divi 5, and restores the uninstall cleanup, which had never actually shipped. No migration; existing pages keep working.
+Post Carousel now works in the classic Divi builder too, and your heading tags stay the same when you move a layout to Divi 5.
 
 = 4.5.0 =
 Quality release: fixes a long list of controls that looked like they worked but did nothing. Divi 5 modules now deliver their design CSS through Divi's own style pipeline, which also revives Logo Grid and Logo Carousel settings (columns, gap, logo sizing, hover effects) that had never applied on the front end. Divi 4 gets a working Inline Content module, correct heading-level controls, and many repaired settings. Some pages will look slightly different where a previously-dead control now takes effect — that is the fix. No migration required.

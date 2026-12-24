@@ -673,6 +673,7 @@ final class SquadModules implements Core\Contracts\Hookable {
 		try {
 			if ( is_admin() ) {
 				new Core\Admin\Assets();
+				new Core\Admin\Chat_Widget();
 			}
 
 			new Builder\Assets();

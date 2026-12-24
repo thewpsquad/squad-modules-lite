@@ -134,6 +134,18 @@ abstract class Module implements DependencyInterface {
 				 * the boundary is why this is not 101 call sites.
 				 */
 				'render_callback' => static function ( array $attrs, string $content, \WP_Block $block, $elements, array $default_printed_style_attrs = array() ) use ( $module ): string {
+					/**
+					 * Fires when a Divi 5 module renders.
+					 *
+					 * The module stylesheet listens, for modules the head did not know
+					 * were coming.
+					 *
+					 * @since 5.1.1
+					 *
+					 * @param string $module The module class.
+					 */
+					do_action( 'divi_squad_divi5_module_rendered', $module );
+
 					return $module::render_module( $attrs, $content, $block, $elements, $default_printed_style_attrs );
 				},
 			)

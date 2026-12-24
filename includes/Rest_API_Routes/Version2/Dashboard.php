@@ -183,15 +183,22 @@ class Dashboard extends Base_Route {
 			$name      = (string) ( $feature['name'] ?? '' );
 			$raw_cat   = (string) ( $feature['category'] ?? 'uncategorized' );
 			$category  = $this->normalize_category_id( $raw_cat );
-			$cat_title = (string) ( $feature['category_title'] ?? $raw_cat );
+			$cat_title = (string) ( $feature['category_title'] ?? '' );
 			$is_active = '' !== $name && (bool) call_user_func( $is_active_cb, $name );
 
 			if ( ! isset( $by_category[ $category ] ) ) {
 				$by_category[ $category ] = array(
-					'title'  => $cat_title,
+					'title'  => $raw_cat,
 					'active' => 0,
 					'total'  => 0,
 				);
+			}
+
+			// The first entry with a title names the category. Premium entries carry
+			// none, and when one of them came first the category was titled with
+			// its raw slug ("image-&-media-modules") for everyone after it.
+			if ( '' !== $cat_title && $by_category[ $category ]['title'] === $raw_cat ) {
+				$by_category[ $category ]['title'] = $cat_title;
 			}
 
 			++$by_category[ $category ]['total'];

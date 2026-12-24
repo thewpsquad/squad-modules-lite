@@ -393,6 +393,12 @@ class Assets implements Hookable {
 				'changelog'     => 'https://squadmodules.com/changelog' . $utm,
 				'review'        => Links::RATING_URL,
 				'support'       => $is_pro ? Links::PREMIUM_SUPPORT_URL . $utm : Links::SUPPORT_URL,
+				// Quick actions draws one support tile or the other, and says what it
+				// is: the forum for the free plugin, a ticket in the portal with Pro.
+				// Sent from here, not decided in the browser, so the tile's words and
+				// its link follow the same check.
+				'forum'         => $is_pro ? '' : Links::SUPPORT_URL,
+				'ticket'        => $is_pro ? Links::PREMIUM_SUPPORT_URL . $utm : '',
 				'community'     => Links::COMMUNITY_URL,
 			);
 
@@ -428,6 +434,8 @@ class Assets implements Hookable {
 				'changelog'     => 'https://squadmodules.com/changelog',
 				'review'        => Links::RATING_URL,
 				'support'       => Links::SUPPORT_URL,
+				'forum'         => Links::SUPPORT_URL,
+				'ticket'        => '',
 				'community'     => Links::COMMUNITY_URL,
 				'account'       => '',
 				'upgrade'       => '',

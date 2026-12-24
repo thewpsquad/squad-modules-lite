@@ -28,10 +28,10 @@ use function implode;
 use function in_array;
 use function preg_replace;
 use function sprintf;
-use function strip_tags;
 use function strtolower;
 use function trim;
 use function uniqid;
+use function wp_strip_all_tags;
 
 /**
  * Table of Contents helper.
@@ -43,8 +43,9 @@ final class Toc_Helper {
 	/**
 	 * Slugify a heading's text into an anchor-id-safe string.
 	 *
-	 * Lowercases, strips tags, turns every run of non-alphanumeric ASCII into a
-	 * single dash, trims leading/trailing dashes, and falls back to `section`
+	 * Lowercases, strips tags — and the contents of script and style elements, which
+	 * are not part of a heading's text — turns every run of non-alphanumeric ASCII
+	 * into a single dash, trims leading/trailing dashes, and falls back to `section`
 	 * for empty results.
 	 *
 	 * @since 4.0.0
@@ -54,7 +55,7 @@ final class Toc_Helper {
 	 * @return string
 	 */
 	public static function slugify( string $text ): string {
-		$text = strip_tags( $text );
+		$text = wp_strip_all_tags( $text );
 		$text = strtolower( $text );
 		$text = (string) preg_replace( '/[^a-z0-9]+/', '-', $text );
 		$text = trim( $text, '-' );

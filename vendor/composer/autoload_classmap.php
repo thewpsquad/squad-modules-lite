@@ -268,6 +268,7 @@ return array(
     'DiviSquad\\Core\\Admin\\Branding\\Plugin_Action_Links' => $baseDir . '/includes/Core/Admin/Branding/Plugin_Action_Links.php',
     'DiviSquad\\Core\\Admin\\Branding\\Plugin_Admin_Footer_Text' => $baseDir . '/includes/Core/Admin/Branding/Plugin_Admin_Footer_Text.php',
     'DiviSquad\\Core\\Admin\\Branding\\Plugin_Row_Meta' => $baseDir . '/includes/Core/Admin/Branding/Plugin_Row_Meta.php',
+    'DiviSquad\\Core\\Admin\\Chat_Widget' => $baseDir . '/includes/Core/Admin/Chat_Widget.php',
     'DiviSquad\\Core\\Admin\\Menu' => $baseDir . '/includes/Core/Admin/Menu.php',
     'DiviSquad\\Core\\Admin\\Notice' => $baseDir . '/includes/Core/Admin/Notice.php',
     'DiviSquad\\Core\\Admin\\Notices\\Notice_Base' => $baseDir . '/includes/Core/Admin/Notices/Notice_Base.php',

@@ -127,4 +127,39 @@ class Gallery_Image {
 	 * @var string
 	 */
 	public string $lg_size = '';
+
+	/**
+	 * The class list for the gallery wrapper, for the given layout.
+	 *
+	 * @since 5.2.0
+	 *
+	 * @param string $layout `grid` or `masonry`; anything else is treated as `grid`.
+	 *
+	 * @return string
+	 */
+	public static function wrapper_class( string $layout ): string {
+		return 'masonry' === $layout ? 'gallery-images squad-gallery-masonry' : 'gallery-images';
+	}
+
+	/**
+	 * The thumbnail size to request, for the given layout and orientation.
+	 *
+	 * Grid crops every image to one box so the rows line up. Masonry must not crop,
+	 * or every tile is the same height and there is nothing to stack, so it asks for
+	 * `medium_large`, which WordPress scales without cropping.
+	 *
+	 * @since 5.2.0
+	 *
+	 * @param string $layout      `grid` or `masonry`.
+	 * @param string $orientation `landscape` or `portrait`; grid only.
+	 *
+	 * @return string|array<int, int>
+	 */
+	public static function thumbnail_size( string $layout, string $orientation ) {
+		if ( 'masonry' === $layout ) {
+			return 'medium_large';
+		}
+
+		return array( 400, 'landscape' === $orientation ? 284 : 516 );
+	}
 }

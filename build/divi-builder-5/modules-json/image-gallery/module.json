@@ -79,12 +79,41 @@
                 "name": "divi/upload-gallery"
               }
             },
+            "galleryLayout": {
+              "groupSlug": "contentGallerySettings",
+              "attrName": "gallery.innerContent",
+              "subName": "galleryLayout",
+              "label": "Layout",
+              "description": "Grid crops every image to the same size. Masonry keeps each image at its own height and stacks them in columns.",
+              "features": {
+                "preset": "content",
+                "sticky": false,
+                "responsive": false,
+                "hover": false
+              },
+              "render": true,
+              "priority": 5,
+              "component": {
+                "type": "field",
+                "name": "divi/select",
+                "props": {
+                  "options": {
+                    "grid": {
+                      "label": "Grid"
+                    },
+                    "masonry": {
+                      "label": "Masonry"
+                    }
+                  }
+                }
+              }
+            },
             "orientation": {
               "groupSlug": "contentGallerySettings",
               "attrName": "gallery.innerContent",
               "subName": "orientation",
               "label": "Orientation",
-              "description": "Choose the orientation of the gallery thumbnails.",
+              "description": "Choose the orientation of the gallery thumbnails. Applies to the Grid layout only.",
               "features": {
                 "preset": "content",
                 "sticky": false,
@@ -273,6 +302,7 @@
         "innerContent": {
           "desktop": {
             "value": {
+              "galleryLayout": "grid",
               "orientation": "landscape",
               "galleryOrderBy": "default",
               "imagesQuantity": "default",

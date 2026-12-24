@@ -21,6 +21,7 @@ use DiviSquad\Core\Assets as Assets_Manager;
 use DiviSquad\Core\Contracts\Hookable;
 use DiviSquad\Utils\Divi as DiviUtil;
 use Throwable;
+use WP_Post;
 
 /**
  * Module Assets Manager
@@ -51,6 +52,10 @@ class Assets implements Hookable {
 
 		// A form-styler module rendered, so the styled plugin's own stylesheet is needed.
 		add_action( 'divi_squad_form_styler_rendered', array( $this, 'enqueue_form_plugin_styles' ) );
+
+		// A module rendered somewhere the head could not see it coming.
+		add_action( 'divi_squad_divi5_module_rendered', array( $this, 'enqueue_builder_5_styles' ) );
+		add_filter( 'et_module_shortcode_output', array( $this, 'enqueue_builder_5_styles_for_divi4_module' ), 10, 2 );
 	}
 
 	/**
@@ -188,8 +193,10 @@ class Assets implements Hookable {
 	 * Enqueue the Divi 5 module library stylesheet.
 	 *
 	 * The Divi 5 (block) build compiles each module's static SCSS into a single
-	 * `styles/vb-bundle.css`. It is loaded both in the Visual Builder and on the
-	 * frontend so module markup is styled in either context.
+	 * `styles/vb-bundle.css`. The Visual Builder always loads it. The frontend loads
+	 * it only where a module is — see {@see self::request_has_divi5_modules()} for the
+	 * head, and the render hooks registered above for everything the head cannot see,
+	 * which WordPress then prints in the footer.
 	 *
 	 * @since 3.4.0
 	 *
@@ -216,6 +223,91 @@ class Assets implements Hookable {
 		} catch ( Throwable $e ) {
 			divi_squad()->log_error( $e, 'Failed to enqueue Divi 5 module library styles' );
 		}
+	}
+
+	/**
+	 * Load the module stylesheet for a Divi 4 module as it renders.
+	 *
+	 * Divi 4 modules need it too, whatever its name suggests. The Divi 5 modules share
+	 * their `disq_*` classes, and about a thousand rules in it target those classes with
+	 * nothing equivalent in the Divi 4 build — the divider, the charts, the post grid,
+	 * every form styler. While it loaded on every page nobody could tell; once it
+	 * became conditional, a Divi 4 module somewhere the head cannot see would have lost
+	 * them.
+	 *
+	 * @since 5.1.1
+	 *
+	 * @param mixed  $output      The module's rendered output, passed through untouched.
+	 * @param string $render_slug The module's shortcode slug.
+	 *
+	 * @return mixed
+	 */
+	public function enqueue_builder_5_styles_for_divi4_module( $output, $render_slug = '' ) {
+		if ( is_string( $render_slug ) && 0 === strpos( $render_slug, 'disq_' ) ) {
+			$this->enqueue_builder_5_styles();
+		}
+
+		return $output;
+	}
+
+	/**
+	 * Whether this request will render a Squad module, as far as the head can tell.
+	 *
+	 * Reads the content that is already known when the head prints: the queried post,
+	 * and the header, body and footer layouts the Theme Builder assigns to this request.
+	 * It cannot see content rendered from somewhere else — a global layout, a popup,
+	 * a widget — and does not need to: those modules still render through
+	 * {@see \DiviSquad\Builder\Version5\Abstracts\Module::register_module()}, which
+	 * fires `divi_squad_divi5_module_rendered`, and the stylesheet follows in the footer.
+	 *
+	 * The Visual Builder always gets it: there the page is drawn in the browser, and a
+	 * module can be added to a page that has none yet.
+	 *
+	 * @since 5.1.1
+	 *
+	 * @return bool
+	 */
+	public function request_has_divi5_modules(): bool {
+		$has_modules = function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled();
+
+		if ( ! $has_modules ) {
+			$posts = array();
+
+			if ( is_singular() ) {
+				$posts[] = get_queried_object();
+			}
+
+			if ( function_exists( 'et_theme_builder_get_template_layouts' ) ) {
+				foreach ( (array) et_theme_builder_get_template_layouts() as $layout ) {
+					// Divi keys each layout as `id` (int, 0 when unassigned) and `enabled` (bool).
+					if ( is_array( $layout ) && true === ( $layout['enabled'] ?? false ) && is_numeric( $layout['id'] ?? null ) && (int) $layout['id'] > 0 ) {
+						$posts[] = get_post( (int) $layout['id'] );
+					}
+				}
+			}
+
+			foreach ( $posts as $post ) {
+				// A Divi 5 block — the prefix every Squad block is registered under, free
+				// and premium alike — or a Divi 4 shortcode, which needs the same rules.
+				// See self::enqueue_builder_5_styles_for_divi4_module().
+				if ( $post instanceof WP_Post && ( false !== strpos( $post->post_content, '<!-- wp:squad-modules/' ) || false !== strpos( $post->post_content, '[disq_' ) ) ) {
+					$has_modules = true;
+					break;
+				}
+			}
+		}
+
+		/**
+		 * Filters whether the module stylesheet loads in the head of this request.
+		 *
+		 * Return true to load it on every page, as it was before 5.1.1. Returning false
+		 * does not stop a rendered module from loading it in the footer.
+		 *
+		 * @since 5.1.1
+		 *
+		 * @param bool $has_modules Whether a Squad module is expected on this request.
+		 */
+		return (bool) apply_filters( 'divi_squad_request_has_divi5_modules', $has_modules );
 	}
 
 	/**
@@ -255,8 +347,11 @@ class Assets implements Hookable {
 			// Always enqueue common styles.
 			$this->enqueue_common_styles( $assets );
 
-			// Divi 5 module styles on the frontend.
-			$this->enqueue_builder_5_styles();
+			// Divi 5 module styles, in the head where a module is known to be coming.
+			// They used to load on every page, and the stylesheet is 1.7 MB.
+			if ( $this->request_has_divi5_modules() ) {
+				$this->enqueue_builder_5_styles();
+			}
 
 			/**
 			 * Fires after module assets are enqueued

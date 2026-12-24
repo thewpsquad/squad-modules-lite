@@ -236,7 +236,15 @@ trait Deprecations_Trait {
 		 * @param string $type            The type of the deprecated element.
 		 */
 		if ( (bool) apply_filters( 'divi_squad_trigger_deprecated_warning', true, $name, $version, $type ) ) {
-			wp_trigger_error( '', $full_message, E_USER_DEPRECATED );
+			// wp_trigger_error() arrived in WordPress 6.4 and the plugin supports 6.0,
+			// where calling it is a fatal error rather than a notice. Below 6.4, do what
+			// it does: raise the notice only when WP_DEBUG is on.
+			if ( function_exists( 'wp_trigger_error' ) ) {
+				wp_trigger_error( '', $full_message, E_USER_DEPRECATED );
+			} elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error -- The fallback for wp_trigger_error(), which is this same call.
+				trigger_error( esc_html( $full_message ), E_USER_DEPRECATED );
+			}
 		}
 
 		/**

@@ -1,4 +1,34 @@
 == Changelog ==
+= 5.2.0 (02-12-2026) =
+
+**New:**
+- Image Gallery has a Layout setting with a new Masonry option. Each image keeps its own height and the images stack in columns, instead of being cropped to the same size. Existing galleries stay a grid. Works in Divi 5 and Divi 4.
+- A support chat on the plugin's own admin screens. It appears only on Squad screens, never elsewhere in wp-admin or on your site, and sends nothing until you write in it.
+
+**Fixed:**
+- Divi 5: the Squad modules are easy to find in the Insert Module window again. They sit in the "Squad Modules" folder, which now appears near the top of the list and shows how many modules it holds. Before, it was sorted in among Divi's own modules and easy to miss, so the modules seemed to be findable only by searching.
+
+**Developer:**
+- New filter `divi_squad_chat_widget_enabled`: return false to turn the support chat off.
+
+= 5.1.1 (23-09-2026) =
+
+**Fixed:**
+- The Squad dashboard, notices and extension settings now load on WordPress 6.0 to 6.5. They showed a blank screen there before.
+- Sites on WordPress 6.0 to 6.3 no longer crash when a retired Divi 4 module setting is used.
+- Table of Contents links no longer pick up hidden style text from a heading.
+- The "find your License Key" help now links to pages that exist.
+- Sites with an incomplete plugin build no longer fill the error log with notices.
+
+**Improved:**
+- Faster pages: the module stylesheet (1.7 MB) now loads only on pages that use a Squad module, instead of on every page.
+- Support links match your version. The free plugin points to the WordPress.org forum, and with Squad Modules Pro active you can open a priority support ticket. The dashboard's Quick actions change to match.
+- Cleaner dashboard colors: neutral backgrounds instead of blue-tinted ones, and dark mode now uses true black.
+- Easier-to-read dashboard: one consistent text size scale, roomier line spacing, real category names instead of internal slugs, and a Pro box that lists only what Pro adds.
+
+**Developer:**
+- New filter `divi_squad_request_has_divi5_modules`: return true to load the module stylesheet on every page, as before.
+
 = 5.1.0 (03-09-2026) =
 
 **New:**

@@ -277,10 +277,11 @@ class Image_Gallery extends Module {
 		}
 
 		return sprintf(
-			'<div class="gallery-images" style="%1$s" data-setting=\'%2$s\'>%3$s</div>',
+			'<div class="%4$s" style="%1$s" data-setting=\'%2$s\'>%3$s</div>',
 			esc_attr( $inline_style ),
 			esc_attr( (string) wp_json_encode( $gallery_options ) ),
-			$items_html
+			$items_html,
+			esc_attr( Gallery_Image::wrapper_class( (string) ( $inner['galleryLayout'] ?? 'grid' ) ) )
 		);
 	}
 
@@ -403,8 +404,7 @@ class Image_Gallery extends Module {
 			$attachments_args['orderby'] = 'rand';
 		}
 
-		$width  = 400;
-		$height = ( 'landscape' === $orientation ) ? 284 : 516;
+		$thumb_size = Gallery_Image::thumbnail_size( (string) ( $inner['galleryLayout'] ?? 'grid' ), (string) $orientation );
 
 		$_attachments = get_posts( $attachments_args );
 
@@ -414,7 +414,7 @@ class Image_Gallery extends Module {
 			$image_src_full = is_array( $image_src_full ) ? (string) array_shift( $image_src_full ) : '';
 
 			// Collect custom image url.
-			$image_src_custom = wp_get_attachment_image_src( $attachment->ID, array( $width, $height ) );
+			$image_src_custom = wp_get_attachment_image_src( $attachment->ID, $thumb_size );
 			$image_src_custom = is_array( $image_src_custom ) ? (string) array_shift( $image_src_custom ) : '';
 
 			// Collect image sizes.

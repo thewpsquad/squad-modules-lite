@@ -249,7 +249,7 @@ abstract class Placeholder implements Placeholder_Interface {
 			'url'             => array(
 				'website'       => 'https://squadmodules.com',
 				'documentation' => 'https://squadmodules.com/docs',
-				'support'       => 'https://squadmodules.com/support',
+				'support'       => 'https://wordpress.org/support/plugin/squad-modules-for-divi/',
 			),
 
 			// Categories and tags examples.

@@ -418,7 +418,12 @@ trait Assets_Core {
 		 */
 		$version_file = apply_filters( 'divi_squad_version_file_path', $version_file, $path );
 
-		if ( divi_squad()->get_wp_fs()->exists( $version_file ) ) {
+		// `is_file()`, not `exists()`. The version file is about to be `include`d,
+		// which needs a readable file — and `exists()` can answer true for something
+		// that is not one. The test suite makes `file_exists` redefinable through
+		// patchwork.json, so a test stubbing it turns this into an include of a path
+		// that cannot be read: "fread(): ... Is a directory", 59 times over.
+		if ( divi_squad()->get_wp_fs()->is_file( $version_file ) ) {
 			$version_data = include $version_file;
 
 			/**
@@ -475,7 +480,12 @@ trait Assets_Core {
 		 */
 		$version_file = apply_filters( 'divi_squad_dependency_version_file_path', $version_file, $path );
 
-		if ( divi_squad()->get_wp_fs()->exists( $version_file ) ) {
+		// `is_file()`, not `exists()`. The version file is about to be `include`d,
+		// which needs a readable file — and `exists()` can answer true for something
+		// that is not one. The test suite makes `file_exists` redefinable through
+		// patchwork.json, so a test stubbing it turns this into an include of a path
+		// that cannot be read: "fread(): ... Is a directory", 59 times over.
+		if ( divi_squad()->get_wp_fs()->is_file( $version_file ) ) {
 			$version_data = include $version_file;
 
 			/**
@@ -659,6 +669,15 @@ trait Assets_Core {
 		 */
 		$has_jsx_runtime = apply_filters( 'divi_squad_has_jsx_runtime', $has_jsx_runtime, $deps );
 
+		// WordPress registers `react-jsx-runtime` from 6.6. Before that the handle is
+		// missing, and dropping the dependency is not enough: the bundles read
+		// `window.ReactJSXRuntime` the moment they run, so they would load and throw.
+		// Supply the runtime ourselves instead, and only drop the dependency if even
+		// that fails.
+		if ( ! $has_jsx_runtime ) {
+			$has_jsx_runtime = $this->register_jsx_runtime_shim();
+		}
+
 		if ( ! $has_jsx_runtime ) {
 			$index = array_search( 'react-jsx-runtime', $deps, true );
 			if ( false !== $index ) {
@@ -690,6 +709,37 @@ trait Assets_Core {
 	}
 
 	/**
+	 * Register a stand-in for the `react-jsx-runtime` script on WordPress before 6.6.
+	 *
+	 * The automatic JSX transform compiles `<App />` to `jsx( App, props, key )`, and
+	 * `@wordpress/scripts` externalises that module to `window.ReactJSXRuntime`. Its
+	 * `jsx()` differs from `React.createElement()` only in taking `key` as a separate
+	 * argument and `children` inside `props`, both of which createElement accepts in the
+	 * config object, so a few lines over the `react` handle WordPress has shipped since
+	 * 5.0 are a complete replacement.
+	 *
+	 * @since 5.1.1
+	 *
+	 * @return bool Whether `react-jsx-runtime` is registered afterwards.
+	 */
+	protected function register_jsx_runtime_shim(): bool {
+		if ( wp_script_is( 'react-jsx-runtime', 'registered' ) ) {
+			return true;
+		}
+
+		if ( ! wp_register_script( 'react-jsx-runtime', false, array( 'react' ), '1.0.0', false ) ) {
+			return false;
+		}
+
+		wp_add_inline_script(
+			'react-jsx-runtime',
+			'(function(R){if(!R||window.ReactJSXRuntime){return;}var jsx=function(type,props,key){var config={},name;for(name in props){if(Object.prototype.hasOwnProperty.call(props,name)){config[name]=props[name];}}if(key!==undefined){config.key=key;}return R.createElement(type,config);};window.ReactJSXRuntime={jsx:jsx,jsxs:jsx,Fragment:R.Fragment};})(window.React);'
+		);
+
+		return true;
+	}
+
+	/**
 	 * Validate asset path
 	 *
 	 * @param string $path Asset path.
@@ -702,7 +752,7 @@ trait Assets_Core {
 		}
 
 		$full_path = divi_squad()->get_path( ltrim( $path, '/' ) );
-		$exists    = divi_squad()->get_wp_fs()->exists( $full_path );
+		$exists    = divi_squad()->get_wp_fs()->is_file( $full_path );
 
 		/**
 		 * Filters whether an asset path is valid.

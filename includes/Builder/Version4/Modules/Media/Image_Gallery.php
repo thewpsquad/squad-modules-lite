@@ -190,6 +190,7 @@ class Image_Gallery extends Module {
 				'computed_callback'   => array( self::class, 'get_gallery' ),
 				'computed_depends_on' => array(
 					'gallery_ids',
+					'gallery_layout',
 					'orientation',
 					'gallery_order_by',
 				),
@@ -198,6 +199,26 @@ class Image_Gallery extends Module {
 
 		// Gallery settings fields definitions.
 		$gallery_settings_fields = array(
+			'gallery_layout'      => divi_squad()->d4_module_helper->add_select_box_field(
+				esc_html__( 'Layout', 'squad-modules-for-divi' ),
+				array(
+					'description'      => esc_html__( 'Grid crops every image to the same size. Masonry keeps each image at its own height and stacks them in columns.', 'squad-modules-for-divi' ),
+					'options_category' => 'layout',
+					'options'          => array(
+						'grid'    => esc_html__( 'Grid', 'squad-modules-for-divi' ),
+						'masonry' => esc_html__( 'Masonry', 'squad-modules-for-divi' ),
+					),
+					'default_on_front' => 'grid',
+					'affects'          => array(
+						'orientation',
+					),
+					'computed_affects' => array(
+						'__gallery',
+					),
+					'tab_slug'         => 'general',
+					'toggle_slug'      => 'gallery_settings',
+				)
+			),
 			'orientation'         => divi_squad()->d4_module_helper->add_select_box_field(
 				esc_html__( 'Orientation', 'squad-modules-for-divi' ),
 				array(
@@ -214,6 +235,7 @@ class Image_Gallery extends Module {
 						'portrait'  => esc_html__( 'Portrait', 'squad-modules-for-divi' ),
 					),
 					'default_on_front' => 'landscape',
+					'depends_show_if'  => 'grid',
 					'computed_affects' => array(
 						'__gallery',
 					),
@@ -549,8 +571,9 @@ class Image_Gallery extends Module {
 		ob_start();
 
 		print sprintf(
-			'<div class="gallery-images" data-setting=\'%1$s\'>',
-			esc_attr( false === $gallery_setting_json ? '' : $gallery_setting_json )
+			'<div class="%2$s" data-setting=\'%1$s\'>',
+			esc_attr( false === $gallery_setting_json ? '' : $gallery_setting_json ),
+			esc_attr( Gallery_Image::wrapper_class( (string) $this->prop( 'gallery_layout', 'grid' ) ) )
 		);
 
 		$this->render_gallery_items( $attachments, $images_quantity, $image_count );
@@ -575,6 +598,7 @@ class Image_Gallery extends Module {
 		$defaults = array(
 			'gallery_ids'      => array(),
 			'gallery_order_by' => '',
+			'gallery_layout'   => 'grid',
 			'orientation'      => 'landscape',
 		);
 
@@ -593,8 +617,7 @@ class Image_Gallery extends Module {
 			$attachments_args['orderby'] = 'rand';
 		}
 
-		$width  = 400;
-		$height = ( 'landscape' === $args['orientation'] ) ? 284 : 516;
+		$thumb_size = Gallery_Image::thumbnail_size( (string) $args['gallery_layout'], (string) $args['orientation'] );
 
 		$_attachments = get_posts( $attachments_args );
 
@@ -604,7 +627,7 @@ class Image_Gallery extends Module {
 			$image_src_full = is_array( $image_src_full ) ? (string) array_shift( $image_src_full ) : '';
 
 			// Collect custom image url.
-			$image_src_custom = wp_get_attachment_image_src( $attachment->ID, array( $width, $height ) );
+			$image_src_custom = wp_get_attachment_image_src( $attachment->ID, $thumb_size );
 			$image_src_custom = is_array( $image_src_custom ) ? (string) array_shift( $image_src_custom ) : '';
 
 			// Collect image sizes.

@@ -13,6 +13,7 @@
     "innerContent": {
       "desktop": {
         "value": {
+          "galleryLayout": "grid",
           "orientation": "landscape",
           "galleryOrderBy": "default",
           "imagesQuantity": "default",

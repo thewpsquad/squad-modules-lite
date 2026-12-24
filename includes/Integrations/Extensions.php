@@ -111,7 +111,6 @@ class Extensions {
 				'category'           => 'login-experience',
 				'category_title'     => esc_html__( 'Login Experience', 'squad-modules-for-divi' ),
 				'group'              => 'Login Experience',
-				'is_new'             => true,
 			),
 			array(
 				'name'               => 'Forgot_Password',
@@ -123,7 +122,6 @@ class Extensions {
 				'category'           => 'login-experience',
 				'category_title'     => esc_html__( 'Login Experience', 'squad-modules-for-divi' ),
 				'group'              => 'Login Experience',
-				'is_new'             => true,
 			),
 			array(
 				'name'               => 'Reset_Password',
@@ -135,7 +133,6 @@ class Extensions {
 				'category'           => 'login-experience',
 				'category_title'     => esc_html__( 'Login Experience', 'squad-modules-for-divi' ),
 				'group'              => 'Login Experience',
-				'is_new'             => true,
 			),
 			array(
 				'classes'            => array(

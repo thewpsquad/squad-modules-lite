@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'thewpsquad/squad-modules-for-divi',
-        'pretty_version' => 'v5.1.0',
-        'version' => '5.1.0.0',
-        'reference' => 'c5d17c614cd5977cf5884e769ee1ee834c834c0a',
+        'pretty_version' => 'dev-trunk',
+        'version' => 'dev-trunk',
+        'reference' => 'f2b45ef05b1d995dd003758b04107ef50957fe52',
         'type' => 'wp-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'thewpsquad/squad-modules-for-divi' => array(
-            'pretty_version' => 'v5.1.0',
-            'version' => '5.1.0.0',
-            'reference' => 'c5d17c614cd5977cf5884e769ee1ee834c834c0a',
+            'pretty_version' => 'dev-trunk',
+            'version' => 'dev-trunk',
+            'reference' => 'f2b45ef05b1d995dd003758b04107ef50957fe52',
             'type' => 'wp-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
